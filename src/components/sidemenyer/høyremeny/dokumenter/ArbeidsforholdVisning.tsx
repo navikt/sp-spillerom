@@ -34,7 +34,7 @@ export function ArbeidsforholdVisning({ arbeidsforhold }: ArbeidsforholdVisningP
         }
     };
 
-    const getOrganisasjonsnummer = (arbeidssted: { type: string; identer: Array<{ type: string; ident: string }> }) => {
+    const getOrganisasjonsnummer = (arbeidssted: { type: string; identer: { type: string; ident: string }[] }) => {
         const orgNr = arbeidssted.identer.find((ident) => ident.type === 'ORGANISASJONSNUMMER');
         return orgNr?.ident || 'Ukjent';
     };

@@ -20,12 +20,12 @@ export const alternativSchema: z.ZodType<{
     kode: string;
     navn?: string | null | undefined;
     harUnderspørsmål?: boolean;
-    underspørsmål?: Array<{
+    underspørsmål?: {
         kode: string;
         navn?: string | null | undefined;
         variant: 'CHECKBOX' | 'RADIO' | 'SELECT';
         alternativer?: any[];
-    }>;
+    }[];
 }> = z.object({
     kode: z.string().min(2),
     navn: maybeString,
@@ -37,12 +37,12 @@ export const underspørsmålSchema: z.ZodType<{
     kode: string;
     navn?: string | null | undefined;
     variant: 'CHECKBOX' | 'RADIO' | 'SELECT';
-    alternativer?: Array<{
+    alternativer?: {
         kode: string;
         navn?: string | null | undefined;
         harUnderspørsmål?: boolean;
         underspørsmål?: any[];
-    }>;
+    }[];
 }> = z.object({
     kode: z.string().min(2),
     navn: maybeString,

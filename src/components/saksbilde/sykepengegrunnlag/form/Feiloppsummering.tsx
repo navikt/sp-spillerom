@@ -22,11 +22,11 @@ export function Feiloppsummering({ errors }: { errors: FieldErrors<InntektReques
         dagbeløp?: { message: string };
         årsak?: { message: string };
         begrunnelse?: { message: string };
-        refusjon?: Array<{
+        refusjon?: {
             fom?: { message: string };
             tom?: { message: string };
             beløp?: { message: string };
-        }>;
+        }[];
     };
 
     return (
