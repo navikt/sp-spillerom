@@ -1,18 +1,19 @@
-'use client'
+'use client';
 
-import { ReactElement } from 'react'
-import { useRouter } from 'next/navigation'
-import { BodyShort, Button, Heading, VStack } from '@navikt/ds-react'
-import { ChevronRightDoubleIcon } from '@navikt/aksel-icons'
+import { useRouter } from 'next/navigation';
+import { ReactElement } from 'react';
 
-import { Testscenario } from '@/schemas/testscenario'
+import { ChevronRightDoubleIcon } from '@navikt/aksel-icons';
+import { BodyShort, Button, Heading, VStack } from '@navikt/ds-react';
+
+import { Testscenario } from '@/schemas/testscenario';
 
 interface TestscenarioDetaljerProps {
-    scenario: Testscenario
+    scenario: Testscenario;
 }
 
 export function TestscenarioDetaljer({ scenario }: TestscenarioDetaljerProps): ReactElement {
-    const router = useRouter()
+    const router = useRouter();
 
     return (
         <VStack gap="space-24">
@@ -20,7 +21,7 @@ export function TestscenarioDetaljer({ scenario }: TestscenarioDetaljerProps): R
                 <Button
                     variant="tertiary"
                     onClick={() => {
-                        router.push('/testscenarioer')
+                        router.push('/testscenarioer');
                     }}
                     className="mb-4"
                 >
@@ -53,7 +54,7 @@ export function TestscenarioDetaljer({ scenario }: TestscenarioDetaljerProps): R
                 <Button
                     variant="primary"
                     onClick={() => {
-                        router.push(`/person/${scenario.testperson.spilleromId}`)
+                        router.push(`/person/${scenario.testperson.spilleromId}`);
                     }}
                     icon={<ChevronRightDoubleIcon />}
                 >
@@ -61,5 +62,5 @@ export function TestscenarioDetaljer({ scenario }: TestscenarioDetaljerProps): R
                 </Button>
             </div>
         </VStack>
-    )
+    );
 }

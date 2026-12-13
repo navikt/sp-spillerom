@@ -1,4 +1,4 @@
-import { type Vilkårshjemmel } from '@schemas/kodeverkV2'
+import { type Vilkårshjemmel } from '@schemas/kodeverkV2';
 
 /**
  * Formaterer en vilkårshjemmel til en lesbar paragraf-referanse
@@ -29,20 +29,20 @@ import { type Vilkårshjemmel } from '@schemas/kodeverkV2'
  * // Returns: "§2-1 2. ledd 1. setning bokstav a"
  */
 export function formatParagraf(hjemmel: Vilkårshjemmel): string {
-    const { kapittel, paragraf, ledd, setning, bokstav } = hjemmel
-    if (!kapittel) return ''
+    const { kapittel, paragraf, ledd, setning, bokstav } = hjemmel;
+    if (!kapittel) return '';
 
     // Hvis det bare er kapittel (ingen paragraf), vis som "Kapittel X"
     if (!paragraf) {
-        return `Kapittel ${kapittel}`
+        return `Kapittel ${kapittel}`;
     }
 
     // Hvis det er paragraf, vis som "§X-Y" med eventuelle ledd/setning/bokstav
-    let result = `§${kapittel}-${paragraf}`
-    if (ledd) result += ` ${ledd}. ledd`
-    if (setning) result += ` ${setning}. setning`
-    if (bokstav) result += ` bokstav ${bokstav}`
-    return result
+    let result = `§${kapittel}-${paragraf}`;
+    if (ledd) result += ` ${ledd}. ledd`;
+    if (setning) result += ` ${setning}. setning`;
+    if (bokstav) result += ` bokstav ${bokstav}`;
+    return result;
 }
 
 /**
@@ -60,13 +60,13 @@ export function formatParagraf(hjemmel: Vilkårshjemmel): string {
  * // Returns: "https://lovdata.no/lov/1997-02-28-19/§2-1"
  */
 export function getLovdataUrl(hjemmel: Vilkårshjemmel): string | undefined {
-    const { lovverk, kapittel, paragraf } = hjemmel
+    const { lovverk, kapittel, paragraf } = hjemmel;
 
     // Kun for folketrygdloven
     if (lovverk?.toLowerCase().includes('folketrygdloven') && kapittel) {
-        const paragrafNummer = paragraf || '1' // Bruk paragraf 1 hvis ingen paragraf er spesifisert
-        return `https://lovdata.no/lov/1997-02-28-19/§${kapittel}-${paragrafNummer}`
+        const paragrafNummer = paragraf || '1'; // Bruk paragraf 1 hvis ingen paragraf er spesifisert
+        return `https://lovdata.no/lov/1997-02-28-19/§${kapittel}-${paragrafNummer}`;
     }
 
-    return undefined
+    return undefined;
 }

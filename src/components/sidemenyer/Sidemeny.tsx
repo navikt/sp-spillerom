@@ -1,14 +1,14 @@
-import { PropsWithChildren, ReactElement } from 'react'
+import { PropsWithChildren, ReactElement } from 'react';
 
-import { cn } from '@utils/tw'
+import { cn } from '@utils/tw';
 
 interface MenyProps extends PropsWithChildren {
-    side: 'left' | 'right'
-    className?: string
+    side: 'left' | 'right';
+    className?: string;
 }
 
 export function Sidemeny({ side, className, children }: MenyProps): ReactElement {
-    const sideLabel = side === 'left' ? 'venstre' : 'høyre'
+    const sideLabel = side === 'left' ? 'venstre' : 'høyre';
 
     return (
         <aside
@@ -22,5 +22,5 @@ export function Sidemeny({ side, className, children }: MenyProps): ReactElement
         >
             {children}
         </aside>
-    )
+    );
 }

@@ -1,11 +1,12 @@
-import { PropsWithChildren, ReactElement } from 'react'
-import { BodyShort, HStack, Skeleton, VStack } from '@navikt/ds-react'
+import { PropsWithChildren, ReactElement } from 'react';
 
-import { getFormattedDatetimeString } from '@utils/date-format'
-import { BehandlingEndring } from '@schemas/behandling'
+import { BodyShort, HStack, Skeleton, VStack } from '@navikt/ds-react';
+
+import { BehandlingEndring } from '@schemas/behandling';
+import { getFormattedDatetimeString } from '@utils/date-format';
 
 interface HistorikkinnslagProps {
-    historikkinnslag: BehandlingEndring
+    historikkinnslag: BehandlingEndring;
 }
 
 export function Historikkinnslag({ historikkinnslag }: HistorikkinnslagProps): ReactElement {
@@ -28,7 +29,7 @@ export function Historikkinnslag({ historikkinnslag }: HistorikkinnslagProps): R
                 )}
             </VStack>
         </HistorikkinnslagContainer>
-    )
+    );
 }
 
 const historikkinnslagVisningstekst: Record<string, string> = {
@@ -41,7 +42,7 @@ const historikkinnslagVisningstekst: Record<string, string> = {
     OPPDATERT_SKJÆRINGSTIDSPUNKT: 'Oppdatert skjæringstidspunkt',
     OPPDATERT_YRKESAKTIVITET_KATEGORISERING: 'Oppdatert yrkesaktivitet kategorisering',
     REVURDERING_STARTET: 'Revurdering startet',
-}
+};
 
 export function HistorikkinnslagSkeleton(): ReactElement {
     return (
@@ -52,7 +53,7 @@ export function HistorikkinnslagSkeleton(): ReactElement {
                 <Skeleton width={130} className="text-ax-medium" />
             </VStack>
         </HistorikkinnslagContainer>
-    )
+    );
 }
 
 function HistorikkinnslagContainer({ children }: PropsWithChildren): ReactElement {
@@ -60,5 +61,5 @@ function HistorikkinnslagContainer({ children }: PropsWithChildren): ReactElemen
         <HStack as="li" className="border-b-1 border-ax-border-neutral-subtle py-2" gap="space-8">
             {children}
         </HStack>
-    )
+    );
 }

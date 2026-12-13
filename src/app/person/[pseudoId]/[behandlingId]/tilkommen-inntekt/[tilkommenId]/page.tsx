@@ -1,25 +1,26 @@
-'use client'
+'use client';
 
-import { ReactElement } from 'react'
-import { Skeleton } from '@navikt/ds-react'
+import { ReactElement } from 'react';
 
-import { useTilkommenInntektByParamId } from '@hooks/queries/useTilkommenInntektByParamId'
-import { TilkommenInntektView } from '@components/saksbilde/tilkommen-inntekt/TilkommenInntektView'
+import { Skeleton } from '@navikt/ds-react';
+
+import { TilkommenInntektView } from '@components/saksbilde/tilkommen-inntekt/TilkommenInntektView';
+import { useTilkommenInntektByParamId } from '@hooks/queries/useTilkommenInntektByParamId';
 
 export default function TilkommenInntektPage(): ReactElement {
-    const { tilkommenInntekt, isLoading } = useTilkommenInntektByParamId()
+    const { tilkommenInntekt, isLoading } = useTilkommenInntektByParamId();
 
     if (isLoading || !tilkommenInntekt) {
         return (
             <section className="flex-auto p-8">
                 <Skeleton variant="rectangle" height={400} />
             </section>
-        )
+        );
     }
 
     return (
         <section className="flex-auto">
             <TilkommenInntektView tilkommenInntekt={tilkommenInntekt} />
         </section>
-    )
+    );
 }

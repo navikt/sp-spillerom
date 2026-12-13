@@ -1,32 +1,33 @@
-import { FieldErrors } from 'react-hook-form'
-import React, { PropsWithChildren, ReactElement, useEffect, useRef } from 'react'
-import { ErrorSummary } from '@navikt/ds-react'
-import { ErrorSummaryItem } from '@navikt/ds-react/ErrorSummary'
+import React, { PropsWithChildren, ReactElement, useEffect, useRef } from 'react';
+import { FieldErrors } from 'react-hook-form';
 
-import { InntektRequest } from '@schemas/inntektRequest'
+import { ErrorSummary } from '@navikt/ds-react';
+import { ErrorSummaryItem } from '@navikt/ds-react/ErrorSummary';
+
+import { InntektRequest } from '@schemas/inntektRequest';
 
 export function Feiloppsummering({ errors }: { errors: FieldErrors<InntektRequest> }): ReactElement {
-    const ref = useRef<HTMLDivElement>(null)
+    const ref = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         if (ref.current) {
-            ref.current.focus()
+            ref.current.focus();
         }
-    }, [errors])
+    }, [errors]);
 
     const shapedErrors = errors.data as {
-        type?: { message: string }
-        inntektsmeldingId?: { message: string }
-        årsinntekt?: { message: string }
-        dagbeløp?: { message: string }
-        årsak?: { message: string }
-        begrunnelse?: { message: string }
+        type?: { message: string };
+        inntektsmeldingId?: { message: string };
+        årsinntekt?: { message: string };
+        dagbeløp?: { message: string };
+        årsak?: { message: string };
+        begrunnelse?: { message: string };
         refusjon?: Array<{
-            fom?: { message: string }
-            tom?: { message: string }
-            beløp?: { message: string }
-        }>
-    }
+            fom?: { message: string };
+            tom?: { message: string };
+            beløp?: { message: string };
+        }>;
+    };
 
     return (
         <ErrorSummary ref={ref}>
@@ -74,7 +75,7 @@ export function Feiloppsummering({ errors }: { errors: FieldErrors<InntektReques
                 </CustomErrorSummaryItem>
             )}
         </ErrorSummary>
-    )
+    );
 }
 
 // Siden denne feiloppsummeringen er brukt inne i Tabs-komponenten til Aksel fungerte det dårlig å
@@ -85,11 +86,11 @@ function CustomErrorSummaryItem({ id, children }: PropsWithChildren<{ id: string
             className="cursor-pointer"
             as="button"
             onClick={(e) => {
-                e.preventDefault()
-                document.getElementById(id)?.focus()
+                e.preventDefault();
+                document.getElementById(id)?.focus();
             }}
         >
             {children}
         </ErrorSummaryItem>
-    )
+    );
 }

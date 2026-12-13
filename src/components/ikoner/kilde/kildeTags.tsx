@@ -1,22 +1,23 @@
-import React, { ComponentPropsWithoutRef, ReactElement } from 'react'
-import { PersonPencilFillIcon } from '@navikt/aksel-icons'
+import React, { ComponentPropsWithoutRef, ReactElement } from 'react';
 
-import { ArbeidstakerInntektType } from '@schemas/inntektRequest'
-import { cn } from '@utils/tw'
-import { Dokumenttype } from '@schemas/dokument'
-import { Kilde } from '@schemas/dagoversikt'
+import { PersonPencilFillIcon } from '@navikt/aksel-icons';
+
+import { Kilde } from '@schemas/dagoversikt';
+import { Dokumenttype } from '@schemas/dokument';
+import { ArbeidstakerInntektType } from '@schemas/inntektRequest';
+import { cn } from '@utils/tw';
 
 export const DagoversiktKildeTag: Record<Kilde, ReactElement> = {
     Søknad: <SøknadKildeTag />,
     Saksbehandler: <SaksbehandlerKildeTag />,
-}
+};
 
 export const InntektTag: Record<ArbeidstakerInntektType, ReactElement> = {
     DEFAULT: <></>,
     INNTEKTSMELDING: <InntektsmeldingKildeTag />,
     AINNTEKT: <AOrdningenKildeTag />,
     SKJONNSFASTSETTELSE: <SaksbehandlerKildeTag />,
-}
+};
 
 export const DokumentTag: Record<Dokumenttype, ReactElement> = {
     søknad: <SøknadKildeTag />,
@@ -28,34 +29,34 @@ export const DokumentTag: Record<Dokumenttype, ReactElement> = {
     ainntekt830: <AOrdningenKildeTag />,
     arbeidsforhold: <ArbeidsforholdKildeTag />,
     pensjonsgivendeinntekt: <PensjonsgivendeInntektKildeTag />,
-}
+};
 
 export function AOrdningenKildeTag(): ReactElement {
-    return <KildeTag>AO</KildeTag>
+    return <KildeTag>AO</KildeTag>;
 }
 
 export function AARegKildeTag(): ReactElement {
-    return <KildeTag>AA</KildeTag>
+    return <KildeTag>AA</KildeTag>;
 }
 
 export function SøknadKildeTag(): ReactElement {
-    return <KildeTag>SØ</KildeTag>
+    return <KildeTag>SØ</KildeTag>;
 }
 
 export function SykmeldingKildeTag(): ReactElement {
-    return <KildeTag>SM</KildeTag>
+    return <KildeTag>SM</KildeTag>;
 }
 
 export function InntektsmeldingKildeTag(): ReactElement {
-    return <KildeTag>IM</KildeTag>
+    return <KildeTag>IM</KildeTag>;
 }
 
 export function PensjonsgivendeInntektKildeTag(): ReactElement {
-    return <KildeTag>PI</KildeTag>
+    return <KildeTag>PI</KildeTag>;
 }
 
 export function ArbeidsforholdKildeTag(): ReactElement {
-    return <KildeTag>AF</KildeTag>
+    return <KildeTag>AF</KildeTag>;
 }
 
 export function SaksbehandlerKildeTag(): ReactElement {
@@ -63,12 +64,12 @@ export function SaksbehandlerKildeTag(): ReactElement {
         <KildeTag>
             <PersonPencilFillIcon aria-label="Saksbehandler" />
         </KildeTag>
-    )
+    );
 }
 
 function KildeTag({ children, ...rest }: ComponentPropsWithoutRef<'div'>): ReactElement {
-    const isString = typeof children === 'string'
-    const styleKey = isString ? children : undefined
+    const isString = typeof children === 'string';
+    const styleKey = isString ? children : undefined;
 
     return (
         <div
@@ -82,7 +83,7 @@ function KildeTag({ children, ...rest }: ComponentPropsWithoutRef<'div'>): React
         >
             {isString ? <span className="translate-y-[0.5px] transform text-xs">{children}</span> : children}
         </div>
-    )
+    );
 }
 
 const stylesMap: Record<string, string> = {
@@ -90,4 +91,4 @@ const stylesMap: Record<string, string> = {
     IM: 'border-ax-border-warning bg-ax-meta-lime-100',
     SØ: 'border-ax-border-meta-purple bg-ax-bg-meta-purple-moderate',
     PI: 'border-ax-border-neutral-strong bg-ax-bg-neutral-moderate',
-}
+};

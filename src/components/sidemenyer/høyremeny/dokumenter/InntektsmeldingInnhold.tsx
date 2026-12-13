@@ -1,7 +1,10 @@
-import { PropsWithChildren, ReactElement } from 'react'
-import { BodyShort, Button, HStack, VStack } from '@navikt/ds-react'
-import { BriefcaseIcon } from '@navikt/aksel-icons'
+import { PropsWithChildren, ReactElement } from 'react';
 
+import { BriefcaseIcon } from '@navikt/aksel-icons';
+import { BodyShort, Button, HStack, VStack } from '@navikt/ds-react';
+
+import { useDokumentVisningContext } from '@/app/person/[pseudoId]/dokumentVisningContext';
+import { Organisasjonsnavn } from '@components/organisasjon/Organisasjonsnavn';
 import {
     EndringIRefusjon,
     GjenopptakelseNaturalytelse,
@@ -10,16 +13,15 @@ import {
     OpphørAvNaturalYtelse,
     Periode,
     Refusjon as RefusjonType,
-} from '@schemas/inntektsmelding'
-import { Organisasjonsnavn } from '@components/organisasjon/Organisasjonsnavn'
-import { getFormattedDateString, getFormattedDatetimeString } from '@utils/date-format'
-import { formaterBeløpKroner } from '@schemas/pengerUtils'
-import { useDokumentVisningContext } from '@/app/person/[pseudoId]/dokumentVisningContext'
-import { notNull } from '@utils/tsUtils'
+} from '@schemas/inntektsmelding';
+import { formaterBeløpKroner } from '@schemas/pengerUtils';
+import { getFormattedDateString, getFormattedDatetimeString } from '@utils/date-format';
+import { notNull } from '@utils/tsUtils';
 
 export function InntektsmeldingInnhold({ inntektsmelding }: { inntektsmelding: Inntektsmelding }): ReactElement {
-    const { dokumentStateMap, selectDokument } = useDokumentVisningContext()
-    const { isSelected = false, showSelectButton = false } = dokumentStateMap?.[inntektsmelding.inntektsmeldingId] ?? {}
+    const { dokumentStateMap, selectDokument } = useDokumentVisningContext();
+    const { isSelected = false, showSelectButton = false } =
+        dokumentStateMap?.[inntektsmelding.inntektsmeldingId] ?? {};
 
     return (
         <VStack
@@ -91,11 +93,11 @@ export function InntektsmeldingInnhold({ inntektsmelding }: { inntektsmelding: I
                 </Button>
             )}
         </VStack>
-    )
+    );
 }
 
 export function Details({ label, children }: PropsWithChildren<{ label: string }>): ReactElement | null {
-    if (children == null) return null
+    if (children == null) return null;
 
     return (
         <VStack gap="space-4">
@@ -104,11 +106,11 @@ export function Details({ label, children }: PropsWithChildren<{ label: string }
             </BodyShort>
             <BodyShort size="small">{children}</BodyShort>
         </VStack>
-    )
+    );
 }
 
 function InntektEndringsÅrsaker({ årsaker }: { årsaker: InntektEndringÅrsak[] }): ReactElement | null {
-    if (årsaker.length === 0) return null
+    if (årsaker.length === 0) return null;
     return (
         <VStack gap="space-4">
             <BodyShort weight="semibold" size="small">
@@ -145,11 +147,11 @@ function InntektEndringsÅrsaker({ årsaker }: { årsaker: InntektEndringÅrsak[
                 ))}
             </ul>
         </VStack>
-    )
+    );
 }
 
 function Perioder({ label, perioder }: { label: string; perioder: Periode[] }): ReactElement | null {
-    if (perioder.length === 0) return null
+    if (perioder.length === 0) return null;
 
     return (
         <VStack gap="space-4">
@@ -162,11 +164,11 @@ function Perioder({ label, perioder }: { label: string; perioder: Periode[] }): 
                 </BodyShort>
             ))}
         </VStack>
-    )
+    );
 }
 
 function EndringIRefusjoner({ endringer }: { endringer: EndringIRefusjon[] }): ReactElement | null {
-    if (endringer.length === 0) return null
+    if (endringer.length === 0) return null;
     return (
         <VStack gap="space-4">
             <BodyShort weight="semibold" size="small">
@@ -187,7 +189,7 @@ function EndringIRefusjoner({ endringer }: { endringer: EndringIRefusjon[] }): R
                 ))}
             </VStack>
         </VStack>
-    )
+    );
 }
 
 function Refusjon({ refusjon }: { refusjon: RefusjonType }): ReactElement | null {
@@ -203,22 +205,22 @@ function Refusjon({ refusjon }: { refusjon: RefusjonType }): ReactElement | null
                 <BodyShort size="small">Opphørsdato: {getFormattedDateString(refusjon.opphoersdato)}</BodyShort>
             )}
         </VStack>
-    )
+    );
 }
 
 function Naturalytelser({
     label,
     naturalytelser,
 }: {
-    label: string
-    naturalytelser: OpphørAvNaturalYtelse[] | GjenopptakelseNaturalytelse[]
+    label: string;
+    naturalytelser: OpphørAvNaturalYtelse[] | GjenopptakelseNaturalytelse[];
 }): ReactElement | null {
-    if (naturalytelser.length === 0) return null
+    if (naturalytelser.length === 0) return null;
     const normalized = naturalytelser.map((ytelse) => ({
         naturalytelse: 'naturalytelse' in ytelse ? ytelse.naturalytelse : ytelse.naturalYtelse,
         fom: ytelse.fom,
         beloepPrMnd: ytelse.beloepPrMnd,
-    }))
+    }));
     return (
         <VStack gap="space-4">
             <BodyShort weight="semibold" size="small">
@@ -234,53 +236,53 @@ function Naturalytelser({
                 </VStack>
             ))}
         </VStack>
-    )
+    );
 }
 
 function årsakmapper(aarsak: string): string {
     switch (aarsak) {
         case 'NyStilling':
-            return 'Ny stilling'
+            return 'Ny stilling';
         case 'NyStillingsprosent':
-            return 'Ny stillingsprosent'
+            return 'Ny stillingsprosent';
         case 'Sykefravaer':
-            return 'Sykefravær'
+            return 'Sykefravær';
         case 'VarigLonnsendring':
-            return 'Varig lønnsendring'
+            return 'Varig lønnsendring';
     }
-    return aarsak
+    return aarsak;
 }
 
 function begrunnelseForReduksjonEllerIkkeUtbetaltMapper(begrunnelse: string): string {
     switch (begrunnelse) {
         case 'ArbeidOpphoert':
-            return 'Arbeid opphørt'
+            return 'Arbeid opphørt';
         case 'BeskjedGittForSent':
-            return 'Beskjed gitt for sent'
+            return 'Beskjed gitt for sent';
         case 'BetvilerArbeidsufoerhet':
-            return 'Betviler arbeidsuførhet'
+            return 'Betviler arbeidsuførhet';
         case 'FerieEllerAvspasering':
-            return 'Ferie eller avspasering'
+            return 'Ferie eller avspasering';
         case 'FiskerMedHyre':
-            return 'Fisker med hyre'
+            return 'Fisker med hyre';
         case 'FravaerUtenGyldigGrunn':
-            return 'Fravær uten gyldig grunn'
+            return 'Fravær uten gyldig grunn';
         case 'IkkeFravaer':
-            return 'Ikke fravær'
+            return 'Ikke fravær';
         case 'IkkeFullStillingsandel':
-            return 'Ikke full stillingsandel'
+            return 'Ikke full stillingsandel';
         case 'IkkeLoenn':
-            return 'Ikke lønn'
+            return 'Ikke lønn';
         case 'LovligFravaer':
-            return 'Lovlig fravær'
+            return 'Lovlig fravær';
         case 'ManglerOpptjening':
-            return 'Mangler opptjening'
+            return 'Mangler opptjening';
         case 'Saerregler':
-            return 'Særregler'
+            return 'Særregler';
         case 'StreikEllerLockout':
-            return 'Streik eller lockout'
+            return 'Streik eller lockout';
         case 'TidligereVirksomhet':
-            return 'Tidligere virksomhet'
+            return 'Tidligere virksomhet';
     }
-    return begrunnelse
+    return begrunnelse;
 }

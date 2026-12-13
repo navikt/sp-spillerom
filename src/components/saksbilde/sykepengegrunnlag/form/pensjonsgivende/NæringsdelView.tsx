@@ -1,16 +1,17 @@
-import React, { ReactElement } from 'react'
-import { Table } from '@navikt/ds-react'
+import React, { ReactElement } from 'react';
 
-import { Næringsdel } from '@schemas/sykepengegrunnlag'
-import { formaterBeløpKroner } from '@schemas/pengerUtils'
+import { Table } from '@navikt/ds-react';
+
+import { formaterBeløpKroner } from '@schemas/pengerUtils';
+import { Næringsdel } from '@schemas/sykepengegrunnlag';
 
 type NæringsdelViewProps = {
-    næringsdel?: Næringsdel | null
-}
+    næringsdel?: Næringsdel | null;
+};
 
 export function NæringsdelView({ næringsdel }: NæringsdelViewProps): ReactElement {
     if (!næringsdel) {
-        return <></>
+        return <></>;
     }
     return (
         <>
@@ -41,5 +42,5 @@ export function NæringsdelView({ næringsdel }: NæringsdelViewProps): ReactEle
                 </Table.Body>
             </Table>
         </>
-    )
+    );
 }

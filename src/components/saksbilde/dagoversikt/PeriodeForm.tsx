@@ -1,18 +1,19 @@
-'use client'
+'use client';
 
-import React, { ReactElement, useState } from 'react'
-import { BodyShort, Button, DatePicker, Heading, HStack, useRangeDatepicker, VStack } from '@navikt/ds-react'
-import { CheckmarkIcon, PencilIcon, PlusIcon, XMarkIcon } from '@navikt/aksel-icons'
-import dayjs from 'dayjs'
-import { type Control, useController, useFieldArray, useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod/v4'
+import dayjs from 'dayjs';
+import React, { ReactElement, useState } from 'react';
+import { type Control, useController, useFieldArray, useForm } from 'react-hook-form';
+import { z } from 'zod/v4';
 
-import { useOppdaterYrkesaktivitetPerioder } from '@hooks/mutations/useOppdaterYrkesaktivitet'
-import { useAktivBehandling } from '@hooks/queries/useAktivBehandling'
-import { type Perioder, type Periodetype, type Yrkesaktivitet } from '@schemas/yrkesaktivitet'
-import { YrkesaktivitetKategorisering } from '@schemas/yrkesaktivitetKategorisering'
-import { getFormattedDateString } from '@utils/date-format'
+import { CheckmarkIcon, PencilIcon, PlusIcon, XMarkIcon } from '@navikt/aksel-icons';
+import { BodyShort, Button, DatePicker, Heading, HStack, useRangeDatepicker, VStack } from '@navikt/ds-react';
+
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useOppdaterYrkesaktivitetPerioder } from '@hooks/mutations/useOppdaterYrkesaktivitet';
+import { useAktivBehandling } from '@hooks/queries/useAktivBehandling';
+import { type Perioder, type Periodetype, type Yrkesaktivitet } from '@schemas/yrkesaktivitet';
+import { YrkesaktivitetKategorisering } from '@schemas/yrkesaktivitetKategorisering';
+import { getFormattedDateString } from '@utils/date-format';
 
 // Schema for form validering
 const periodeFormSchema = z.object({
@@ -25,38 +26,38 @@ const periodeFormSchema = z.object({
         )
         .refine((perioder) => {
             return perioder.every((periode) => {
-                if (!periode.fom || !periode.tom) return true
-                const fomDate = dayjs(periode.fom)
-                const tomDate = dayjs(periode.tom)
-                return fomDate.isValid() && tomDate.isValid() && fomDate.isSameOrBefore(tomDate)
-            })
+                if (!periode.fom || !periode.tom) return true;
+                const fomDate = dayjs(periode.fom);
+                const tomDate = dayjs(periode.tom);
+                return fomDate.isValid() && tomDate.isValid() && fomDate.isSameOrBefore(tomDate);
+            });
         }, 'Fra dato må være før eller lik til dato'),
-})
+});
 
-type PeriodeFormData = z.infer<typeof periodeFormSchema>
+type PeriodeFormData = z.infer<typeof periodeFormSchema>;
 
 interface PeriodeFormProps {
-    yrkesaktivitet: Yrkesaktivitet
-    kanSaksbehandles: boolean
+    yrkesaktivitet: Yrkesaktivitet;
+    kanSaksbehandles: boolean;
 }
 
 export function PeriodeForm({ yrkesaktivitet, kanSaksbehandles }: PeriodeFormProps): ReactElement {
-    const [erIRedigeringsmodus, setErIRedigeringsmodus] = useState(false)
+    const [erIRedigeringsmodus, setErIRedigeringsmodus] = useState(false);
 
-    const aktivSaksbehandlingsperiode = useAktivBehandling()
+    const aktivSaksbehandlingsperiode = useAktivBehandling();
     const defaultMonth = React.useMemo(
         () =>
             aktivSaksbehandlingsperiode?.fom
                 ? dayjs(aktivSaksbehandlingsperiode.fom).startOf('month').toDate()
                 : undefined,
         [aktivSaksbehandlingsperiode],
-    )
+    );
 
-    const mutation = useOppdaterYrkesaktivitetPerioder()
+    const mutation = useOppdaterYrkesaktivitetPerioder();
 
     // Bestem periode-type basert på yrkesaktivitet
-    const periodeType: Periodetype = getPeriodeType(yrkesaktivitet.kategorisering)
-    const periodeTypeText = getPeriodeTypeText(periodeType)
+    const periodeType: Periodetype = getPeriodeType(yrkesaktivitet.kategorisering);
+    const periodeTypeText = getPeriodeTypeText(periodeType);
 
     const {
         control,
@@ -69,58 +70,58 @@ export function PeriodeForm({ yrkesaktivitet, kanSaksbehandles }: PeriodeFormPro
             perioder: yrkesaktivitet.perioder?.perioder || [],
         },
         mode: 'onChange',
-    })
+    });
 
     const { fields, append, remove } = useFieldArray({
         control,
         name: 'perioder',
-    })
+    });
 
     const handleStartRedigering = () => {
-        setErIRedigeringsmodus(true)
-        const eksisterendePerioder = yrkesaktivitet.perioder?.perioder || []
+        setErIRedigeringsmodus(true);
+        const eksisterendePerioder = yrkesaktivitet.perioder?.perioder || [];
 
         // Hvis ingen perioder eksisterer, legg til en tom periode
-        const initialPerioder = eksisterendePerioder.length > 0 ? eksisterendePerioder : [{ fom: '', tom: '' }]
+        const initialPerioder = eksisterendePerioder.length > 0 ? eksisterendePerioder : [{ fom: '', tom: '' }];
 
         reset({
             perioder: initialPerioder,
-        })
-    }
+        });
+    };
 
     const handleAvbryt = () => {
-        setErIRedigeringsmodus(false)
+        setErIRedigeringsmodus(false);
         reset({
             perioder: yrkesaktivitet.perioder?.perioder || [],
-        })
-    }
+        });
+    };
 
     const onSubmit = async (data: PeriodeFormData) => {
         try {
             const perioderData: Perioder | null =
-                data.perioder.length > 0 ? { type: periodeType, perioder: data.perioder } : null
+                data.perioder.length > 0 ? { type: periodeType, perioder: data.perioder } : null;
 
             await mutation.mutateAsync({
                 yrkesaktivitetId: yrkesaktivitet.id,
                 perioder: perioderData,
-            })
+            });
 
-            setErIRedigeringsmodus(false)
+            setErIRedigeringsmodus(false);
         } catch {
             // Feil håndteres av mutation
         }
-    }
+    };
 
     const handleLeggTilPeriode = () => {
-        append({ fom: '', tom: '' })
-    }
+        append({ fom: '', tom: '' });
+    };
 
     const handleFjernPeriode = (index: number) => {
-        remove(index)
-    }
+        remove(index);
+    };
 
     if (!kanSaksbehandles) {
-        return <PeriodeVisning perioder={yrkesaktivitet.perioder} periodeTypeText={periodeTypeText} />
+        return <PeriodeVisning perioder={yrkesaktivitet.perioder} periodeTypeText={periodeTypeText} />;
     }
 
     if (!erIRedigeringsmodus) {
@@ -130,7 +131,7 @@ export function PeriodeForm({ yrkesaktivitet, kanSaksbehandles }: PeriodeFormPro
                 <Button size="small" variant="secondary" onClick={handleStartRedigering}>
                     Legg til {periodeTypeText.toLowerCase()}
                 </Button>
-            )
+            );
         }
 
         // Hvis perioder er registrert, vis dem med redigeringsknapp
@@ -140,7 +141,7 @@ export function PeriodeForm({ yrkesaktivitet, kanSaksbehandles }: PeriodeFormPro
                 periodeTypeText={periodeTypeText}
                 onRediger={handleStartRedigering}
             />
-        )
+        );
     }
 
     return (
@@ -225,7 +226,7 @@ export function PeriodeForm({ yrkesaktivitet, kanSaksbehandles }: PeriodeFormPro
                 </VStack>
             </VStack>
         </form>
-    )
+    );
 }
 
 function PeriodeVisning({
@@ -233,12 +234,12 @@ function PeriodeVisning({
     periodeTypeText,
     onRediger,
 }: {
-    perioder: Perioder | null
-    periodeTypeText: string
-    onRediger?: () => void
+    perioder: Perioder | null;
+    periodeTypeText: string;
+    onRediger?: () => void;
 }): ReactElement {
     if (!perioder || perioder.perioder.length === 0) {
-        return <></>
+        return <></>;
     }
 
     return (
@@ -259,18 +260,18 @@ function PeriodeVisning({
                 ))}
             </VStack>
         </VStack>
-    )
+    );
 }
 
 interface PeriodeRangePickerProps {
-    control: Control<PeriodeFormData>
-    fomName: `perioder.${number}.fom`
-    tomName: `perioder.${number}.tom`
-    defaultMonth?: Date
+    control: Control<PeriodeFormData>;
+    fomName: `perioder.${number}.fom`;
+    tomName: `perioder.${number}.tom`;
+    defaultMonth?: Date;
     errors?: {
-        fom?: string
-        tom?: string
-    }
+        fom?: string;
+        tom?: string;
+    };
 }
 
 function PeriodeRangePicker({
@@ -280,26 +281,26 @@ function PeriodeRangePicker({
     defaultMonth,
     errors,
 }: PeriodeRangePickerProps): ReactElement {
-    const { field: fomField } = useController({ control, name: fomName })
-    const { field: tomField } = useController({ control, name: tomName })
+    const { field: fomField } = useController({ control, name: fomName });
+    const { field: tomField } = useController({ control, name: tomName });
 
     const selectedRange = React.useMemo(() => {
-        const from = fomField.value ? dayjs(fomField.value).toDate() : undefined
-        const to = tomField.value ? dayjs(tomField.value).toDate() : undefined
-        if (!from && !to) return undefined
-        return { from, to }
-    }, [fomField.value, tomField.value])
+        const from = fomField.value ? dayjs(fomField.value).toDate() : undefined;
+        const to = tomField.value ? dayjs(tomField.value).toDate() : undefined;
+        if (!from && !to) return undefined;
+        return { from, to };
+    }, [fomField.value, tomField.value]);
 
     const { datepickerProps, fromInputProps, toInputProps } = useRangeDatepicker({
         defaultSelected: selectedRange,
         defaultMonth,
         onRangeChange: (range) => {
-            const fom = range?.from ? dayjs(range.from).format('YYYY-MM-DD') : ''
-            const tom = range?.to ? dayjs(range.to).format('YYYY-MM-DD') : ''
-            fomField.onChange(fom)
-            tomField.onChange(tom)
+            const fom = range?.from ? dayjs(range.from).format('YYYY-MM-DD') : '';
+            const tom = range?.to ? dayjs(range.to).format('YYYY-MM-DD') : '';
+            fomField.onChange(fom);
+            tomField.onChange(tom);
         },
-    })
+    });
 
     return (
         <DatePicker {...datepickerProps}>
@@ -320,31 +321,31 @@ function PeriodeRangePicker({
                 />
             </HStack>
         </DatePicker>
-    )
+    );
 }
 
 function getPeriodeType(kategorisering: YrkesaktivitetKategorisering): Periodetype {
     switch (kategorisering.inntektskategori) {
         case 'ARBEIDSTAKER':
-            return 'ARBEIDSGIVERPERIODE'
+            return 'ARBEIDSGIVERPERIODE';
         case 'SELVSTENDIG_NÆRINGSDRIVENDE':
-            return 'VENTETID'
+            return 'VENTETID';
         case 'INAKTIV':
-            return 'VENTETID_INAKTIV'
+            return 'VENTETID_INAKTIV';
         default:
-            return 'ARBEIDSGIVERPERIODE' // Fallback
+            return 'ARBEIDSGIVERPERIODE'; // Fallback
     }
 }
 
 function getPeriodeTypeText(periodeType: Periodetype): string {
     switch (periodeType) {
         case 'ARBEIDSGIVERPERIODE':
-            return 'Arbeidsgiverperiode'
+            return 'Arbeidsgiverperiode';
         case 'VENTETID':
-            return 'Ventetid'
+            return 'Ventetid';
         case 'VENTETID_INAKTIV':
-            return 'Ventetid inaktiv'
+            return 'Ventetid inaktiv';
         default:
-            return 'Periode'
+            return 'Periode';
     }
 }

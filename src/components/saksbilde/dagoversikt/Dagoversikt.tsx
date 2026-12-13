@@ -1,27 +1,20 @@
-'use client'
+'use client';
 
-import React, { ReactElement, useRef, useState } from 'react'
-import { Alert, BodyShort, Button, Checkbox, Heading, HStack, Table, Tabs, VStack } from '@navikt/ds-react'
-import { TabsList, TabsPanel, TabsTab } from '@navikt/ds-react/Tabs'
-import { TableBody, TableDataCell, TableHeader, TableHeaderCell, TableRow } from '@navikt/ds-react/Table'
-import { PersonPencilIcon } from '@navikt/aksel-icons'
+import React, { ReactElement, useRef, useState } from 'react';
 
-import { Dagoversikt as _Dagoversikt } from '@schemas/dagoversikt'
-import { SaksbildePanel } from '@components/saksbilde/SaksbildePanel'
-import { useYrkesaktivitet } from '@hooks/queries/useYrkesaktivitet'
-import { useUtbetalingsberegning } from '@hooks/queries/useUtbetalingsberegning'
-import { getFormattedDateString } from '@utils/date-format'
-import { useKanSaksbehandles } from '@hooks/queries/useKanSaksbehandles'
-import { cn } from '@utils/tw'
-import { DagendringForm } from '@components/saksbilde/dagoversikt/DagendringForm'
-import { PeriodeForm } from '@components/saksbilde/dagoversikt/PeriodeForm'
-import { FetchError } from '@components/saksbilde/FetchError'
-import { useKodeverk } from '@/hooks/queries/useKodeverk'
-import { erHelg } from '@utils/erHelg'
-import { Yrkesaktivitet } from '@schemas/yrkesaktivitet'
-import { formaterBeløpKroner } from '@schemas/pengerUtils'
-import { DagoversiktKildeTag } from '@components/ikoner/kilde/kildeTags'
-import { AvslåttBegrunnelser } from '@components/saksbilde/dagoversikt/AvslåttBegrunnelser'
+import { PersonPencilIcon } from '@navikt/aksel-icons';
+import { Alert, BodyShort, Button, Checkbox, Heading, HStack, Table, Tabs, VStack } from '@navikt/ds-react';
+import { TableBody, TableDataCell, TableHeader, TableHeaderCell, TableRow } from '@navikt/ds-react/Table';
+import { TabsList, TabsPanel, TabsTab } from '@navikt/ds-react/Tabs';
+
+import { useKodeverk } from '@/hooks/queries/useKodeverk';
+import { DagoversiktKildeTag } from '@components/ikoner/kilde/kildeTags';
+import { FetchError } from '@components/saksbilde/FetchError';
+import { SaksbildePanel } from '@components/saksbilde/SaksbildePanel';
+import { AvslåttBegrunnelser } from '@components/saksbilde/dagoversikt/AvslåttBegrunnelser';
+import { ComparisonTable } from '@components/saksbilde/dagoversikt/ComparisonTable';
+import { DagendringForm } from '@components/saksbilde/dagoversikt/DagendringForm';
+import { PeriodeForm } from '@components/saksbilde/dagoversikt/PeriodeForm';
 import {
     erDagIPeriode,
     finnUtbetalingsdata,
@@ -30,20 +23,28 @@ import {
     getDagtypeText,
     sumArbeidsgiverbeløpForYrkesaktivitet,
     sumPersonbeløpForYrkesaktivitet,
-} from '@components/saksbilde/dagoversikt/dagoversiktUtils'
-import { ComparisonTable } from '@components/saksbilde/dagoversikt/ComparisonTable'
+} from '@components/saksbilde/dagoversikt/dagoversiktUtils';
 import {
     countUtbetalingsdagerForYrkesaktivitet,
     formaterDager,
-} from '@components/sidemenyer/venstremeny/Utbetalingsdager'
-import { BeregningResponse } from '@schemas/utbetalingsberegning'
+} from '@components/sidemenyer/venstremeny/Utbetalingsdager';
+import { useKanSaksbehandles } from '@hooks/queries/useKanSaksbehandles';
+import { useUtbetalingsberegning } from '@hooks/queries/useUtbetalingsberegning';
+import { useYrkesaktivitet } from '@hooks/queries/useYrkesaktivitet';
+import { Dagoversikt as _Dagoversikt } from '@schemas/dagoversikt';
+import { formaterBeløpKroner } from '@schemas/pengerUtils';
+import { BeregningResponse } from '@schemas/utbetalingsberegning';
+import { Yrkesaktivitet } from '@schemas/yrkesaktivitet';
+import { getFormattedDateString } from '@utils/date-format';
+import { erHelg } from '@utils/erHelg';
+import { cn } from '@utils/tw';
 
-import { getInntektsforholdDisplayText } from '../yrkesaktivitet/yrkesaktivitetVisningTekst'
+import { getInntektsforholdDisplayText } from '../yrkesaktivitet/yrkesaktivitetVisningTekst';
 
-export type YrkesaktivitetMedDagoversikt = Yrkesaktivitet & { dagoversikt: NonNullable<_Dagoversikt> }
+export type YrkesaktivitetMedDagoversikt = Yrkesaktivitet & { dagoversikt: NonNullable<_Dagoversikt> };
 
 interface DagoversiktProps {
-    value: string
+    value: string;
 }
 
 export function Dagoversikt({ value }: DagoversiktProps): ReactElement {
@@ -52,82 +53,82 @@ export function Dagoversikt({ value }: DagoversiktProps): ReactElement {
         isLoading: yrkesaktivitetLoading,
         isError: yrkesaktivitetError,
         refetch,
-    } = useYrkesaktivitet()
-    const { data: utbetalingsberegning } = useUtbetalingsberegning()
-    const { data: kodeverk = [] } = useKodeverk()
-    const kanSaksbehandles = useKanSaksbehandles()
-    const [aktivYrkesaktivitetId, setAktivYrkesaktivitetId] = useState<string>()
-    const [erIRedigeringsmodus, setErIRedigeringsmodus] = useState(false)
-    const [valgteDatoer, setValgteDatoer] = useState<Set<string>>(new Set())
-    const lastChecked = useRef<string | null>(null)
+    } = useYrkesaktivitet();
+    const { data: utbetalingsberegning } = useUtbetalingsberegning();
+    const { data: kodeverk = [] } = useKodeverk();
+    const kanSaksbehandles = useKanSaksbehandles();
+    const [aktivYrkesaktivitetId, setAktivYrkesaktivitetId] = useState<string>();
+    const [erIRedigeringsmodus, setErIRedigeringsmodus] = useState(false);
+    const [valgteDatoer, setValgteDatoer] = useState<Set<string>>(new Set());
+    const lastChecked = useRef<string | null>(null);
 
     // Filtrer kun yrkesaktiviteter som har dagoversikt med innhold
     const yrkesaktivitetMedDagoversikt =
         yrkesaktiviteter?.filter(
             (ya): ya is YrkesaktivitetMedDagoversikt => ya.dagoversikt != null && ya.dagoversikt.length > 0,
-        ) ?? []
+        ) ?? [];
 
     // Sett første yrkesaktivitet som aktivt hvis det ikke er sett
     const aktivYrkesaktivitet = aktivYrkesaktivitetId
         ? yrkesaktivitetMedDagoversikt.find((ya) => ya.id === aktivYrkesaktivitetId)
-        : yrkesaktivitetMedDagoversikt[0]
+        : yrkesaktivitetMedDagoversikt[0];
 
-    const aktivYrkesaktivitetDagoversikt = aktivYrkesaktivitet?.dagoversikt || []
+    const aktivYrkesaktivitetDagoversikt = aktivYrkesaktivitet?.dagoversikt || [];
 
     // Sjekk om alle dager er valgt for aktiv yrkesaktivitet
     const erAlleValgt =
         aktivYrkesaktivitetDagoversikt.length > 0 &&
-        aktivYrkesaktivitetDagoversikt.every((dag) => valgteDatoer.has(dag.dato))
+        aktivYrkesaktivitetDagoversikt.every((dag) => valgteDatoer.has(dag.dato));
 
     // Sjekk om noen dager er valgt (for indeterminate state)
-    const erNoenValgt = aktivYrkesaktivitetDagoversikt.some((dag) => valgteDatoer.has(dag.dato))
+    const erNoenValgt = aktivYrkesaktivitetDagoversikt.some((dag) => valgteDatoer.has(dag.dato));
 
     const handleCheckboxClick = (dato: string, event: React.MouseEvent<HTMLInputElement>) => {
-        const checked = event.currentTarget.checked
+        const checked = event.currentTarget.checked;
         const toggle = (set: Set<string>, date: string) => {
             if (checked) {
-                set.add(date)
+                set.add(date);
             } else {
-                set.delete(date)
+                set.delete(date);
             }
-        }
+        };
 
         if (event.shiftKey && lastChecked.current) {
-            const dates = aktivYrkesaktivitetDagoversikt.map((dag) => dag.dato)
-            const startIndex = dates.indexOf(lastChecked.current)
-            const endIndex = dates.indexOf(dato)
+            const dates = aktivYrkesaktivitetDagoversikt.map((dag) => dag.dato);
+            const startIndex = dates.indexOf(lastChecked.current);
+            const endIndex = dates.indexOf(dato);
 
             if (startIndex !== -1 && endIndex !== -1) {
-                const [min, max] = [Math.min(startIndex, endIndex), Math.max(startIndex, endIndex)]
+                const [min, max] = [Math.min(startIndex, endIndex), Math.max(startIndex, endIndex)];
                 setValgteDatoer((prev) => {
-                    const newSet = new Set(prev)
-                    dates.slice(min, max + 1).forEach((date) => toggle(newSet, date))
-                    return newSet
-                })
-                lastChecked.current = dato
-                return
+                    const newSet = new Set(prev);
+                    dates.slice(min, max + 1).forEach((date) => toggle(newSet, date));
+                    return newSet;
+                });
+                lastChecked.current = dato;
+                return;
             }
         }
 
         setValgteDatoer((prev) => {
-            const newSet = new Set(prev)
-            toggle(newSet, dato)
-            return newSet
-        })
-        lastChecked.current = dato
-    }
+            const newSet = new Set(prev);
+            toggle(newSet, dato);
+            return newSet;
+        });
+        lastChecked.current = dato;
+    };
 
     const handleVelgAlle = (valgt: boolean) => {
-        setValgteDatoer(valgt ? new Set(aktivYrkesaktivitetDagoversikt.map((dag) => dag.dato)) : new Set())
-    }
+        setValgteDatoer(valgt ? new Set(aktivYrkesaktivitetDagoversikt.map((dag) => dag.dato)) : new Set());
+    };
 
     const handleAvbrytRedigering = () => {
-        setErIRedigeringsmodus(false)
-        setValgteDatoer(new Set())
-    }
+        setErIRedigeringsmodus(false);
+        setValgteDatoer(new Set());
+    };
 
     if (yrkesaktivitetLoading) {
-        return <SaksbildePanel value={value}>Laster dagoversikt...</SaksbildePanel>
+        return <SaksbildePanel value={value}>Laster dagoversikt...</SaksbildePanel>;
     }
 
     if (yrkesaktivitetError) {
@@ -135,7 +136,7 @@ export function Dagoversikt({ value }: DagoversiktProps): ReactElement {
             <SaksbildePanel value={value}>
                 <FetchError refetch={refetch} message="Kunne ikke laste dagoversikt." />
             </SaksbildePanel>
-        )
+        );
     }
 
     if (yrkesaktivitetMedDagoversikt.length === 0) {
@@ -146,7 +147,7 @@ export function Dagoversikt({ value }: DagoversiktProps): ReactElement {
                     <BodyShort>Det finnes ingen yrkesaktivitet for denne behandlingen med dagoversikt.</BodyShort>
                 </Alert>
             </SaksbildePanel>
-        )
+        );
     }
 
     return (
@@ -263,13 +264,17 @@ export function Dagoversikt({ value }: DagoversiktProps): ReactElement {
                                         {yrkesaktivitet.dagoversikt.map((dag, i) => {
                                             const utbetalingsdata = utbetalingsberegning
                                                 ? finnUtbetalingsdata(utbetalingsberegning, yrkesaktivitet.id, dag.dato)
-                                                : null
+                                                : null;
 
-                                            const erHelgedag = erHelg(new Date(dag.dato))
-                                            const erAGP = erDagIPeriode(dag.dato, 'ARBEIDSGIVERPERIODE', yrkesaktivitet)
+                                            const erHelgedag = erHelg(new Date(dag.dato));
+                                            const erAGP = erDagIPeriode(
+                                                dag.dato,
+                                                'ARBEIDSGIVERPERIODE',
+                                                yrkesaktivitet,
+                                            );
                                             const erVentetid =
                                                 erDagIPeriode(dag.dato, 'VENTETID', yrkesaktivitet) ||
-                                                erDagIPeriode(dag.dato, 'VENTETID_INAKTIV', yrkesaktivitet)
+                                                erDagIPeriode(dag.dato, 'VENTETID_INAKTIV', yrkesaktivitet);
 
                                             return (
                                                 <TableRow
@@ -350,7 +355,7 @@ export function Dagoversikt({ value }: DagoversiktProps): ReactElement {
                                                         ) : null}
                                                     </TableDataCell>
                                                 </TableRow>
-                                            )
+                                            );
                                         })}
                                     </TableBody>
                                 </Table>
@@ -372,12 +377,12 @@ export function Dagoversikt({ value }: DagoversiktProps): ReactElement {
                 ))}
             </Tabs>
         </SaksbildePanel>
-    )
+    );
 }
 
 interface TotalRowProps {
-    utbetalingsberegning: BeregningResponse | null | undefined
-    yrkesaktivitetId: string
+    utbetalingsberegning: BeregningResponse | null | undefined;
+    yrkesaktivitetId: string;
 }
 
 function TotalRow({ utbetalingsberegning, yrkesaktivitetId }: TotalRowProps): ReactElement {
@@ -409,5 +414,5 @@ function TotalRow({ utbetalingsberegning, yrkesaktivitetId }: TotalRowProps): Re
             <TableDataCell className="border-b border-ax-neutral-900" />
             <TableDataCell className="border-b border-ax-neutral-900" />
         </TableRow>
-    )
+    );
 }

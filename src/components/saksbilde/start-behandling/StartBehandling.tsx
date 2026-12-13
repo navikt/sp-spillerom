@@ -1,6 +1,12 @@
-'use client'
+'use client';
 
-import { ReactElement, useState } from 'react'
+import dayjs from 'dayjs';
+import { useRouter } from 'next/navigation';
+import { ReactElement, useState } from 'react';
+import { Controller, useForm, useWatch } from 'react-hook-form';
+import { z } from 'zod/v4';
+
+import { ExternalLinkIcon } from '@navikt/aksel-icons';
 import {
     Alert,
     Box,
@@ -12,27 +18,22 @@ import {
     Label,
     Switch,
     useDatepicker,
-} from '@navikt/ds-react'
-import { ExternalLinkIcon } from '@navikt/aksel-icons'
-import dayjs from 'dayjs'
-import { useRouter } from 'next/navigation'
-import { Controller, useForm, useWatch } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod/v4'
+} from '@navikt/ds-react';
 
-import { SaksbildePanel } from '@components/saksbilde/SaksbildePanel'
-import { useSoknader } from '@hooks/queries/useSoknader'
-import { useSoknad } from '@hooks/queries/useSoknad'
-import { Søknad } from '@/schemas/søknad'
-import { getFormattedDateString } from '@utils/date-format'
-import { formaterArbeidssituasjon } from '@utils/arbeidssituasjon'
-import { useOpprettBehandling } from '@hooks/mutations/useOpprettBehandling'
-import { SøknadsInnhold } from '@components/søknad/SøknadsInnhold'
-import { ProblemDetailsError } from '@utils/ProblemDetailsError'
-import { usePersonRouteParams } from '@hooks/useRouteParams'
+import { Søknad } from '@/schemas/søknad';
+import { SaksbildePanel } from '@components/saksbilde/SaksbildePanel';
+import { SøknadsInnhold } from '@components/søknad/SøknadsInnhold';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useOpprettBehandling } from '@hooks/mutations/useOpprettBehandling';
+import { useSoknad } from '@hooks/queries/useSoknad';
+import { useSoknader } from '@hooks/queries/useSoknader';
+import { usePersonRouteParams } from '@hooks/useRouteParams';
+import { ProblemDetailsError } from '@utils/ProblemDetailsError';
+import { formaterArbeidssituasjon } from '@utils/arbeidssituasjon';
+import { getFormattedDateString } from '@utils/date-format';
 
 interface StartBehandlingProps {
-    value: string
+    value: string;
 }
 
 const startBehandlingSchema = z
@@ -46,9 +47,9 @@ const startBehandlingSchema = z
     .refine(
         (data) => {
             if (!data.isManualMode) {
-                return data.selectedSøknader.length > 0
+                return data.selectedSøknader.length > 0;
             }
-            return true
+            return true;
         },
         {
             path: ['selectedSøknader'],
@@ -58,35 +59,35 @@ const startBehandlingSchema = z
     .refine(
         (data) => {
             if (data.isManualMode) {
-                return data.manualFom && data.manualTom
+                return data.manualFom && data.manualTom;
             }
-            return true
+            return true;
         },
         {
             path: ['manualFom'],
             error: 'Du må velge både fra og til dato',
         },
-    )
+    );
 
-type StartBehandlingFormData = z.infer<typeof startBehandlingSchema>
+type StartBehandlingFormData = z.infer<typeof startBehandlingSchema>;
 
 export function StartBehandling({ value }: StartBehandlingProps): ReactElement {
-    const router = useRouter()
-    const { pseudoId } = usePersonRouteParams()
+    const router = useRouter();
+    const { pseudoId } = usePersonRouteParams();
 
-    const [openSoknadModal, setOpenSoknadModal] = useState(false)
-    const [activeSoknadId, setActiveSoknadId] = useState<string | undefined>(undefined)
-    const { data: aktivSøknad, isLoading: lasterSoknad } = useSoknad(activeSoknadId)
+    const [openSoknadModal, setOpenSoknadModal] = useState(false);
+    const [activeSoknadId, setActiveSoknadId] = useState<string | undefined>(undefined);
+    const { data: aktivSøknad, isLoading: lasterSoknad } = useSoknad(activeSoknadId);
 
-    const { mutate: opprettSaksbehandlingsperiode, isPending, error } = useOpprettBehandling()
+    const { mutate: opprettSaksbehandlingsperiode, isPending, error } = useOpprettBehandling();
 
     // Funksjon for å få feilmelding fra error
     const getErrorMessage = (error: unknown): string => {
         if (error instanceof ProblemDetailsError) {
-            return error.problem.title || 'En feil oppstod ved opprettelse av saksbehandlingsperiode'
+            return error.problem.title || 'En feil oppstod ved opprettelse av saksbehandlingsperiode';
         }
-        return 'En uventet feil oppstod ved opprettelse av saksbehandlingsperiode'
-    }
+        return 'En uventet feil oppstod ved opprettelse av saksbehandlingsperiode';
+    };
 
     const {
         control,
@@ -102,71 +103,71 @@ export function StartBehandling({ value }: StartBehandlingProps): ReactElement {
             manualFom: undefined,
             manualTom: undefined,
         },
-    })
+    });
 
-    const isManualMode = useWatch({ control, name: 'isManualMode' })
-    const validFromDate = useWatch({ control, name: 'validFromDate' })
-    const selectedSøknader = useWatch({ control, name: 'selectedSøknader' })
-    const manualFom = useWatch({ control, name: 'manualFom' })
-    const manualTom = useWatch({ control, name: 'manualTom' })
+    const isManualMode = useWatch({ control, name: 'isManualMode' });
+    const validFromDate = useWatch({ control, name: 'validFromDate' });
+    const selectedSøknader = useWatch({ control, name: 'selectedSøknader' });
+    const manualFom = useWatch({ control, name: 'manualFom' });
+    const manualTom = useWatch({ control, name: 'manualTom' });
 
-    const { data: søknader, isError } = useSoknader(dayjs(validFromDate))
+    const { data: søknader, isError } = useSoknader(dayjs(validFromDate));
 
     const { datepickerProps, inputProps } = useDatepicker({
         onDateChange: (d) => {
-            const parsedDate = dayjs(d)
+            const parsedDate = dayjs(d);
             if (parsedDate.isValid()) {
-                setValue('validFromDate', parsedDate.toDate())
+                setValue('validFromDate', parsedDate.toDate());
             }
         },
         defaultSelected: validFromDate,
-    })
+    });
 
     const { datepickerProps: fomDatepickerProps, inputProps: fomInputProps } = useDatepicker({
         onDateChange: (d) => setValue('manualFom', d),
         defaultSelected: manualFom,
-    })
+    });
 
     const { datepickerProps: tomDatepickerProps, inputProps: tomInputProps } = useDatepicker({
         onDateChange: (d) => setValue('manualTom', d),
         defaultSelected: manualTom,
-    })
+    });
 
-    if (isError) return <></> // vis noe fornuftig
+    if (isError) return <></>; // vis noe fornuftig
 
     const søknaderGruppert = søknader?.reduce((acc: Record<string, Søknad[]>, soknad) => {
-        const key = soknad.arbeidsgiver?.navn || formaterArbeidssituasjon(soknad.arbeidssituasjon) || soknad.type
+        const key = soknad.arbeidsgiver?.navn || formaterArbeidssituasjon(soknad.arbeidssituasjon) || soknad.type;
 
-        acc[key] = acc[key] || []
-        acc[key].push(soknad)
-        return acc
-    }, {})
+        acc[key] = acc[key] || [];
+        acc[key].push(soknad);
+        return acc;
+    }, {});
 
     const onSubmit = (data: StartBehandlingFormData) => {
-        let fom: string
-        let tom: string
+        let fom: string;
+        let tom: string;
 
         if (data.isManualMode) {
-            if (!data.manualFom || !data.manualTom) return // TypeScript guard
-            fom = dayjs(data.manualFom).format('YYYY-MM-DD')
-            tom = dayjs(data.manualTom).format('YYYY-MM-DD')
+            if (!data.manualFom || !data.manualTom) return; // TypeScript guard
+            fom = dayjs(data.manualFom).format('YYYY-MM-DD');
+            tom = dayjs(data.manualTom).format('YYYY-MM-DD');
         } else {
-            const valgteSøknader = søknader?.filter((s) => data.selectedSøknader.includes(s.id)) || []
-            if (valgteSøknader.length === 0) return
+            const valgteSøknader = søknader?.filter((s) => data.selectedSøknader.includes(s.id)) || [];
+            if (valgteSøknader.length === 0) return;
 
             const minFom = valgteSøknader.reduce((min, søknad) => {
-                if (!søknad.fom) return min
-                return !min || dayjs(søknad.fom).isBefore(dayjs(min)) ? søknad.fom : min
-            }, '')
+                if (!søknad.fom) return min;
+                return !min || dayjs(søknad.fom).isBefore(dayjs(min)) ? søknad.fom : min;
+            }, '');
 
             const maxTom = valgteSøknader.reduce((max, søknad) => {
-                if (!søknad.tom) return max
-                return !max || dayjs(søknad.tom).isAfter(dayjs(max)) ? søknad.tom : max
-            }, '')
+                if (!søknad.tom) return max;
+                return !max || dayjs(søknad.tom).isAfter(dayjs(max)) ? søknad.tom : max;
+            }, '');
 
-            if (!minFom || !maxTom) return
-            fom = minFom
-            tom = maxTom
+            if (!minFom || !maxTom) return;
+            fom = minFom;
+            tom = maxTom;
         }
 
         opprettSaksbehandlingsperiode(
@@ -182,33 +183,33 @@ export function StartBehandling({ value }: StartBehandlingProps): ReactElement {
             },
             {
                 onSuccess: (periode) => {
-                    router.push(`/person/${pseudoId}/${periode.id}`)
+                    router.push(`/person/${pseudoId}/${periode.id}`);
                 },
             },
-        )
-    }
+        );
+    };
 
     const handleManualModeChange = (checked: boolean) => {
-        setValue('isManualMode', checked)
+        setValue('isManualMode', checked);
         if (checked) {
-            setValue('selectedSøknader', [])
+            setValue('selectedSøknader', []);
         } else {
-            setValue('manualFom', undefined)
-            setValue('manualTom', undefined)
+            setValue('manualFom', undefined);
+            setValue('manualTom', undefined);
         }
-    }
+    };
 
     const handleSøknadSelection = (søknadId: string, checked: boolean) => {
-        const currentSelected = selectedSøknader || []
+        const currentSelected = selectedSøknader || [];
         if (checked) {
-            setValue('selectedSøknader', [...currentSelected, søknadId])
+            setValue('selectedSøknader', [...currentSelected, søknadId]);
         } else {
             setValue(
                 'selectedSøknader',
                 currentSelected.filter((id) => id !== søknadId),
-            )
+            );
         }
-    }
+    };
 
     return (
         <SaksbildePanel value={value}>
@@ -272,8 +273,8 @@ export function StartBehandling({ value }: StartBehandlingProps): ReactElement {
                                                     type="button"
                                                     icon={<ExternalLinkIcon aria-hidden />}
                                                     onClick={() => {
-                                                        setActiveSoknadId(søknad.id)
-                                                        setOpenSoknadModal(true)
+                                                        setActiveSoknadId(søknad.id);
+                                                        setOpenSoknadModal(true);
                                                     }}
                                                     aria-haspopup="dialog"
                                                     aria-expanded={openSoknadModal}
@@ -358,5 +359,5 @@ export function StartBehandling({ value }: StartBehandlingProps): ReactElement {
                 </Dialog>
             </form>
         </SaksbildePanel>
-    )
+    );
 }

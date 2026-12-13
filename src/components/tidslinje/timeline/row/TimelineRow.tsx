@@ -1,22 +1,23 @@
-import React, { PropsWithChildren, ReactElement } from 'react'
-import { HStack, VStack } from '@navikt/ds-react'
+import React, { PropsWithChildren, ReactElement } from 'react';
 
-import { useTimelineContext } from '@components/tidslinje/timeline/context'
-import { ComponentWithType } from '@components/tidslinje/timeline'
-import { useExpandedRows, useRowContext } from '@components/tidslinje/timeline/row/context'
-import { TimelinePeriod } from '@components/tidslinje/timeline/period/TimelinePeriod'
-import { PeriodContext } from '@components/tidslinje/timeline/period/context'
+import { HStack, VStack } from '@navikt/ds-react';
+
+import { ComponentWithType } from '@components/tidslinje/timeline';
+import { useTimelineContext } from '@components/tidslinje/timeline/context';
+import { TimelinePeriod } from '@components/tidslinje/timeline/period/TimelinePeriod';
+import { PeriodContext } from '@components/tidslinje/timeline/period/context';
+import { useExpandedRows, useRowContext } from '@components/tidslinje/timeline/row/context';
 
 export interface TimelineRowProps extends PropsWithChildren {
-    label: string
-    icon: ReactElement
-    copyLabelButton?: boolean
+    label: string;
+    icon: ReactElement;
+    copyLabelButton?: boolean;
 }
 
 export const TimelineRow: ComponentWithType<TimelineRowProps> = (): ReactElement => {
-    const { width } = useTimelineContext()
-    const expandedRows = useExpandedRows()
-    const { periods, generasjonPeriodsByLevel, rowIndex } = useRowContext()
+    const { width } = useTimelineContext();
+    const expandedRows = useExpandedRows();
+    const { periods, generasjonPeriodsByLevel, rowIndex } = useRowContext();
 
     return (
         <VStack className="my-4 bg-ax-bg-accent-soft" gap="space-8" style={{ width }}>
@@ -51,7 +52,7 @@ export const TimelineRow: ComponentWithType<TimelineRowProps> = (): ReactElement
                     </HStack>
                 ))}
         </VStack>
-    )
-}
+    );
+};
 
-TimelineRow.componentType = 'TimelineRow'
+TimelineRow.componentType = 'TimelineRow';

@@ -1,74 +1,75 @@
-'use client'
+'use client';
 
-import { ReactElement, useEffect, useRef, useState } from 'react'
-import { motion } from 'motion/react'
-import { Button, Heading, HStack, VStack } from '@navikt/ds-react'
-import { ClockIcon, FolderIcon, XMarkIcon } from '@navikt/aksel-icons'
+import { motion } from 'motion/react';
+import { ReactElement, useEffect, useRef, useState } from 'react';
 
-import { Sidemeny } from '@components/sidemenyer/Sidemeny'
-import { useRouteParams } from '@hooks/useRouteParams'
-import { Dokumenter } from '@components/sidemenyer/høyremeny/dokumenter/Dokumenter'
-import { ArbeidsforholdKnapp } from '@components/sidemenyer/høyremeny/dokumenter/ArbeidsforholdKnapp'
-import { Ainntekt828Knapp } from '@components/sidemenyer/høyremeny/dokumenter/Ainntekt828Knapp'
-import { PensjonsgivendeInntektKnapp } from '@components/sidemenyer/høyremeny/dokumenter/PensjonsgivendeInntektKnapp'
-import { cn } from '@utils/tw'
-import { Historikk } from '@components/sidemenyer/høyremeny/historikk/Historikk'
-import { AnimatePresenceWrapper } from '@components/AnimatePresenceWrapper'
-import { getTestSafeTransition } from '@utils/tsUtils'
-import { Ainntekt830Knapp } from '@components/sidemenyer/høyremeny/dokumenter/Ainntekt830Knapp'
-import { DokumentTag } from '@components/ikoner/kilde/kildeTags'
+import { ClockIcon, FolderIcon, XMarkIcon } from '@navikt/aksel-icons';
+import { Button, Heading, HStack, VStack } from '@navikt/ds-react';
+
 import {
     getDokumentId,
     getMottattDato,
     useDokumentVisningContext,
-} from '@/app/person/[pseudoId]/dokumentVisningContext'
-import { getFormattedDatetimeString } from '@utils/date-format'
-import { InntektsmeldingInnhold } from '@components/sidemenyer/høyremeny/dokumenter/InntektsmeldingInnhold'
-import { SøknadsInnhold } from '@components/søknad/SøknadsInnhold'
+} from '@/app/person/[pseudoId]/dokumentVisningContext';
+import { AnimatePresenceWrapper } from '@components/AnimatePresenceWrapper';
+import { DokumentTag } from '@components/ikoner/kilde/kildeTags';
+import { Sidemeny } from '@components/sidemenyer/Sidemeny';
+import { Ainntekt828Knapp } from '@components/sidemenyer/høyremeny/dokumenter/Ainntekt828Knapp';
+import { Ainntekt830Knapp } from '@components/sidemenyer/høyremeny/dokumenter/Ainntekt830Knapp';
+import { ArbeidsforholdKnapp } from '@components/sidemenyer/høyremeny/dokumenter/ArbeidsforholdKnapp';
+import { Dokumenter } from '@components/sidemenyer/høyremeny/dokumenter/Dokumenter';
+import { InntektsmeldingInnhold } from '@components/sidemenyer/høyremeny/dokumenter/InntektsmeldingInnhold';
+import { PensjonsgivendeInntektKnapp } from '@components/sidemenyer/høyremeny/dokumenter/PensjonsgivendeInntektKnapp';
+import { Historikk } from '@components/sidemenyer/høyremeny/historikk/Historikk';
+import { SøknadsInnhold } from '@components/søknad/SøknadsInnhold';
+import { useRouteParams } from '@hooks/useRouteParams';
+import { getFormattedDatetimeString } from '@utils/date-format';
+import { getTestSafeTransition } from '@utils/tsUtils';
+import { cn } from '@utils/tw';
 
-type HøyremenyFilter = 'Historikk' | 'Dokumenter'
+type HøyremenyFilter = 'Historikk' | 'Dokumenter';
 
 export function Høyremeny(): ReactElement {
-    const { dokumenter, updateDokumenter } = useDokumentVisningContext()
+    const { dokumenter, updateDokumenter } = useDokumentVisningContext();
 
-    const { behandlingId } = useRouteParams()
-    const erISaksbehandlingsperiode = Boolean(behandlingId)
+    const { behandlingId } = useRouteParams();
+    const erISaksbehandlingsperiode = Boolean(behandlingId);
 
     const [internalFilter, setInternalFilter] = useState<HøyremenyFilter>(
         erISaksbehandlingsperiode ? 'Dokumenter' : 'Historikk',
-    )
-    const [showSidemeny, setShowSidemeny] = useState<boolean>(true)
-    const showSidemenyRef = useRef(showSidemeny)
+    );
+    const [showSidemeny, setShowSidemeny] = useState<boolean>(true);
+    const showSidemenyRef = useRef(showSidemeny);
 
     // Hold ref oppdatert med gjeldende verdi
     useEffect(() => {
-        showSidemenyRef.current = showSidemeny
-    }, [showSidemeny])
+        showSidemenyRef.current = showSidemeny;
+    }, [showSidemeny]);
 
-    const filter = !erISaksbehandlingsperiode && internalFilter === 'Dokumenter' ? 'Historikk' : internalFilter
+    const filter = !erISaksbehandlingsperiode && internalFilter === 'Dokumenter' ? 'Historikk' : internalFilter;
 
     // Lukk høyremeny automatisk ved resize under 1280px bredde
     useEffect(() => {
         function handleResize() {
             if (window.innerWidth < 1280 && showSidemenyRef.current) {
-                setShowSidemeny(false)
+                setShowSidemeny(false);
             }
         }
 
-        window.addEventListener('resize', handleResize)
+        window.addEventListener('resize', handleResize);
 
         // Sjekk også ved initial load
-        handleResize()
+        handleResize();
 
-        return () => window.removeEventListener('resize', handleResize)
-    }, [])
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
 
     function handleClick(clickedFilter: HøyremenyFilter) {
         if (filter === clickedFilter && showSidemeny) {
-            setShowSidemeny(false)
+            setShowSidemeny(false);
         } else {
-            setShowSidemeny(true)
-            setInternalFilter(clickedFilter)
+            setShowSidemeny(true);
+            setInternalFilter(clickedFilter);
         }
     }
 
@@ -77,7 +78,7 @@ export function Høyremeny(): ReactElement {
             <AnimatePresenceWrapper initial={false}>
                 {dokumenter.length > 0 &&
                     dokumenter.map((dokument) => {
-                        const isInntektsmelding = 'inntektsmeldingId' in dokument
+                        const isInntektsmelding = 'inntektsmeldingId' in dokument;
                         return (
                             <motion.div
                                 key={getDokumentId(dokument)}
@@ -121,7 +122,7 @@ export function Høyremeny(): ReactElement {
                                     </VStack>
                                 </Sidemeny>
                             </motion.div>
-                        )
+                        );
                     })}
             </AnimatePresenceWrapper>
             <AnimatePresenceWrapper initial={false}>
@@ -186,7 +187,7 @@ export function Høyremeny(): ReactElement {
                 )}
             </VStack>
         </HStack>
-    )
+    );
 }
 
 const høyremenyElementer: Record<HøyremenyFilter, ReactElement> = {
@@ -202,14 +203,14 @@ const høyremenyElementer: Record<HøyremenyFilter, ReactElement> = {
         </>
     ),
     Historikk: <Historikk />,
-}
+};
 
 interface FilterButtonProps {
-    icon: ReactElement
-    active: boolean
-    onClick: () => void
-    label: string
-    pressed: boolean
+    icon: ReactElement;
+    active: boolean;
+    onClick: () => void;
+    label: string;
+    pressed: boolean;
 }
 
 function FilterButton({ icon, active, onClick, label, pressed }: FilterButtonProps): ReactElement {
@@ -228,5 +229,5 @@ function FilterButton({ icon, active, onClick, label, pressed }: FilterButtonPro
         >
             {icon}
         </button>
-    )
+    );
 }

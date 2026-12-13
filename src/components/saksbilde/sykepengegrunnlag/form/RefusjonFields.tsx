@@ -1,18 +1,19 @@
-import React, { ReactElement } from 'react'
-import { useFieldArray, useFormContext } from 'react-hook-form'
-import { Button, HStack, VStack } from '@navikt/ds-react'
+import React, { ReactElement } from 'react';
+import { useFieldArray, useFormContext } from 'react-hook-form';
 
-import { DateField } from '@components/saksbilde/sykepengegrunnlag/form/DateField'
-import { PengerField } from '@components/saksbilde/sykepengegrunnlag/form/PengerField'
-import { cn } from '@utils/tw'
-import { InntektRequestFor } from '@components/saksbilde/sykepengegrunnlag/form/defaultValues'
+import { Button, HStack, VStack } from '@navikt/ds-react';
+
+import { DateField } from '@components/saksbilde/sykepengegrunnlag/form/DateField';
+import { PengerField } from '@components/saksbilde/sykepengegrunnlag/form/PengerField';
+import { InntektRequestFor } from '@components/saksbilde/sykepengegrunnlag/form/defaultValues';
+import { cn } from '@utils/tw';
 
 export function RefusjonFields(): ReactElement {
-    const { control } = useFormContext<InntektRequestFor<'ARBEIDSTAKER'>>()
+    const { control } = useFormContext<InntektRequestFor<'ARBEIDSTAKER'>>();
     const refusjonFieldArray = useFieldArray<InntektRequestFor<'ARBEIDSTAKER'>>({
         control,
         name: 'data.refusjon',
-    })
+    });
 
     return (
         <VStack gap="space-16">
@@ -42,5 +43,5 @@ export function RefusjonFields(): ReactElement {
                 + Legg til
             </Button>
         </VStack>
-    )
+    );
 }

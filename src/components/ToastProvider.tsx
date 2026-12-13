@@ -1,27 +1,28 @@
-'use client'
+'use client';
 
-import React, { createContext, useContext, useState, ReactElement, PropsWithChildren, useEffect } from 'react'
-import { Alert } from '@navikt/ds-react'
+import React, { createContext, useContext, useState, ReactElement, PropsWithChildren, useEffect } from 'react';
+
+import { Alert } from '@navikt/ds-react';
 
 interface ToastContextType {
-    visToast: (melding: string, variant?: 'success' | 'error' | 'warning' | 'info') => void
-    skjulToast: () => void
+    visToast: (melding: string, variant?: 'success' | 'error' | 'warning' | 'info') => void;
+    skjulToast: () => void;
 }
 
-const ToastContext = createContext<ToastContextType | undefined>(undefined)
+const ToastContext = createContext<ToastContextType | undefined>(undefined);
 
 export function useToast(): ToastContextType {
-    const context = useContext(ToastContext)
+    const context = useContext(ToastContext);
     if (!context) {
-        throw new Error('useToast må brukes innenfor ToastProvider')
+        throw new Error('useToast må brukes innenfor ToastProvider');
     }
-    return context
+    return context;
 }
 
 interface ToastState {
-    melding: string
-    variant: 'success' | 'error' | 'warning' | 'info'
-    åpen: boolean
+    melding: string;
+    variant: 'success' | 'error' | 'warning' | 'info';
+    åpen: boolean;
 }
 
 export function ToastProvider({ children }: PropsWithChildren): ReactElement {
@@ -29,32 +30,32 @@ export function ToastProvider({ children }: PropsWithChildren): ReactElement {
         melding: '',
         variant: 'success',
         åpen: false,
-    })
+    });
 
     const visToast = (melding: string, variant: 'success' | 'error' | 'warning' | 'info' = 'success') => {
         setToast({
             melding,
             variant,
             åpen: true,
-        })
-    }
+        });
+    };
 
     const skjulToast = () => {
         setToast((prev) => ({
             ...prev,
             åpen: false,
-        }))
-    }
+        }));
+    };
 
     // Automatisk lukk toast etter 5 sekunder
     useEffect(() => {
         if (toast.åpen) {
             const timer = setTimeout(() => {
-                skjulToast()
-            }, 5000)
-            return () => clearTimeout(timer)
+                skjulToast();
+            }, 5000);
+            return () => clearTimeout(timer);
         }
-    }, [toast.åpen])
+    }, [toast.åpen]);
 
     return (
         <ToastContext.Provider value={{ visToast, skjulToast }}>
@@ -68,5 +69,5 @@ export function ToastProvider({ children }: PropsWithChildren): ReactElement {
                 </div>
             )}
         </ToastContext.Provider>
-    )
+    );
 }

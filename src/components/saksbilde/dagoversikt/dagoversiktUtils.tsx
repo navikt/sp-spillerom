@@ -1,9 +1,10 @@
-import { ReactElement } from 'react'
-import { BandageIcon } from '@navikt/aksel-icons'
+import { ReactElement } from 'react';
 
-import { Dagtype } from '@schemas/dagoversikt'
-import { Periode, Periodetype, Yrkesaktivitet } from '@schemas/yrkesaktivitet'
-import { BeregningResponse } from '@schemas/utbetalingsberegning'
+import { BandageIcon } from '@navikt/aksel-icons';
+
+import { Dagtype } from '@schemas/dagoversikt';
+import { BeregningResponse } from '@schemas/utbetalingsberegning';
+import { Periode, Periodetype, Yrkesaktivitet } from '@schemas/yrkesaktivitet';
 
 export const andreYtelserTypeText: Record<string, string> = {
     AndreYtelserAap: 'AAP',
@@ -13,18 +14,18 @@ export const andreYtelserTypeText: Record<string, string> = {
     AndreYtelserOpplaringspenger: 'Opplæringspenger',
     AndreYtelserPleiepenger: 'Pleiepenger',
     AndreYtelserSvangerskapspenger: 'Svangerskapspenger',
-}
+};
 
 export function finnUtbetalingsdata(utbetalingsberegning: BeregningResponse, yrkesaktivitetId: string, dato: string) {
     const yrkesaktivitetData = utbetalingsberegning?.beregningData?.yrkesaktiviteter?.find(
         (ya) => ya.yrkesaktivitetId === yrkesaktivitetId,
-    )
-    return yrkesaktivitetData?.utbetalingstidslinje.dager.find((dag) => dag.dato === dato) ?? null
+    );
+    return yrkesaktivitetData?.utbetalingstidslinje.dager.find((dag) => dag.dato === dato) ?? null;
 }
 
 export function erDagIPeriode(dato: string, periodeType: Periodetype, yrkesaktivitet: Yrkesaktivitet): boolean {
-    if (yrkesaktivitet?.perioder?.type !== periodeType) return false
-    return yrkesaktivitet.perioder.perioder.some((periode: Periode) => dato >= periode.fom && dato <= periode.tom)
+    if (yrkesaktivitet?.perioder?.type !== periodeType) return false;
+    return yrkesaktivitet.perioder.perioder.some((periode: Periode) => dato >= periode.fom && dato <= periode.tom);
 }
 
 export function getDagtypeText(
@@ -46,36 +47,36 @@ export function getDagtypeText(
                   Permisjon: 'Permisjon',
                   Avslått: 'Avslått',
                   AndreYtelser: 'Andre ytelser',
-              }[type] ?? type)
+              }[type] ?? type);
 
-    if (erHelgedag) return `Helg (${erAGP ? 'AGP' : erVentetid ? 'Ventetid' : baseText})`
-    if (erAGP) return `${baseText} (AGP)`
-    if (erVentetid) return `${baseText} (Ventetid)`
-    return baseText
+    if (erHelgedag) return `Helg (${erAGP ? 'AGP' : erVentetid ? 'Ventetid' : baseText})`;
+    if (erAGP) return `${baseText} (AGP)`;
+    if (erVentetid) return `${baseText} (Ventetid)`;
+    return baseText;
 }
 
 export function formaterTotalGrad(totalGrad: number | undefined | null): string {
     if (totalGrad == null) {
-        return '-'
+        return '-';
     }
-    const prosent = Math.round(totalGrad * 100)
-    return `${prosent} %`
+    const prosent = Math.round(totalGrad * 100);
+    return `${prosent} %`;
 }
 
 export function getDagtypeIcon(dagtype: Dagtype, helgedag: boolean): ReactElement {
-    const spanMedBredde = <span className="w-[18px]" />
+    const spanMedBredde = <span className="w-[18px]" />;
 
     if (helgedag) {
-        return spanMedBredde
+        return spanMedBredde;
     }
 
     switch (dagtype) {
         case 'Syk':
         case 'SykNav':
         case 'Behandlingsdag':
-            return <BandageIcon aria-hidden />
+            return <BandageIcon aria-hidden />;
         default:
-            return spanMedBredde
+            return spanMedBredde;
     }
 }
 
@@ -85,10 +86,13 @@ export function sumArbeidsgiverbeløpForYrkesaktivitet(
 ): number {
     const yrkesaktivitet = utbetalingsberegning?.beregningData?.yrkesaktiviteter?.find(
         (ya) => ya.yrkesaktivitetId === yrkesaktivitetId,
-    )
-    if (!yrkesaktivitet) return 0
+    );
+    if (!yrkesaktivitet) return 0;
 
-    return yrkesaktivitet.utbetalingstidslinje.dager.reduce((sum, dag) => sum + (dag.økonomi.arbeidsgiverbeløp ?? 0), 0)
+    return yrkesaktivitet.utbetalingstidslinje.dager.reduce(
+        (sum, dag) => sum + (dag.økonomi.arbeidsgiverbeløp ?? 0),
+        0,
+    );
 }
 
 export function sumPersonbeløpForYrkesaktivitet(
@@ -97,8 +101,8 @@ export function sumPersonbeløpForYrkesaktivitet(
 ): number {
     const yrkesaktivitet = utbetalingsberegning?.beregningData?.yrkesaktiviteter?.find(
         (ya) => ya.yrkesaktivitetId === yrkesaktivitetId,
-    )
-    if (!yrkesaktivitet) return 0
+    );
+    if (!yrkesaktivitet) return 0;
 
-    return yrkesaktivitet.utbetalingstidslinje.dager.reduce((sum, dag) => sum + (dag.økonomi.personbeløp ?? 0), 0)
+    return yrkesaktivitet.utbetalingstidslinje.dager.reduce((sum, dag) => sum + (dag.økonomi.personbeløp ?? 0), 0);
 }

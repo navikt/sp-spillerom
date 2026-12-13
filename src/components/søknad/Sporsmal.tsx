@@ -1,14 +1,15 @@
-import React, { ReactElement } from 'react'
-import { BodyShort, VStack } from '@navikt/ds-react'
+import React, { ReactElement } from 'react';
 
-import { Sporsmal } from '@/schemas/søknad'
-import { getFormattedDateString } from '@utils/date-format'
+import { BodyShort, VStack } from '@navikt/ds-react';
 
-import Avkrysset from './Avkrysset'
+import { Sporsmal } from '@/schemas/søknad';
+import { getFormattedDateString } from '@utils/date-format';
+
+import Avkrysset from './Avkrysset';
 
 interface SpørsmålProps {
-    spørsmål: Sporsmal[]
-    rotnivå?: boolean
+    spørsmål: Sporsmal[];
+    rotnivå?: boolean;
 }
 
 const skalVisesIOppsummering = (sporsmal: Sporsmal) => {
@@ -19,35 +20,35 @@ const skalVisesIOppsummering = (sporsmal: Sporsmal) => {
         case 'BEKREFT_OPPLYSNINGER_UTLAND_INFO':
         case 'IKKE_SOKT_UTENLANDSOPPHOLD_INFORMASJON':
         case 'TIL_SLUTT':
-            return false
+            return false;
         default:
-            return true
+            return true;
     }
-}
+};
 
 const erUndersporsmalStilt = (sporsmal: Sporsmal): boolean => {
     if (sporsmal.svartype == 'INFO_BEHANDLINGSDAGER') {
-        return true
+        return true;
     }
-    if (!sporsmal.svar || sporsmal.svar.length === 0) return false
+    if (!sporsmal.svar || sporsmal.svar.length === 0) return false;
     if (sporsmal.kriterieForVisningAvUndersporsmal) {
-        return sporsmal.svar.some((s) => s.verdi === sporsmal.kriterieForVisningAvUndersporsmal)
+        return sporsmal.svar.some((s) => s.verdi === sporsmal.kriterieForVisningAvUndersporsmal);
     }
-    return sporsmal.svar.some((s) => s.verdi && s.verdi !== '')
-}
+    return sporsmal.svar.some((s) => s.verdi && s.verdi !== '');
+};
 
 export const Spørsmål = ({ spørsmål, rotnivå = true }: SpørsmålProps): ReactElement => {
     return (
         <>
             {spørsmål?.filter(skalVisesIOppsummering).map((it) => {
-                const wrapperClass = rotnivå ? '' : 'ml-4'
+                const wrapperClass = rotnivå ? '' : 'ml-4';
                 // RADIO_GRUPPE og RADIO_GRUPPE_TIMER_PROSENT
                 if (
                     (it.svartype === 'RADIO_GRUPPE' || it.svartype === 'RADIO_GRUPPE_TIMER_PROSENT') &&
                     it.undersporsmal &&
                     it.undersporsmal.length > 0
                 ) {
-                    const valgteRadioer = it.undersporsmal.filter((us) => us.svar?.[0]?.verdi === 'CHECKED')
+                    const valgteRadioer = it.undersporsmal.filter((us) => us.svar?.[0]?.verdi === 'CHECKED');
                     return (
                         <div key={it.tag} className={wrapperClass}>
                             <VStack gap="space-8">
@@ -72,11 +73,11 @@ export const Spørsmål = ({ spørsmål, rotnivå = true }: SpørsmålProps): Re
                                 ))}
                             </VStack>
                         </div>
-                    )
+                    );
                 }
                 // CHECKBOX_GRUPPE
                 if (it.svartype === 'CHECKBOX_GRUPPE' && it.undersporsmal && it.undersporsmal.length > 0) {
-                    const valgteCheckboxer = it.undersporsmal.filter((us) => us.svar?.[0]?.verdi === 'CHECKED')
+                    const valgteCheckboxer = it.undersporsmal.filter((us) => us.svar?.[0]?.verdi === 'CHECKED');
                     return (
                         <div key={it.tag} className={wrapperClass}>
                             <VStack gap="space-8">
@@ -101,7 +102,7 @@ export const Spørsmål = ({ spørsmål, rotnivå = true }: SpørsmålProps): Re
                                 ))}
                             </VStack>
                         </div>
-                    )
+                    );
                 }
                 // GRUPPE_AV_UNDERSPORSMAL og IKKE_RELEVANT
                 if (
@@ -113,7 +114,7 @@ export const Spørsmål = ({ spørsmål, rotnivå = true }: SpørsmålProps): Re
                 ) {
                     const besvarteUndersporsmal = it.undersporsmal.filter(
                         (us) => us.svar && us.svar.length > 0 && us.svar[0]?.verdi && us.svar[0]?.verdi !== '',
-                    )
+                    );
                     return (
                         <div key={it.tag} className={wrapperClass}>
                             <VStack gap="space-8">
@@ -138,10 +139,10 @@ export const Spørsmål = ({ spørsmål, rotnivå = true }: SpørsmålProps): Re
                                 ))}
                             </VStack>
                         </div>
-                    )
+                    );
                 }
                 // For alle andre typer
-                const erCheckboxEllerRadio = it.svartype === 'CHECKBOX' || it.svartype === 'RADIO'
+                const erCheckboxEllerRadio = it.svartype === 'CHECKBOX' || it.svartype === 'RADIO';
                 return (
                     <div key={it.tag} className={wrapperClass}>
                         <VStack gap="space-8">
@@ -160,53 +161,53 @@ export const Spørsmål = ({ spørsmål, rotnivå = true }: SpørsmålProps): Re
                             )}
                         </VStack>
                     </div>
-                )
+                );
             })}
         </>
-    )
-}
+    );
+};
 
 interface SporsmalVarianterProps {
-    sporsmal: Sporsmal
+    sporsmal: Sporsmal;
 }
 
 const SporsmalVarianter = ({ sporsmal }: SporsmalVarianterProps) => {
-    const { svar, svartype } = sporsmal
-    if (!svar || svar.length === 0 || !svar[0]?.verdi) return null
+    const { svar, svartype } = sporsmal;
+    if (!svar || svar.length === 0 || !svar[0]?.verdi) return null;
 
-    const verdi = svar[0]?.verdi.trim().toUpperCase()
+    const verdi = svar[0]?.verdi.trim().toUpperCase();
     if (verdi === 'JA' || verdi === 'NEI') {
-        return <Avkrysset tekst={verdi.charAt(0) + verdi.slice(1).toLowerCase()} />
+        return <Avkrysset tekst={verdi.charAt(0) + verdi.slice(1).toLowerCase()} />;
     }
 
     switch (svartype) {
         case 'CHECKBOX':
         case 'RADIO':
-            return <Avkrysset tekst={sporsmal.sporsmalstekst ?? ''} />
+            return <Avkrysset tekst={sporsmal.sporsmalstekst ?? ''} />;
         case 'BELOP':
-            return <BodyShort size="small">{`${Number(svar[0]?.verdi) / 100} kr`}</BodyShort>
+            return <BodyShort size="small">{`${Number(svar[0]?.verdi) / 100} kr`}</BodyShort>;
         case 'PERIODER':
         case 'PERIODE': {
             try {
-                const verdi = JSON.parse(svar[0]?.verdi ?? '')
-                const perioder = Array.isArray(verdi) ? verdi : [verdi]
+                const verdi = JSON.parse(svar[0]?.verdi ?? '');
+                const perioder = Array.isArray(verdi) ? verdi : [verdi];
                 return (
                     <BodyShort size="small">
                         {perioder
                             .filter((p) => p && p.fom)
                             .map((p) => {
-                                const fom = getFormattedDateString(p.fom)
-                                const tom = getFormattedDateString(p.tom)
-                                return tom && tom !== fom ? `${fom} - ${tom}` : fom
+                                const fom = getFormattedDateString(p.fom);
+                                const tom = getFormattedDateString(p.tom);
+                                return tom && tom !== fom ? `${fom} - ${tom}` : fom;
                             })
                             .join(', ')}
                     </BodyShort>
-                )
+                );
             } catch {
-                return <BodyShort size="small">{svar[0]?.verdi}</BodyShort>
+                return <BodyShort size="small">{svar[0]?.verdi}</BodyShort>;
             }
         }
         default:
-            return <BodyShort size="small">{svar[0]?.verdi}</BodyShort>
+            return <BodyShort size="small">{svar[0]?.verdi}</BodyShort>;
     }
-}
+};

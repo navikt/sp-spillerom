@@ -1,14 +1,14 @@
-import { useQuery } from '@tanstack/react-query'
-import { z } from 'zod/v4'
+import { z } from 'zod/v4';
 
-import { fetchAndParse } from '@utils/fetch'
-import { TilkommenInntektResponse, tilkommenInntektResponseSchema } from '@schemas/tilkommenInntekt'
-import { queryKeys } from '@utils/queryKeys'
-import { useRouteParams } from '@hooks/useRouteParams'
+import { useRouteParams } from '@hooks/useRouteParams';
+import { TilkommenInntektResponse, tilkommenInntektResponseSchema } from '@schemas/tilkommenInntekt';
+import { useQuery } from '@tanstack/react-query';
+import { fetchAndParse } from '@utils/fetch';
+import { queryKeys } from '@utils/queryKeys';
 
 export function useTilkommenInntekt(behandlingId?: string) {
-    const { pseudoId, behandlingId: behandlingIdParam } = useRouteParams()
-    const behandlingIdFaktisk = behandlingId ?? behandlingIdParam
+    const { pseudoId, behandlingId: behandlingIdParam } = useRouteParams();
+    const behandlingIdFaktisk = behandlingId ?? behandlingIdParam;
 
     return useQuery<TilkommenInntektResponse[], Error>({
         queryKey: queryKeys.tilkommenInntekt(pseudoId, behandlingIdFaktisk),
@@ -16,8 +16,8 @@ export function useTilkommenInntekt(behandlingId?: string) {
             return await fetchAndParse(
                 `/api/bakrommet/v1/${pseudoId}/behandlinger/${behandlingIdFaktisk}/tilkommeninntekt`,
                 z.array(tilkommenInntektResponseSchema),
-            )
+            );
         },
         enabled: Boolean(pseudoId && behandlingIdFaktisk),
-    })
+    });
 }

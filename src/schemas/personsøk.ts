@@ -1,11 +1,11 @@
-import { z } from 'zod/v4'
+import { z } from 'zod/v4';
 
-export type PersonId = z.infer<typeof personIdSchema>
+export type PersonId = z.infer<typeof personIdSchema>;
 export const personIdSchema = z.object({
     personId: z.uuid(),
-})
+});
 
-export type PersonsøkSchema = z.infer<typeof personsøkSchema>
+export type PersonsøkSchema = z.infer<typeof personsøkSchema>;
 export const personsøkSchema = z.object({
     ident: z
         .string()
@@ -15,4 +15,4 @@ export const personsøkSchema = z.object({
         .refine((val) => /^\d+$/.test(val), {
             message: 'Ident kan bare inneholde siffer',
         }),
-})
+});

@@ -8,4 +8,4 @@ export const kategoriLabels = {
     medlemmer_med_rett_til_andre_ytelser: 'Medlemmer som har rett til andre ytelser fra folketrygden',
     opphold_i_institusjon: 'Opphold i institusjon',
     yrkesskade: 'Yrkesskade',
-} as const
+} as const;

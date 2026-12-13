@@ -1,9 +1,10 @@
-import { ReactElement } from 'react'
-import { HStack, Skeleton, VStack } from '@navikt/ds-react'
-import { CalendarIcon } from '@navikt/aksel-icons'
+import { ReactElement } from 'react';
 
-import { Sidemeny } from '@components/sidemenyer/Sidemeny'
-import { SkjæringstidspunktIcon } from '@components/ikoner/SkjæringstidspunktIcon'
+import { CalendarIcon } from '@navikt/aksel-icons';
+import { HStack, Skeleton, VStack } from '@navikt/ds-react';
+
+import { SkjæringstidspunktIcon } from '@components/ikoner/SkjæringstidspunktIcon';
+import { Sidemeny } from '@components/sidemenyer/Sidemeny';
 
 export function VenstremenySkeleton(): ReactElement {
     return (
@@ -26,5 +27,5 @@ export function VenstremenySkeleton(): ReactElement {
                 <Skeleton width={180} height={40} />
             </VStack>
         </Sidemeny>
-    )
+    );
 }

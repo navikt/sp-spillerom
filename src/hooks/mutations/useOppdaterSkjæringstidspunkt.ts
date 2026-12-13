@@ -1,23 +1,22 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-
-import { putAndParse } from '@utils/fetch'
-import { ProblemDetailsError } from '@utils/ProblemDetailsError'
-import { OppdaterSkjæringstidspunkt, Behandling, behandlingSchema } from '@schemas/behandling'
-import { SkjæringstidspunktSchema } from '@schemas/skjæringstidspunkt'
+import { useRouteParams } from '@hooks/useRouteParams';
+import { OppdaterSkjæringstidspunkt, Behandling, behandlingSchema } from '@schemas/behandling';
+import { SkjæringstidspunktSchema } from '@schemas/skjæringstidspunkt';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { ProblemDetailsError } from '@utils/ProblemDetailsError';
+import { putAndParse } from '@utils/fetch';
 import {
     invaliderAlleBehandlinger,
     invaliderBehandlinger,
     invaliderBehandlingHistorikk,
-} from '@utils/queryInvalidation'
-import { useRouteParams } from '@hooks/useRouteParams'
+} from '@utils/queryInvalidation';
 
 interface UseOppdaterSkjæringstidspunktProps {
-    onSuccess?: () => void
+    onSuccess?: () => void;
 }
 
 export function useOppdaterSkjæringstidspunkt({ onSuccess }: UseOppdaterSkjæringstidspunktProps = {}) {
-    const { pseudoId, behandlingId } = useRouteParams()
-    const queryClient = useQueryClient()
+    const { pseudoId, behandlingId } = useRouteParams();
+    const queryClient = useQueryClient();
 
     return useMutation<Behandling, ProblemDetailsError, SkjæringstidspunktSchema>({
         mutationFn: async ({ saksbehandlingsperiodeId: behandlingId, skjæringstidspunkt }) =>
@@ -28,12 +27,12 @@ export function useOppdaterSkjæringstidspunkt({ onSuccess }: UseOppdaterSkjæri
             ),
         onSuccess: async () => {
             // Invalidate all saksbehandlingsperioder caches
-            await invaliderAlleBehandlinger(queryClient)
-            await invaliderBehandlinger(queryClient, pseudoId)
-            await invaliderBehandlingHistorikk(queryClient, pseudoId, behandlingId)
+            await invaliderAlleBehandlinger(queryClient);
+            await invaliderBehandlinger(queryClient, pseudoId);
+            await invaliderBehandlingHistorikk(queryClient, pseudoId, behandlingId);
 
             // Kjør callback etter at cache invalidation er ferdig
-            onSuccess?.()
+            onSuccess?.();
         },
-    })
+    });
 }

@@ -46,7 +46,7 @@ export const allowedAPIs = [
     'PUT /v1/[uuid]/behandlinger/[uuid]/tilkommeninntekt/[uuid]',
     'DELETE /v1/[uuid]/behandlinger/[uuid]/tilkommeninntekt/[uuid]',
     'GET /v2/[uuid]/tidslinje',
-]
+];
 
 export const allowedDemoAPIs = [
     'GET /v1/demo/brukere',
@@ -55,39 +55,39 @@ export const allowedDemoAPIs = [
     'GET /v1/demo/testpersoner',
     'POST /v1/demo/session/nullstill',
     'GET /v1/demo/kafkaoutbox',
-]
+];
 
-const UUID = /\b[0-9a-f]{8}\b-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-\b[0-9a-f]{12}\b/g
+const UUID = /\b[0-9a-f]{8}\b-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-\b[0-9a-f]{12}\b/g;
 // Matcher 9-sifret orgnummer i organisasjon-endepunkt
-const ORGNUMMER = /\/v1\/organisasjon\/(\d{9})/g
+const ORGNUMMER = /\/v1\/organisasjon\/(\d{9})/g;
 
 export function cleanPath(value: string): string {
-    if (!value) return value
+    if (!value) return value;
 
     // Sjekk først om det er et direkte treff i allowedAPIs eller allowedDemoAPIs
-    const allAllowedAPIs = [...allowedAPIs, ...allowedDemoAPIs]
+    const allAllowedAPIs = [...allowedAPIs, ...allowedDemoAPIs];
     if (allAllowedAPIs.includes(value)) {
-        return value
+        return value;
     }
 
     // Erstatter UUID først
-    let cleanedPath = value.replace(UUID, '[uuid]')
+    let cleanedPath = value.replace(UUID, '[uuid]');
     // Deretter erstatter orgnummer (9 siffer) i organisasjon-endepunkt
-    cleanedPath = cleanedPath.replace(ORGNUMMER, '/v1/organisasjon/[orgnummer]')
+    cleanedPath = cleanedPath.replace(ORGNUMMER, '/v1/organisasjon/[orgnummer]');
 
-    const parts = cleanedPath.split('/')
-    const isVilkaarModification = cleanedPath.startsWith('PUT') || cleanedPath.startsWith('DELETE')
-    const hasEnoughParts = parts.length == 7
-    const secondLastIsVilkaar = parts[parts.length - 2] === 'vilkaarsvurdering'
-    const thirdLastIsUuid = parts[parts.length - 3] === '[uuid]'
+    const parts = cleanedPath.split('/');
+    const isVilkaarModification = cleanedPath.startsWith('PUT') || cleanedPath.startsWith('DELETE');
+    const hasEnoughParts = parts.length == 7;
+    const secondLastIsVilkaar = parts[parts.length - 2] === 'vilkaarsvurdering';
+    const thirdLastIsUuid = parts[parts.length - 3] === '[uuid]';
 
-    const isVilkaarEndpoint = isVilkaarModification && hasEnoughParts && secondLastIsVilkaar && thirdLastIsUuid
+    const isVilkaarEndpoint = isVilkaarModification && hasEnoughParts && secondLastIsVilkaar && thirdLastIsUuid;
 
     if (isVilkaarEndpoint) {
         // Remove the last part (the kode) and append [kode]
-        parts.pop()
-        cleanedPath = parts.join('/') + '/[kode]'
+        parts.pop();
+        cleanedPath = parts.join('/') + '/[kode]';
     }
 
-    return cleanedPath
+    return cleanedPath;
 }

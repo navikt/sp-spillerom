@@ -1,26 +1,27 @@
-'use client'
+'use client';
 
-import React, { ReactElement, useState } from 'react'
-import { BodyShort, Button, Heading, HStack, VStack } from '@navikt/ds-react'
+import React, { ReactElement, useState } from 'react';
 
-import { TilkommenInntektResponse, TilkommenInntektYrkesaktivitetType } from '@schemas/tilkommenInntekt'
-import { getFormattedDateString, getFormattedDatetimeString } from '@utils/date-format'
-import { formaterBeløpKroner } from '@schemas/pengerUtils'
-import { Organisasjonsnavn } from '@components/organisasjon/Organisasjonsnavn'
-import { SlettTilkommenDialog } from '@components/saksbilde/tilkommen-inntekt/SlettTilkommenDialog'
+import { BodyShort, Button, Heading, HStack, VStack } from '@navikt/ds-react';
+
+import { Organisasjonsnavn } from '@components/organisasjon/Organisasjonsnavn';
+import { SlettTilkommenDialog } from '@components/saksbilde/tilkommen-inntekt/SlettTilkommenDialog';
+import { formaterBeløpKroner } from '@schemas/pengerUtils';
+import { TilkommenInntektResponse, TilkommenInntektYrkesaktivitetType } from '@schemas/tilkommenInntekt';
+import { getFormattedDateString, getFormattedDatetimeString } from '@utils/date-format';
 
 const yrkesaktivitetTypeLabels: Record<TilkommenInntektYrkesaktivitetType, string> = {
     VIRKSOMHET: 'Virksomhet',
     PRIVATPERSON: 'Privatperson',
     NÆRINGSDRIVENDE: 'Næringsdrivende',
-}
+};
 
 interface TilkommenInntektViewProps {
-    tilkommenInntekt: TilkommenInntektResponse
+    tilkommenInntekt: TilkommenInntektResponse;
 }
 
 export function TilkommenInntektView({ tilkommenInntekt }: TilkommenInntektViewProps): ReactElement {
-    const [slettModalOpen, setSlettModalOpen] = useState(false)
+    const [slettModalOpen, setSlettModalOpen] = useState(false);
 
     return (
         <>
@@ -122,5 +123,5 @@ export function TilkommenInntektView({ tilkommenInntekt }: TilkommenInntektViewP
                 tilkommenInntekt={tilkommenInntekt}
             />
         </>
-    )
+    );
 }

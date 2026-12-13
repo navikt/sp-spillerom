@@ -1,20 +1,20 @@
-import { z } from 'zod/v4'
+import { z } from 'zod/v4';
 
 export const arbeidsforholdTypeSchema = z.object({
     kode: z.string(),
     beskrivelse: z.string(),
-})
+});
 
 export const identSchema = z.object({
     type: z.string(),
     ident: z.string(),
     gjeldende: z.boolean().optional(),
-})
+});
 
 export const arbeidsstedSchema = z.object({
     type: z.string(),
     identer: z.array(identSchema),
-})
+});
 
 export const ansettelsesdetaljerSchema = z.object({
     type: z.string(),
@@ -62,17 +62,17 @@ export const ansettelsesdetaljerSchema = z.object({
             beskrivelse: z.string(),
         })
         .optional(),
-})
+});
 
 export const rapporteringsordningSchema = z.object({
     kode: z.string(),
     beskrivelse: z.string(),
-})
+});
 
 export const bruksperiodeSchema = z.object({
     fom: z.string(),
     tom: z.string().nullable(),
-})
+});
 
 export const arbeidsforholdSchema = z.object({
     id: z.string(),
@@ -97,6 +97,6 @@ export const arbeidsforholdSchema = z.object({
     opprettet: z.string(),
     sistBekreftet: z.string(),
     bruksperiode: bruksperiodeSchema,
-})
+});
 
-export type Arbeidsforhold = z.infer<typeof arbeidsforholdSchema>
+export type Arbeidsforhold = z.infer<typeof arbeidsforholdSchema>;

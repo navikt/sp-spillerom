@@ -1,4 +1,4 @@
-import { z } from 'zod/v4'
+import { z } from 'zod/v4';
 
 export const kildesporSchema = z.looseObject({
     // Add specific Kildespor fields here based on your backend implementation
@@ -6,10 +6,10 @@ export const kildesporSchema = z.looseObject({
     kilde: z.string().optional(),
     tidsstempel: z.string().optional(),
     // Add more fields as needed
-}) // Allow additional properties
+}); // Allow additional properties
 
-export type Dokument = z.infer<typeof dokumentSchema>
-export type Dokumenttype = z.infer<typeof dokumenttypeSchema>
+export type Dokument = z.infer<typeof dokumentSchema>;
+export type Dokumenttype = z.infer<typeof dokumenttypeSchema>;
 export const dokumenttypeSchema = z.enum([
     'søknad',
     'INNTEKTSMELDING',
@@ -20,7 +20,7 @@ export const dokumenttypeSchema = z.enum([
     'ainntekt830',
     'arbeidsforhold',
     'pensjonsgivendeinntekt',
-])
+]);
 
 export const dokumentSchema = z.object({
     id: z.uuid(),
@@ -29,4 +29,4 @@ export const dokumentSchema = z.object({
     innhold: z.unknown(), // JsonNode can be any JSON structure
     opprettet: z.string(), // ISO string representation of Instant
     request: kildesporSchema,
-})
+});

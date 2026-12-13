@@ -1,23 +1,24 @@
-import { PropsWithChildren, ReactElement } from 'react'
-import { HStack } from '@navikt/ds-react'
+import { PropsWithChildren, ReactElement } from 'react';
 
-import { ComponentWithType } from '@components/tidslinje/timeline'
-import { cn } from '@utils/tw'
-import { useTimelineContext } from '@components/tidslinje/timeline/context'
+import { HStack } from '@navikt/ds-react';
 
-export type ZoomLevel = '2 måneder' | '6 måneder' | '1 år' | '4 år'
+import { ComponentWithType } from '@components/tidslinje/timeline';
+import { useTimelineContext } from '@components/tidslinje/timeline/context';
+import { cn } from '@utils/tw';
 
-export type ZoomLevels = Record<ZoomLevel, number>
+export type ZoomLevel = '2 måneder' | '6 måneder' | '1 år' | '4 år';
+
+export type ZoomLevels = Record<ZoomLevel, number>;
 
 export const zoomLevels: ZoomLevels = {
     '2 måneder': 60,
     '6 måneder': 180,
     '1 år': 365,
     '4 år': 365 * 4,
-}
+};
 
 export const TimelineZoom: ComponentWithType<PropsWithChildren> = (): ReactElement => {
-    const { zoomLevel, setZoomLevel, setZoomSpanInDays } = useTimelineContext()
+    const { zoomLevel, setZoomLevel, setZoomSpanInDays } = useTimelineContext();
 
     return (
         <HStack className="self-end rounded-sm border border-ax-border-neutral">
@@ -27,22 +28,22 @@ export const TimelineZoom: ComponentWithType<PropsWithChildren> = (): ReactEleme
                     label={label}
                     selected={label === zoomLevel}
                     onSelect={() => {
-                        setZoomLevel(label)
-                        setZoomSpanInDays(zoomLevels[label])
+                        setZoomLevel(label);
+                        setZoomSpanInDays(zoomLevels[label]);
                     }}
                 />
             ))}
         </HStack>
-    )
-}
+    );
+};
 
-TimelineZoom.componentType = 'TimelineZoom'
+TimelineZoom.componentType = 'TimelineZoom';
 
 type TimelineZoomButtonProps = {
-    label: string
-    selected: boolean
-    onSelect: () => void
-}
+    label: string;
+    selected: boolean;
+    onSelect: () => void;
+};
 
 function TimelineZoomButton({ label, selected, onSelect }: TimelineZoomButtonProps): ReactElement {
     return (
@@ -55,5 +56,5 @@ function TimelineZoomButton({ label, selected, onSelect }: TimelineZoomButtonPro
         >
             <span className={cn({ 'text-ax-text-neutral-contrast': selected })}>{label}</span>
         </button>
-    )
+    );
 }

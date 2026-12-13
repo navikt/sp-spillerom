@@ -1,30 +1,31 @@
-'use client'
+'use client';
 
-import { ActionMenu, BodyShort, Detail, HStack, Skeleton, VStack } from '@navikt/ds-react'
-import { LeaveIcon, PersonPencilIcon, TasklistFillIcon } from '@navikt/aksel-icons'
-import React, { ReactElement, useState } from 'react'
-import { InternalHeaderUserButton } from '@navikt/ds-react/InternalHeader'
-import { ActionMenuContent, ActionMenuDivider, ActionMenuItem, ActionMenuTrigger } from '@navikt/ds-react/ActionMenu'
+import React, { ReactElement, useState } from 'react';
 
-import { useBrukerRoller } from '@hooks/queries/useBrukerRoller'
-import { DarkModeToggle } from '@components/header/brukermeny/DarkModeToggle'
-import { useBrukerinfo } from '@hooks/queries/useBrukerinfo'
-import { AnonymiserToggle } from '@components/header/brukermeny/AnonymiserToggle'
-import { useRegisterShortcutHandler } from '@components/tastatursnarveier/useRegisterShortcutHandler'
-import { TastatursnarveierModal } from '@components/header/brukermeny/TastatursnarveierModal'
+import { LeaveIcon, PersonPencilIcon, TasklistFillIcon } from '@navikt/aksel-icons';
+import { ActionMenu, BodyShort, Detail, HStack, Skeleton, VStack } from '@navikt/ds-react';
+import { ActionMenuContent, ActionMenuDivider, ActionMenuItem, ActionMenuTrigger } from '@navikt/ds-react/ActionMenu';
+import { InternalHeaderUserButton } from '@navikt/ds-react/InternalHeader';
+
+import { AnonymiserToggle } from '@components/header/brukermeny/AnonymiserToggle';
+import { DarkModeToggle } from '@components/header/brukermeny/DarkModeToggle';
+import { TastatursnarveierModal } from '@components/header/brukermeny/TastatursnarveierModal';
+import { useRegisterShortcutHandler } from '@components/tastatursnarveier/useRegisterShortcutHandler';
+import { useBrukerRoller } from '@hooks/queries/useBrukerRoller';
+import { useBrukerinfo } from '@hooks/queries/useBrukerinfo';
 
 export function BrukerMeny(): ReactElement {
-    const [showTastatursnarveierModal, setShowTastatursnarveierModal] = useState(false)
-    useRegisterShortcutHandler('open_tastatursnarveier', () => setShowTastatursnarveierModal((prev) => !prev))
-    const { data: aktivBruker } = useBrukerinfo()
-    const { data: roller } = useBrukerRoller()
+    const [showTastatursnarveierModal, setShowTastatursnarveierModal] = useState(false);
+    useRegisterShortcutHandler('open_tastatursnarveier', () => setShowTastatursnarveierModal((prev) => !prev));
+    const { data: aktivBruker } = useBrukerinfo();
+    const { data: roller } = useBrukerRoller();
 
     if (!aktivBruker) {
-        return <Skeleton className="m-2" variant="rectangle" width={180} height={40} />
+        return <Skeleton className="m-2" variant="rectangle" width={180} height={40} />;
     }
 
     // Vis leserolle kun hvis bruker ikke har saksbehandler eller beslutter rolle
-    const visLeserolle = roller.leserolle && !roller.saksbehandler && !roller.beslutter
+    const visLeserolle = roller.leserolle && !roller.saksbehandler && !roller.beslutter;
 
     return (
         <>
@@ -69,5 +70,5 @@ export function BrukerMeny(): ReactElement {
             </ActionMenu>
             <TastatursnarveierModal onOpenChange={setShowTastatursnarveierModal} open={showTastatursnarveierModal} />
         </>
-    )
+    );
 }

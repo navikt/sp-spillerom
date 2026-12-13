@@ -1,7 +1,7 @@
-import { z } from 'zod/v4'
-import dayjs from 'dayjs'
+import dayjs from 'dayjs';
+import { z } from 'zod/v4';
 
-import { getFormattedDateString } from '@utils/date-format'
+import { getFormattedDateString } from '@utils/date-format';
 
 // Hjelpeklasser
 export const refusjonInfoSchema = z
@@ -11,30 +11,30 @@ export const refusjonInfoSchema = z
         beløp: z.number({ error: 'Refusjonsbeløp må være et tall' }),
     })
     .superRefine(({ fom, tom }, ctx) => {
-        const fomDate = dayjs(fom)
+        const fomDate = dayjs(fom);
 
         if (tom) {
-            const tomDate = dayjs(tom)
+            const tomDate = dayjs(tom);
             if (fomDate.isValid() && tomDate.isValid() && tomDate.isSameOrBefore(fomDate)) {
                 ctx.addIssue({
                     code: 'custom',
                     path: ['tom'],
                     message: 'Til-dato må være etter fra-dato',
-                })
+                });
             }
         }
-    })
+    });
 
-export type RefusjonInfo = z.infer<typeof refusjonInfoSchema>
+export type RefusjonInfo = z.infer<typeof refusjonInfoSchema>;
 
 // Arbeidstaker inntekt typer
 export const arbeidstakerSkjønnsfastsettelseÅrsakSchema = z.enum([
     'AVVIK_25_PROSENT',
     'MANGELFULL_RAPPORTERING',
     'TIDSAVGRENSET',
-])
+]);
 
-export const arbeidstakerInntektTypeSchema = z.enum(['INNTEKTSMELDING', 'AINNTEKT', 'SKJONNSFASTSETTELSE', 'DEFAULT'])
+export const arbeidstakerInntektTypeSchema = z.enum(['INNTEKTSMELDING', 'AINNTEKT', 'SKJONNSFASTSETTELSE', 'DEFAULT']);
 
 export const arbeidstakerInntektRequestSchema = z
     .discriminatedUnion('type', [
@@ -48,7 +48,7 @@ export const arbeidstakerInntektRequestSchema = z
                     code: 'custom',
                     path: ['type'],
                     message: 'Du må velge en kilde',
-                })
+                });
             }),
         z.object({
             type: arbeidstakerInntektTypeSchema.extract(['INNTEKTSMELDING']),
@@ -70,27 +70,27 @@ export const arbeidstakerInntektRequestSchema = z
                 refusjon: z.array(refusjonInfoSchema).optional(),
             })
             .superRefine(({ refusjon }, ctx) => {
-                if (!refusjon) return
+                if (!refusjon) return;
 
-                const sorted = [...refusjon].sort((a, b) => dayjs(a.fom).diff(dayjs(b.fom)))
+                const sorted = [...refusjon].sort((a, b) => dayjs(a.fom).diff(dayjs(b.fom)));
 
                 sorted.slice(0, -1).forEach((current, i) => {
-                    const next = sorted[i + 1]
+                    const next = sorted[i + 1];
 
                     if (!current.tom) {
                         ctx.addIssue({
                             code: 'custom',
                             path: ['refusjon', i, 'tom'],
                             message: 'Du må fylle ut t.o.m dato når det finnes senere perioder',
-                        })
-                        return
+                        });
+                        return;
                     }
 
-                    const currentTom = dayjs(current.tom)
-                    const nextFom = dayjs(next.fom)
+                    const currentTom = dayjs(current.tom);
+                    const nextFom = dayjs(next.fom);
 
                     // must start next day
-                    const expectedNextFom = currentTom.add(1, 'day')
+                    const expectedNextFom = currentTom.add(1, 'day');
                     if (!nextFom.isSame(expectedNextFom, 'day')) {
                         ctx.addIssue({
                             code: 'custom',
@@ -98,19 +98,19 @@ export const arbeidstakerInntektRequestSchema = z
                             message: `Perioden må starte dagen etter forrige periodes t.o.m dato (${getFormattedDateString(
                                 current.tom,
                             )})`,
-                        })
+                        });
                     }
-                })
+                });
             }),
-    )
+    );
 
 // Pensjonsgivende inntekt typer (for selvstendig næringsdrivende og inaktiv)
 export const pensjonsgivendeSkjønnsfastsettelseÅrsakSchema = z.enum([
     'AVVIK_25_PROSENT_VARIG_ENDRING',
     'SISTE_TRE_YRKESAKTIV',
-])
+]);
 
-export const pensjonsgivendeInntektTypeSchema = z.enum(['PENSJONSGIVENDE_INNTEKT', 'SKJONNSFASTSETTELSE'])
+export const pensjonsgivendeInntektTypeSchema = z.enum(['PENSJONSGIVENDE_INNTEKT', 'SKJONNSFASTSETTELSE']);
 
 export const pensjonsgivendeInntektRequestSchema = z
     .discriminatedUnion('type', [
@@ -123,12 +123,12 @@ export const pensjonsgivendeInntektRequestSchema = z
             årsak: pensjonsgivendeSkjønnsfastsettelseÅrsakSchema,
         }),
     ])
-    .and(z.object({ begrunnelse: z.string() }))
+    .and(z.object({ begrunnelse: z.string() }));
 
 // Frilanser inntekt typer
-export const frilanserSkjønnsfastsettelseÅrsakSchema = z.enum(['AVVIK_25_PROSENT', 'MANGELFULL_RAPPORTERING'])
+export const frilanserSkjønnsfastsettelseÅrsakSchema = z.enum(['AVVIK_25_PROSENT', 'MANGELFULL_RAPPORTERING']);
 
-export const frilanserInntektTypeSchema = z.enum(['AINNTEKT', 'SKJONNSFASTSETTELSE'])
+export const frilanserInntektTypeSchema = z.enum(['AINNTEKT', 'SKJONNSFASTSETTELSE']);
 
 export const frilanserInntektRequestSchema = z
     .discriminatedUnion('type', [
@@ -141,10 +141,10 @@ export const frilanserInntektRequestSchema = z
             årsak: frilanserSkjønnsfastsettelseÅrsakSchema,
         }),
     ])
-    .and(z.object({ begrunnelse: z.string() }))
+    .and(z.object({ begrunnelse: z.string() }));
 
 // Arbeidsledig inntekt typer
-export const arbeidsledigInntektTypeSchema = z.enum(['DAGPENGER', 'VENTELONN', 'VARTPENGER'])
+export const arbeidsledigInntektTypeSchema = z.enum(['DAGPENGER', 'VENTELONN', 'VARTPENGER']);
 
 export const arbeidsledigInntektRequestSchema = z
     .discriminatedUnion('type', [
@@ -161,7 +161,7 @@ export const arbeidsledigInntektRequestSchema = z
             årsinntekt: z.number({ error: 'Årsinntekt må være et tall' }),
         }),
     ])
-    .and(z.object({ begrunnelse: z.string() }))
+    .and(z.object({ begrunnelse: z.string() }));
 
 // Hovedunion for alle inntekt requests
 export const inntektRequestSchema = z.discriminatedUnion('inntektskategori', [
@@ -185,20 +185,20 @@ export const inntektRequestSchema = z.discriminatedUnion('inntektskategori', [
         inntektskategori: z.literal('ARBEIDSLEDIG'),
         data: arbeidsledigInntektRequestSchema,
     }),
-])
+]);
 
 // Type exports
-export type InntektRequest = z.infer<typeof inntektRequestSchema>
-export type ArbeidstakerInntektRequest = z.infer<typeof arbeidstakerInntektRequestSchema>
-export type PensjonsgivendeInntektRequest = z.infer<typeof pensjonsgivendeInntektRequestSchema>
-export type FrilanserInntektRequest = z.infer<typeof frilanserInntektRequestSchema>
-export type ArbeidsledigInntektRequest = z.infer<typeof arbeidsledigInntektRequestSchema>
-export type ArbeidstakerSkjønnsfastsettelseÅrsak = z.infer<typeof arbeidstakerSkjønnsfastsettelseÅrsakSchema>
-export type PensjonsgivendeSkjønnsfastsettelseÅrsak = z.infer<typeof pensjonsgivendeSkjønnsfastsettelseÅrsakSchema>
-export type FrilanserSkjønnsfastsettelseÅrsak = z.infer<typeof frilanserSkjønnsfastsettelseÅrsakSchema>
-export type ArbeidsledigInntektType = z.infer<typeof arbeidsledigInntektTypeSchema>
+export type InntektRequest = z.infer<typeof inntektRequestSchema>;
+export type ArbeidstakerInntektRequest = z.infer<typeof arbeidstakerInntektRequestSchema>;
+export type PensjonsgivendeInntektRequest = z.infer<typeof pensjonsgivendeInntektRequestSchema>;
+export type FrilanserInntektRequest = z.infer<typeof frilanserInntektRequestSchema>;
+export type ArbeidsledigInntektRequest = z.infer<typeof arbeidsledigInntektRequestSchema>;
+export type ArbeidstakerSkjønnsfastsettelseÅrsak = z.infer<typeof arbeidstakerSkjønnsfastsettelseÅrsakSchema>;
+export type PensjonsgivendeSkjønnsfastsettelseÅrsak = z.infer<typeof pensjonsgivendeSkjønnsfastsettelseÅrsakSchema>;
+export type FrilanserSkjønnsfastsettelseÅrsak = z.infer<typeof frilanserSkjønnsfastsettelseÅrsakSchema>;
+export type ArbeidsledigInntektType = z.infer<typeof arbeidsledigInntektTypeSchema>;
 
-export type Inntektskategori = InntektRequest['inntektskategori']
-export type ArbeidstakerInntektType = z.infer<typeof arbeidstakerInntektTypeSchema>
-export type PensjonsgivendeInntektType = z.infer<typeof pensjonsgivendeInntektTypeSchema>
-export type FrilanserInntektType = z.infer<typeof frilanserInntektTypeSchema>
+export type Inntektskategori = InntektRequest['inntektskategori'];
+export type ArbeidstakerInntektType = z.infer<typeof arbeidstakerInntektTypeSchema>;
+export type PensjonsgivendeInntektType = z.infer<typeof pensjonsgivendeInntektTypeSchema>;
+export type FrilanserInntektType = z.infer<typeof frilanserInntektTypeSchema>;

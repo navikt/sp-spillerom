@@ -1,18 +1,19 @@
-import React, { PropsWithChildren, ReactElement } from 'react'
-import { HStack, VStack } from '@navikt/ds-react'
+import React, { PropsWithChildren, ReactElement } from 'react';
 
-import { useParsedRows } from '@components/tidslinje/timeline/index'
-import { TimelineRowLabels } from '@components/tidslinje/timeline/TimelineRowLabels'
-import { TimelineScrollableRows } from '@components/tidslinje/timeline/TimelineScrollableRows'
-import { ExpandedRowsContext, RowContext, ToggleRowContext } from '@components/tidslinje/timeline/row/context'
-import { TimelineRow } from '@components/tidslinje/timeline/row/TimelineRow'
-import { useExpandableRows, useTimelineState } from '@components/tidslinje/timeline/state'
+import { HStack, VStack } from '@navikt/ds-react';
 
-import { TimelineContext } from './context'
+import { TimelineRowLabels } from '@components/tidslinje/timeline/TimelineRowLabels';
+import { TimelineScrollableRows } from '@components/tidslinje/timeline/TimelineScrollableRows';
+import { useParsedRows } from '@components/tidslinje/timeline/index';
+import { TimelineRow } from '@components/tidslinje/timeline/row/TimelineRow';
+import { ExpandedRowsContext, RowContext, ToggleRowContext } from '@components/tidslinje/timeline/row/context';
+import { useExpandableRows, useTimelineState } from '@components/tidslinje/timeline/state';
+
+import { TimelineContext } from './context';
 
 export function Timeline({ children }: PropsWithChildren): ReactElement {
-    const { rowLabels, earliestDate, latestDate, parsedRows, zoomComponent, pins } = useParsedRows(children)
-    const { expandedRows, toggleRowExpanded } = useExpandableRows()
+    const { rowLabels, earliestDate, latestDate, parsedRows, zoomComponent, pins } = useParsedRows(children);
+    const { expandedRows, toggleRowExpanded } = useExpandableRows();
     const {
         startDate,
         endDate,
@@ -22,7 +23,7 @@ export function Timeline({ children }: PropsWithChildren): ReactElement {
         setZoomLevel,
         setZoomSpanInDays,
         timelineScrollableContainerRef,
-    } = useTimelineState(earliestDate, latestDate)
+    } = useTimelineState(earliestDate, latestDate);
 
     return (
         <TimelineContext.Provider
@@ -69,5 +70,5 @@ export function Timeline({ children }: PropsWithChildren): ReactElement {
                 </ToggleRowContext.Provider>
             </ExpandedRowsContext.Provider>
         </TimelineContext.Provider>
-    )
+    );
 }

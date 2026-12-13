@@ -1,17 +1,18 @@
-import React, { ReactElement } from 'react'
-import { Button } from '@navikt/ds-react'
+import React, { ReactElement } from 'react';
 
-import { getDokumentId, useDokumentVisningContext } from '@/app/person/[pseudoId]/dokumentVisningContext'
-import { Inntektsmelding } from '@schemas/inntektsmelding'
-import { OpenInSidePanelIcon } from '@components/ikoner/OpenInSidePanelIcon'
-import { CloseSidePanelIcon } from '@components/ikoner/CloseSidePanelIcon'
-import { Søknad } from '@schemas/søknad'
+import { Button } from '@navikt/ds-react';
+
+import { getDokumentId, useDokumentVisningContext } from '@/app/person/[pseudoId]/dokumentVisningContext';
+import { CloseSidePanelIcon } from '@components/ikoner/CloseSidePanelIcon';
+import { OpenInSidePanelIcon } from '@components/ikoner/OpenInSidePanelIcon';
+import { Inntektsmelding } from '@schemas/inntektsmelding';
+import { Søknad } from '@schemas/søknad';
 
 interface OpenDocumentInSidebarButtonProps {
-    dokument: Inntektsmelding | Søknad
-    showSelectButton?: boolean
-    showText?: boolean
-    className?: string
+    dokument: Inntektsmelding | Søknad;
+    showSelectButton?: boolean;
+    showText?: boolean;
+    className?: string;
 }
 
 export function OpenDocumentInSidebarButton({
@@ -20,9 +21,9 @@ export function OpenDocumentInSidebarButton({
     showText = true,
     className,
 }: OpenDocumentInSidebarButtonProps): ReactElement {
-    const { dokumenter, updateDokumenter, updateDokumentState } = useDokumentVisningContext()
-    const dokumentId = getDokumentId(dokument)
-    const isOpen = dokumenter.some((d) => getDokumentId(d) === dokumentId)
+    const { dokumenter, updateDokumenter, updateDokumentState } = useDokumentVisningContext();
+    const dokumentId = getDokumentId(dokument);
+    const isOpen = dokumenter.some((d) => getDokumentId(d) === dokumentId);
 
     return (
         <Button
@@ -38,12 +39,12 @@ export function OpenDocumentInSidebarButton({
             }
             iconPosition="right"
             onClick={() => {
-                updateDokumentState(dokumentId, { showSelectButton })
-                updateDokumenter(dokument)
+                updateDokumentState(dokumentId, { showSelectButton });
+                updateDokumenter(dokument);
             }}
             className={className}
         >
             {showText && (isOpen ? 'Skjul' : 'Vis')}
         </Button>
-    )
+    );
 }

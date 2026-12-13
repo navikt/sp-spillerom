@@ -1,22 +1,23 @@
-'use client'
+'use client';
 
-import { ReactElement } from 'react'
-import { Table, BodyShort, Link } from '@navikt/ds-react'
-import { useRouter } from 'next/navigation'
+import { useRouter } from 'next/navigation';
+import { ReactElement } from 'react';
 
-import { useBehandlinger } from '@hooks/queries/useBehandlinger'
-import { getFormattedDateString } from '@utils/date-format'
-import { StatusTag } from '@components/statustag/StatusTag'
-import { usePersonRouteParams } from '@hooks/useRouteParams'
+import { Table, BodyShort, Link } from '@navikt/ds-react';
+
+import { StatusTag } from '@components/statustag/StatusTag';
+import { useBehandlinger } from '@hooks/queries/useBehandlinger';
+import { usePersonRouteParams } from '@hooks/useRouteParams';
+import { getFormattedDateString } from '@utils/date-format';
 
 export function BehandlingerTabell(): ReactElement {
-    const router = useRouter()
-    const { data: perioder, isLoading, isError } = useBehandlinger()
-    const { pseudoId } = usePersonRouteParams()
+    const router = useRouter();
+    const { data: perioder, isLoading, isError } = useBehandlinger();
+    const { pseudoId } = usePersonRouteParams();
 
-    if (isLoading) return <BodyShort>Laster behandlinger...</BodyShort>
-    if (isError || !perioder) return <BodyShort>Kunne ikke laste behandlinger</BodyShort>
-    if (perioder.length === 0) return <BodyShort>Ingen behandlinger funnet</BodyShort>
+    if (isLoading) return <BodyShort>Laster behandlinger...</BodyShort>;
+    if (isError || !perioder) return <BodyShort>Kunne ikke laste behandlinger</BodyShort>;
+    if (perioder.length === 0) return <BodyShort>Ingen behandlinger funnet</BodyShort>;
 
     return (
         <Table>
@@ -39,8 +40,8 @@ export function BehandlingerTabell(): ReactElement {
                             <Link
                                 href="#"
                                 onClick={(e) => {
-                                    e.preventDefault()
-                                    router.push(`/person/${pseudoId}/${periode.id}`)
+                                    e.preventDefault();
+                                    router.push(`/person/${pseudoId}/${periode.id}`);
                                 }}
                             >
                                 {getFormattedDateString(periode.fom)} - {getFormattedDateString(periode.tom)}
@@ -52,5 +53,5 @@ export function BehandlingerTabell(): ReactElement {
                 ))}
             </Table.Body>
         </Table>
-    )
+    );
 }

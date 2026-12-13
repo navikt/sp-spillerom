@@ -1,6 +1,6 @@
-import { z } from 'zod/v4'
+import { z } from 'zod/v4';
 
-export type Søknadstype = z.infer<typeof søknadstypeSchema>
+export type Søknadstype = z.infer<typeof søknadstypeSchema>;
 const søknadstypeSchema = z.enum([
     'SELVSTENDIGE_OG_FRILANSERE',
     'OPPHOLD_UTLAND',
@@ -11,9 +11,9 @@ const søknadstypeSchema = z.enum([
     'REISETILSKUDD',
     'GRADERT_REISETILSKUDD',
     'FRISKMELDT_TIL_ARBEIDSFORMIDLING',
-])
+]);
 
-export type Søknadstatus = z.infer<typeof søknadstatusSchema>
+export type Søknadstatus = z.infer<typeof søknadstatusSchema>;
 const søknadstatusSchema = z.enum([
     'NY',
     'SENDT',
@@ -23,9 +23,9 @@ const søknadstatusSchema = z.enum([
     'AVBRUTT',
     'SLETTET',
     'UTGAATT',
-])
+]);
 
-export type Arbeidssituasjon = z.infer<typeof arbeidssituasjonSchema>
+export type Arbeidssituasjon = z.infer<typeof arbeidssituasjonSchema>;
 const arbeidssituasjonSchema = z.enum([
     'SELVSTENDIG_NARINGSDRIVENDE',
     'FRILANSER',
@@ -34,15 +34,15 @@ const arbeidssituasjonSchema = z.enum([
     'ANNET',
     'FISKER',
     'JORDBRUKER',
-])
+]);
 
-export type Arbeidsgiver = z.infer<typeof arbeidsgiverSchema>
+export type Arbeidsgiver = z.infer<typeof arbeidsgiverSchema>;
 const arbeidsgiverSchema = z.object({
     navn: z.string(),
     orgnummer: z.string(),
-})
+});
 
-export type Søknadsperiode = z.infer<typeof søknadsperiodeSchema>
+export type Søknadsperiode = z.infer<typeof søknadsperiodeSchema>;
 const søknadsperiodeSchema = z.object({
     fom: z.string(),
     tom: z.string(),
@@ -50,17 +50,17 @@ const søknadsperiodeSchema = z.object({
     sykmeldingsgrad: z.number().nullable().optional(),
     faktiskGrad: z.number().nullable().optional(),
     sykmeldingstype: z.string(),
-})
+});
 
-export type Fravartype = z.infer<typeof fravartypeSchema>
-const fravartypeSchema = z.enum(['FERIE', 'PERMISJON'])
+export type Fravartype = z.infer<typeof fravartypeSchema>;
+const fravartypeSchema = z.enum(['FERIE', 'PERMISJON']);
 
-export type Fravar = z.infer<typeof fravarSchema>
+export type Fravar = z.infer<typeof fravarSchema>;
 const fravarSchema = z.object({
     fom: z.string(),
     tom: z.string().nullable().optional(),
     type: fravartypeSchema,
-})
+});
 
 export const svartypeEnum = z.enum([
     'CHECKBOX',
@@ -84,28 +84,28 @@ export const svartypeEnum = z.enum([
     'RADIO_GRUPPE',
     'GRUPPE_AV_UNDERSPORSMAL',
     'IKKE_RELEVANT',
-])
+]);
 
-export type Svartype = z.infer<typeof svartypeEnum>
+export type Svartype = z.infer<typeof svartypeEnum>;
 
 export const svarSchema = z.object({
     verdi: z.string(),
-})
+});
 
-export type Svar = z.infer<typeof svarSchema>
+export type Svar = z.infer<typeof svarSchema>;
 
 export const sporsmalSchema: z.ZodType<{
-    id: string | null
-    tag: string
-    sporsmalstekst: string | null
-    undertekst: string | null
-    min?: string | null
-    max?: string | null
-    svartype: Svartype
-    kriterieForVisningAvUndersporsmal?: string | null
-    svar?: Svar[] | null
-    undersporsmal?: z.infer<typeof sporsmalSchema>[] | null
-    metadata?: unknown | null
+    id: string | null;
+    tag: string;
+    sporsmalstekst: string | null;
+    undertekst: string | null;
+    min?: string | null;
+    max?: string | null;
+    svartype: Svartype;
+    kriterieForVisningAvUndersporsmal?: string | null;
+    svar?: Svar[] | null;
+    undersporsmal?: z.infer<typeof sporsmalSchema>[] | null;
+    metadata?: unknown | null;
 }> = z.object({
     id: z.string().nullable(),
     tag: z.string(),
@@ -121,11 +121,11 @@ export const sporsmalSchema: z.ZodType<{
         .optional()
         .nullable(),
     metadata: z.unknown().nullable().optional(),
-})
+});
 
-export type Sporsmal = z.infer<typeof sporsmalSchema>
+export type Sporsmal = z.infer<typeof sporsmalSchema>;
 
-export type Søknad = z.infer<typeof søknadSchema>
+export type Søknad = z.infer<typeof søknadSchema>;
 export const søknadSchema = z.object({
     id: z.string(),
     type: søknadstypeSchema,
@@ -146,4 +146,4 @@ export const søknadSchema = z.object({
     arbeidGjenopptatt: z.string().nullable().optional(),
     egenmeldingsdagerFraSykmelding: z.array(z.string()).nullable().optional(),
     sporsmal: z.array(sporsmalSchema).optional(),
-})
+});

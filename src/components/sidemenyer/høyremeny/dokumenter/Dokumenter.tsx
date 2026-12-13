@@ -1,20 +1,21 @@
-'use client'
+'use client';
 
-import React, { ReactElement } from 'react'
-import { BodyShort, VStack } from '@navikt/ds-react'
+import React, { ReactElement } from 'react';
 
-import { useDokumenter } from '@hooks/queries/useDokumenter'
-import { Dokument, DokumentSkeleton } from '@components/sidemenyer/høyremeny/dokumenter/Dokument'
-import { FetchError } from '@components/saksbilde/FetchError'
+import { BodyShort, VStack } from '@navikt/ds-react';
+
+import { FetchError } from '@components/saksbilde/FetchError';
+import { Dokument, DokumentSkeleton } from '@components/sidemenyer/høyremeny/dokumenter/Dokument';
+import { useDokumenter } from '@hooks/queries/useDokumenter';
 
 export function Dokumenter(): ReactElement {
-    const { data: dokumenter, isLoading, isError, refetch } = useDokumenter()
+    const { data: dokumenter, isLoading, isError, refetch } = useDokumenter();
 
-    if (isLoading) return <DokumenterSkeleton />
+    if (isLoading) return <DokumenterSkeleton />;
     if (isError || !dokumenter) {
-        return <FetchError refetch={refetch} message="Kunne ikke laste dokumenter." />
+        return <FetchError refetch={refetch} message="Kunne ikke laste dokumenter." />;
     }
-    if (dokumenter.length === 0) return <BodyShort>Ingen dokumenter</BodyShort>
+    if (dokumenter.length === 0) return <BodyShort>Ingen dokumenter</BodyShort>;
 
     return (
         <VStack as="ul" role="list" aria-label="Dokumenter">
@@ -22,7 +23,7 @@ export function Dokumenter(): ReactElement {
                 <Dokument key={dokument.id} dokument={dokument} />
             ))}
         </VStack>
-    )
+    );
 }
 
 function DokumenterSkeleton(): ReactElement {
@@ -32,5 +33,5 @@ function DokumenterSkeleton(): ReactElement {
             <DokumentSkeleton />
             <DokumentSkeleton />
         </VStack>
-    )
+    );
 }

@@ -1,50 +1,51 @@
-import { BodyShort, Button, Detail, HStack, Switch, Table, VStack } from '@navikt/ds-react'
-import { ChevronDownIcon, ChevronUpIcon } from '@navikt/aksel-icons'
-import { Fragment, ReactElement, useState } from 'react'
+import { Fragment, ReactElement, useState } from 'react';
 
-import { Ainntekt } from '@schemas/ainntekt'
-import { Organisasjonsnavn } from '@components/organisasjon/Organisasjonsnavn'
+import { ChevronDownIcon, ChevronUpIcon } from '@navikt/aksel-icons';
+import { BodyShort, Button, Detail, HStack, Switch, Table, VStack } from '@navikt/ds-react';
+
+import { Organisasjonsnavn } from '@components/organisasjon/Organisasjonsnavn';
+import { Ainntekt } from '@schemas/ainntekt';
 
 interface AinntektVisningProps {
-    ainntekt: Ainntekt
+    ainntekt: Ainntekt;
 }
 
 interface GroupedByEmployer {
     [employer: string]: {
-        navn: string
-        orgnummer: string
-        data: Ainntekt['data']
-    }
+        navn: string;
+        orgnummer: string;
+        data: Ainntekt['data'];
+    };
 }
 
 export function AinntektVisning({ ainntekt }: AinntektVisningProps): ReactElement {
-    const [groupByEmployer, setGroupByEmployer] = useState<boolean>(false)
-    const [expandedMonths, setExpandedMonths] = useState<Set<string>>(new Set())
-    const [expandedEmployers, setExpandedEmployers] = useState<Set<string>>(new Set())
+    const [groupByEmployer, setGroupByEmployer] = useState<boolean>(false);
+    const [expandedMonths, setExpandedMonths] = useState<Set<string>>(new Set());
+    const [expandedEmployers, setExpandedEmployers] = useState<Set<string>>(new Set());
 
     const toggleMonth = (month: string) => {
         setExpandedMonths((prev) => {
-            const newSet = new Set(prev)
+            const newSet = new Set(prev);
             if (newSet.has(month)) {
-                newSet.delete(month)
+                newSet.delete(month);
             } else {
-                newSet.add(month)
+                newSet.add(month);
             }
-            return newSet
-        })
-    }
+            return newSet;
+        });
+    };
 
     const toggleEmployer = (employer: string) => {
         setExpandedEmployers((prev) => {
-            const newSet = new Set(prev)
+            const newSet = new Set(prev);
             if (newSet.has(employer)) {
-                newSet.delete(employer)
+                newSet.delete(employer);
             } else {
-                newSet.add(employer)
+                newSet.add(employer);
             }
-            return newSet
-        })
-    }
+            return newSet;
+        });
+    };
 
     const formatCurrency = (amount: number) => {
         return new Intl.NumberFormat('nb-NO', {
@@ -52,50 +53,50 @@ export function AinntektVisning({ ainntekt }: AinntektVisningProps): ReactElemen
             currency: 'NOK',
             minimumFractionDigits: 0,
             maximumFractionDigits: 0,
-        }).format(amount)
-    }
+        }).format(amount);
+    };
 
     const formatMonth = (maaned: string) => {
-        const [year, month] = maaned.split('-')
-        const date = new Date(parseInt(year), parseInt(month) - 1)
-        return date.toLocaleDateString('nb-NO', { year: 'numeric', month: 'short' })
-    }
+        const [year, month] = maaned.split('-');
+        const date = new Date(parseInt(year), parseInt(month) - 1);
+        return date.toLocaleDateString('nb-NO', { year: 'numeric', month: 'short' });
+    };
 
     const getUniqueInntekterCount = (
         inntektListe: {
-            type: string
+            type: string;
         }[],
         underenhet: string,
     ) => {
-        const uniqueKeys = new Set(inntektListe.map((inntekt) => `${underenhet}_${inntekt.type}`))
-        return uniqueKeys.size
-    }
+        const uniqueKeys = new Set(inntektListe.map((inntekt) => `${underenhet}_${inntekt.type}`));
+        return uniqueKeys.size;
+    };
 
     // Sortere måneder synkende (nyest først)
-    const sortedMonths = [...ainntekt.data].sort((a, b) => b.maaned.localeCompare(a.maaned))
+    const sortedMonths = [...ainntekt.data].sort((a, b) => b.maaned.localeCompare(a.maaned));
 
     // Gruppere data per arbeidsgiver (underenhet)
-    const groupedByEmployer: GroupedByEmployer = {}
+    const groupedByEmployer: GroupedByEmployer = {};
 
     ainntekt.data.forEach((maaned) => {
-        const orgnummer = maaned.underenhet
+        const orgnummer = maaned.underenhet;
         if (!groupedByEmployer[orgnummer]) {
             groupedByEmployer[orgnummer] = {
                 navn: '', // Navn hentes fra Organisasjonsnavn-komponenten
                 orgnummer: orgnummer,
                 data: [],
-            }
+            };
         }
-        groupedByEmployer[orgnummer].data.push(maaned)
-    })
+        groupedByEmployer[orgnummer].data.push(maaned);
+    });
 
     // Sortere arbeidsgivere alfabetisk
-    const sortedEmployers = Object.keys(groupedByEmployer).sort()
+    const sortedEmployers = Object.keys(groupedByEmployer).sort();
 
     // Sortere måneder innenfor hver arbeidsgiver
     sortedEmployers.forEach((employer) => {
-        groupedByEmployer[employer].data.sort((a, b) => b.maaned.localeCompare(a.maaned))
-    })
+        groupedByEmployer[employer].data.sort((a, b) => b.maaned.localeCompare(a.maaned));
+    });
 
     const renderByYear = () => (
         <Table size="small" className="w-full">
@@ -115,9 +116,9 @@ export function AinntektVisning({ ainntekt }: AinntektVisningProps): ReactElemen
             </Table.Header>
             <Table.Body>
                 {sortedMonths.map((maaned) => {
-                    const totalBeloep = maaned.inntektListe.reduce((sum, inntekt) => sum + inntekt.beloep, 0)
-                    const uniqueCount = getUniqueInntekterCount(maaned.inntektListe, maaned.underenhet)
-                    const isMonthExpanded = expandedMonths.has(maaned.maaned)
+                    const totalBeloep = maaned.inntektListe.reduce((sum, inntekt) => sum + inntekt.beloep, 0);
+                    const uniqueCount = getUniqueInntekterCount(maaned.inntektListe, maaned.underenhet);
+                    const isMonthExpanded = expandedMonths.has(maaned.maaned);
 
                     return (
                         <Fragment key={maaned.maaned + maaned.underenhet}>
@@ -197,11 +198,11 @@ export function AinntektVisning({ ainntekt }: AinntektVisningProps): ReactElemen
                                 </Table.Row>
                             )}
                         </Fragment>
-                    )
+                    );
                 })}
             </Table.Body>
         </Table>
-    )
+    );
 
     const renderByEmployer = () => (
         <Table size="small" className="w-full">
@@ -218,8 +219,8 @@ export function AinntektVisning({ ainntekt }: AinntektVisningProps): ReactElemen
             </Table.Header>
             <Table.Body>
                 {sortedEmployers.map((employer) => {
-                    const employerData = groupedByEmployer[employer]
-                    const isEmployerExpanded = expandedEmployers.has(employer)
+                    const employerData = groupedByEmployer[employer];
+                    const isEmployerExpanded = expandedEmployers.has(employer);
 
                     return (
                         <Fragment key={employer}>
@@ -249,9 +250,9 @@ export function AinntektVisning({ ainntekt }: AinntektVisningProps): ReactElemen
                                     const totalBeloep = maaned.inntektListe.reduce(
                                         (sum, inntekt) => sum + inntekt.beloep,
                                         0,
-                                    )
-                                    const monthKey = `${employer}-${maaned.maaned}`
-                                    const isMonthExpanded = expandedMonths.has(monthKey)
+                                    );
+                                    const monthKey = `${employer}-${maaned.maaned}`;
+                                    const isMonthExpanded = expandedMonths.has(monthKey);
 
                                     return (
                                         <Fragment key={monthKey}>
@@ -329,14 +330,14 @@ export function AinntektVisning({ ainntekt }: AinntektVisningProps): ReactElemen
                                                 </Table.Row>
                                             )}
                                         </Fragment>
-                                    )
+                                    );
                                 })}
                         </Fragment>
-                    )
+                    );
                 })}
             </Table.Body>
         </Table>
-    )
+    );
 
     return (
         <VStack gap="space-4" className="mt-2">
@@ -346,5 +347,5 @@ export function AinntektVisning({ ainntekt }: AinntektVisningProps): ReactElemen
 
             {groupByEmployer ? renderByEmployer() : renderByYear()}
         </VStack>
-    )
+    );
 }

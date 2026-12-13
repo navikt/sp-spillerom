@@ -1,4 +1,4 @@
-import { BeregningsreglerArray } from '@schemas/beregningsregler'
+import { BeregningsreglerArray } from '@schemas/beregningsregler';
 
 export const beregningsregler: BeregningsreglerArray = [
     {
@@ -250,4 +250,4 @@ export const beregningsregler: BeregningsreglerArray = [
         sistEndretAv: 'Redacted Redactesen',
         sistEndretDato: '2025-10-22T11:14:20.391Z',
     },
-]
+];

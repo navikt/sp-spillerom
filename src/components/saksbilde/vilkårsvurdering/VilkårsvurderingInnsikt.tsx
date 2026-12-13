@@ -1,51 +1,52 @@
-'use client'
+'use client';
 
-import React, { ReactElement } from 'react'
-import { Table, Tag } from '@navikt/ds-react'
+import React, { ReactElement } from 'react';
 
-import { useVilkaarsvurderinger } from '@hooks/queries/useVilkaarsvurderinger'
-import { useKodeverk } from '@/hooks/queries/useKodeverk'
+import { Table, Tag } from '@navikt/ds-react';
+
+import { useKodeverk } from '@/hooks/queries/useKodeverk';
+import { useVilkaarsvurderinger } from '@hooks/queries/useVilkaarsvurderinger';
 
 export function VilkårsvurderingInnsikt(): ReactElement {
-    const { data: vurderinger = [] } = useVilkaarsvurderinger()
-    const { data: kodeverk = [] } = useKodeverk()
+    const { data: vurderinger = [] } = useVilkaarsvurderinger();
+    const { data: kodeverk = [] } = useKodeverk();
 
     // Samle alle vurderte årsakskoder (bruker underspørsmål.svar som koden)
-    const alleVurderteÅrsakskoder = new Set<string>()
+    const alleVurderteÅrsakskoder = new Set<string>();
     vurderinger.forEach((vurdering) => {
         vurdering.underspørsmål.forEach((usp) => {
-            alleVurderteÅrsakskoder.add(usp.svar)
-        })
-    })
+            alleVurderteÅrsakskoder.add(usp.svar);
+        });
+    });
 
     // Finn vilkår som har vurderte årsakskoder
     const vilkårMedVurderteÅrsaker = kodeverk.filter((vilkår) => {
-        const harVurdertOppfylt = vilkår.oppfylt.some((årsak) => alleVurderteÅrsakskoder.has(årsak.kode))
-        const harVurdertIkkeOppfylt = vilkår.ikkeOppfylt.some((årsak) => alleVurderteÅrsakskoder.has(årsak.kode))
-        return harVurdertOppfylt || harVurdertIkkeOppfylt
-    })
+        const harVurdertOppfylt = vilkår.oppfylt.some((årsak) => alleVurderteÅrsakskoder.has(årsak.kode));
+        const harVurdertIkkeOppfylt = vilkår.ikkeOppfylt.some((årsak) => alleVurderteÅrsakskoder.has(årsak.kode));
+        return harVurdertOppfylt || harVurdertIkkeOppfylt;
+    });
 
     return (
         <>
             {vilkårMedVurderteÅrsaker.map((vilkår) => {
                 // Finn alle vurderte årsaker for dette vilkåret
-                const vurderteOppfylt = vilkår.oppfylt.filter((årsak) => alleVurderteÅrsakskoder.has(årsak.kode))
+                const vurderteOppfylt = vilkår.oppfylt.filter((årsak) => alleVurderteÅrsakskoder.has(årsak.kode));
                 const vurderteIkkeOppfylt = vilkår.ikkeOppfylt.filter((årsak) =>
                     alleVurderteÅrsakskoder.has(årsak.kode),
-                )
+                );
                 const alleVurderteÅrsaker = [
                     ...vurderteOppfylt.map((å) => ({ ...å, type: 'oppfylt' as const })),
                     ...vurderteIkkeOppfylt.map((å) => ({ ...å, type: 'ikkeOppfylt' as const })),
-                ]
+                ];
 
                 // Finn relaterte vurderinger for notat og slett-funksjonalitet
                 const relaterteVurderinger = vurderinger.filter((vurdering) =>
                     vurdering.underspørsmål.some((usp) => alleVurderteÅrsaker.some((vÅ) => vÅ.kode === usp.svar)),
-                )
+                );
 
                 // Bestem samlet status for vilkåret
-                const harIkkeOppfylt = alleVurderteÅrsaker.some((årsak) => årsak.type === 'ikkeOppfylt')
-                const samletStatus = harIkkeOppfylt ? 'ikkeOppfylt' : 'oppfylt'
+                const harIkkeOppfylt = alleVurderteÅrsaker.some((årsak) => årsak.type === 'ikkeOppfylt');
+                const samletStatus = harIkkeOppfylt ? 'ikkeOppfylt' : 'oppfylt';
 
                 return (
                     <Table.Row key={vilkår.vilkårskode}>
@@ -96,7 +97,7 @@ export function VilkårsvurderingInnsikt(): ReactElement {
                                                 </div>
                                             )}
                                         </div>
-                                    )
+                                    );
                                 })}
                             </div>
                         </Table.DataCell>
@@ -112,8 +113,8 @@ export function VilkårsvurderingInnsikt(): ReactElement {
                             </div>
                         </Table.DataCell>
                     </Table.Row>
-                )
+                );
             })}
         </>
-    )
+    );
 }

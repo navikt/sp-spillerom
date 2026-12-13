@@ -1,26 +1,27 @@
-import React, { ReactElement } from 'react'
-import { BodyShort, CopyButton, HStack, Tooltip, VStack } from '@navikt/ds-react'
-import { ChevronDownIcon, ChevronRightIcon } from '@navikt/aksel-icons'
+import React, { ReactElement } from 'react';
 
-import { RowLabels } from '@components/tidslinje/timeline/index'
-import { cn } from '@utils/tw'
-import { useExpandedRows, useToggleRow } from '@components/tidslinje/timeline/row/context'
+import { ChevronDownIcon, ChevronRightIcon } from '@navikt/aksel-icons';
+import { BodyShort, CopyButton, HStack, Tooltip, VStack } from '@navikt/ds-react';
+
+import { RowLabels } from '@components/tidslinje/timeline/index';
+import { useExpandedRows, useToggleRow } from '@components/tidslinje/timeline/row/context';
+import { cn } from '@utils/tw';
 
 interface TimelineRowLabelsProps {
-    labels: RowLabels
+    labels: RowLabels;
 }
 
 export function TimelineRowLabels({ labels }: TimelineRowLabelsProps): ReactElement {
-    const expandedRows = useExpandedRows()
-    const toggleRowExpanded = useToggleRow()
+    const expandedRows = useExpandedRows();
+    const toggleRowExpanded = useToggleRow();
 
     return (
         <VStack className="-ml-2 w-[254px] min-w-[254px]">
             <div className="h-[20px]" />
             {labels.map((label) => {
-                const isExpandable = label.generationLevels > 0
-                const isExpanded = expandedRows.has(label.rowIndex)
-                const expandedExtraHeight = isExpanded ? label.generationLevels * 32 : 0
+                const isExpandable = label.generationLevels > 0;
+                const isExpanded = expandedRows.has(label.rowIndex);
+                const expandedExtraHeight = isExpanded ? label.generationLevels * 32 : 0;
 
                 return (
                     <HStack
@@ -70,8 +71,8 @@ export function TimelineRowLabels({ labels }: TimelineRowLabelsProps): ReactElem
                             </Tooltip>
                         )}
                     </HStack>
-                )
+                );
             })}
         </VStack>
-    )
+    );
 }

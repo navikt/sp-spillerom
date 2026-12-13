@@ -1,57 +1,58 @@
-'use client'
+'use client';
 
-import React, { ReactElement } from 'react'
-import { Table } from '@navikt/ds-react'
+import React, { ReactElement } from 'react';
 
-import { useUtbetalingsberegning } from '@hooks/queries/useUtbetalingsberegning'
-import { useBeregningsregler } from '@/hooks/queries/useBeregningsregler'
-import { useYrkesaktivitet } from '@hooks/queries/useYrkesaktivitet'
-import { useSykepengegrunnlag } from '@hooks/queries/useSykepengegrunnlag'
+import { Table } from '@navikt/ds-react';
+
+import { useBeregningsregler } from '@/hooks/queries/useBeregningsregler';
+import { useSykepengegrunnlag } from '@hooks/queries/useSykepengegrunnlag';
+import { useUtbetalingsberegning } from '@hooks/queries/useUtbetalingsberegning';
+import { useYrkesaktivitet } from '@hooks/queries/useYrkesaktivitet';
 
 export function BergingssporingInnsikt(): ReactElement {
-    const { data: beregning } = useUtbetalingsberegning()
-    const { data: beregningsregler } = useBeregningsregler()
-    const { data: yrkesaktiviteter } = useYrkesaktivitet()
-    const { data: sykepengegrunnlag } = useSykepengegrunnlag()
+    const { data: beregning } = useUtbetalingsberegning();
+    const { data: beregningsregler } = useBeregningsregler();
+    const { data: yrkesaktiviteter } = useYrkesaktivitet();
+    const { data: sykepengegrunnlag } = useSykepengegrunnlag();
 
-    const regelkoder: string[] = []
+    const regelkoder: string[] = [];
 
     // Hent sporing fra beregning
     beregning?.beregningData?.yrkesaktiviteter
         ?.map((ya) => ya.dekningsgrad?.sporing)
         .forEach((regelkode) => {
             if (regelkode) {
-                regelkoder.push(regelkode)
+                regelkoder.push(regelkode);
             }
-        })
+        });
 
     yrkesaktiviteter?.forEach((ya) => {
-        const inntektSporing = ya.inntektData?.sporing
+        const inntektSporing = ya.inntektData?.sporing;
         if (inntektSporing) {
-            regelkoder.push(inntektSporing)
+            regelkoder.push(inntektSporing);
         }
-    })
+    });
 
     if (
         sykepengegrunnlag?.sykepengegrunnlag?.type === 'SYKEPENGEGRUNNLAG' &&
         sykepengegrunnlag.sykepengegrunnlag.kombinertBeregningskode
     ) {
-        regelkoder.push(sykepengegrunnlag.sykepengegrunnlag.kombinertBeregningskode)
+        regelkoder.push(sykepengegrunnlag.sykepengegrunnlag.kombinertBeregningskode);
     }
     // Håndter beregningskoder fra FrihåndSykepengegrunnlag
     if (sykepengegrunnlag?.sykepengegrunnlag?.type === 'FRIHÅND_SYKEPENGEGRUNNLAG') {
-        sykepengegrunnlag.sykepengegrunnlag.beregningskoder.forEach((kode) => regelkoder.push(kode))
+        sykepengegrunnlag.sykepengegrunnlag.beregningskoder.forEach((kode) => regelkoder.push(kode));
     }
 
     // Finn beskrivelse og lovreferanse for hver regelkode
     const sporingMedInfo = regelkoder.map((regelkode) => {
-        const regel = beregningsregler?.find((r) => r.kode === regelkode)
+        const regel = beregningsregler?.find((r) => r.kode === regelkode);
         return {
             regelkode,
             beskrivelse: regel?.beskrivelse,
             vilkårshjemmel: regel?.vilkårshjemmel,
-        }
-    })
+        };
+    });
 
     return (
         <>
@@ -83,5 +84,5 @@ export function BergingssporingInnsikt(): ReactElement {
                 </Table.Row>
             ))}
         </>
-    )
+    );
 }

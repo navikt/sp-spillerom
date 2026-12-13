@@ -1,20 +1,21 @@
-import { ReactElement } from 'react'
-import { ActionMenu, BodyShort, Detail, HStack, Tooltip } from '@navikt/ds-react'
-import { InternalHeaderButton } from '@navikt/ds-react/InternalHeader'
-import { CheckmarkIcon, PersonPencilIcon } from '@navikt/aksel-icons'
+import { ReactElement } from 'react';
 
-import { useOppdaterBrukerRoller } from '@hooks/mutations/useOppdaterBrukerRoller'
-import { useTilgjengeligeBrukere } from '@hooks/queries/useTilgjengeligeBrukere'
-import { useBrukerinfo } from '@hooks/queries/useBrukerinfo'
+import { CheckmarkIcon, PersonPencilIcon } from '@navikt/aksel-icons';
+import { ActionMenu, BodyShort, Detail, HStack, Tooltip } from '@navikt/ds-react';
+import { InternalHeaderButton } from '@navikt/ds-react/InternalHeader';
+
+import { useOppdaterBrukerRoller } from '@hooks/mutations/useOppdaterBrukerRoller';
+import { useBrukerinfo } from '@hooks/queries/useBrukerinfo';
+import { useTilgjengeligeBrukere } from '@hooks/queries/useTilgjengeligeBrukere';
 
 export function BrukerVelgerMeny(): ReactElement {
-    const { data: aktivBruker } = useBrukerinfo()
-    const { data: tilgjengeligeBrukere = [] } = useTilgjengeligeBrukere()
-    const oppdaterBruker = useOppdaterBrukerRoller()
+    const { data: aktivBruker } = useBrukerinfo();
+    const { data: tilgjengeligeBrukere = [] } = useTilgjengeligeBrukere();
+    const oppdaterBruker = useOppdaterBrukerRoller();
 
     const handleBrukerValg = async (navIdent: string) => {
-        await oppdaterBruker.mutateAsync({ navIdent })
-    }
+        await oppdaterBruker.mutateAsync({ navIdent });
+    };
 
     return (
         <ActionMenu>
@@ -50,5 +51,5 @@ export function BrukerVelgerMeny(): ReactElement {
                 </ActionMenu.Group>
             </ActionMenu.Content>
         </ActionMenu>
-    )
+    );
 }

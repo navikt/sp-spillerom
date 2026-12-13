@@ -1,16 +1,17 @@
-'use client'
+'use client';
 
-import { ReactElement } from 'react'
-import { Button, Heading } from '@navikt/ds-react'
-import { usePathname, useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation';
+import { ReactElement } from 'react';
 
-import { BehandlingerTabell } from '@components/saksbilde/behandlinger/BehandlingerTabell'
-import { useBrukerRoller } from '@/hooks/queries/useBrukerRoller'
+import { Button, Heading } from '@navikt/ds-react';
+
+import { useBrukerRoller } from '@/hooks/queries/useBrukerRoller';
+import { BehandlingerTabell } from '@components/saksbilde/behandlinger/BehandlingerTabell';
 
 export default function PersonPage(): ReactElement {
-    const router = useRouter()
-    const pathname = usePathname()
-    const { data: brukerRoller } = useBrukerRoller()
+    const router = useRouter();
+    const pathname = usePathname();
+    const { data: brukerRoller } = useBrukerRoller();
 
     return (
         <section className="flex-auto p-8">
@@ -32,5 +33,5 @@ export default function PersonPage(): ReactElement {
                 <BehandlingerTabell />
             </div>
         </section>
-    )
+    );
 }

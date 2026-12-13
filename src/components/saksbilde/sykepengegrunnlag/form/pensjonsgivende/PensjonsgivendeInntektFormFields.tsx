@@ -1,30 +1,31 @@
-import React, { Fragment, ReactElement } from 'react'
-import { Controller, useFormContext, useWatch } from 'react-hook-form'
-import { Alert, BodyShort, Radio, RadioGroup, VStack } from '@navikt/ds-react'
+import React, { Fragment, ReactElement } from 'react';
+import { Controller, useFormContext, useWatch } from 'react-hook-form';
 
+import { Alert, BodyShort, Radio, RadioGroup, VStack } from '@navikt/ds-react';
+
+import { PengerField } from '@components/saksbilde/sykepengegrunnlag/form/PengerField';
+import { InntektRequestFor } from '@components/saksbilde/sykepengegrunnlag/form/defaultValues';
+import { PensjonsgivendeInntektView } from '@components/saksbilde/sykepengegrunnlag/form/pensjonsgivende/PensjonsgivendeInntektView';
+import { usePensjonsgivendeInntekt } from '@hooks/queries/usePensjonsgivendeInntekt';
 import {
     Inntektskategori,
     PensjonsgivendeInntektType,
     pensjonsgivendeInntektTypeSchema,
     PensjonsgivendeSkjønnsfastsettelseÅrsak,
     pensjonsgivendeSkjønnsfastsettelseÅrsakSchema,
-} from '@schemas/inntektRequest'
-import { PengerField } from '@components/saksbilde/sykepengegrunnlag/form/PengerField'
-import { InntektRequestFor } from '@components/saksbilde/sykepengegrunnlag/form/defaultValues'
-import { usePensjonsgivendeInntekt } from '@hooks/queries/usePensjonsgivendeInntekt'
-import { PensjonsgivendeInntektView } from '@components/saksbilde/sykepengegrunnlag/form/pensjonsgivende/PensjonsgivendeInntektView'
+} from '@schemas/inntektRequest';
 
 type PensjonsgivendeInntektFormFieldsProps = {
-    kategori: Inntektskategori
-    yrkesaktivitetId: string
-}
+    kategori: Inntektskategori;
+    yrkesaktivitetId: string;
+};
 
 export function PensjonsgivendeInntektFormFields({
-    kategori, // eslint-disable-line @typescript-eslint/no-unused-vars
+    kategori,
     yrkesaktivitetId,
 }: PensjonsgivendeInntektFormFieldsProps): ReactElement {
-    const { control, setValue } = useFormContext<InntektRequestFor<typeof kategori>>()
-    const valgtType = useWatch({ control, name: 'data.type' })
+    const { control, setValue } = useFormContext<InntektRequestFor<typeof kategori>>();
+    const valgtType = useWatch({ control, name: 'data.type' });
 
     return (
         <>
@@ -37,10 +38,10 @@ export function PensjonsgivendeInntektFormFields({
                         legend="Velg kilde for inntektsdata"
                         size="small"
                         onChange={(value) => {
-                            field.onChange(value)
+                            field.onChange(value);
                             if (value === 'SKJONNSFASTSETTELSE') {
-                                setValue('data.årsak', pensjonsgivendeSkjønnsfastsettelseÅrsakSchema.options[0])
-                                setValue('data.årsinntekt', 0)
+                                setValue('data.årsak', pensjonsgivendeSkjønnsfastsettelseÅrsakSchema.options[0]);
+                                setValue('data.årsinntekt', 0);
                             }
                         }}
                     >
@@ -74,32 +75,32 @@ export function PensjonsgivendeInntektFormFields({
                 </>
             )}
         </>
-    )
+    );
 }
 
 const typeLabels: Record<PensjonsgivendeInntektType, string> = {
     PENSJONSGIVENDE_INNTEKT: 'Bruk pensjonsgivende inntekt fra skatteetaten',
     SKJONNSFASTSETTELSE: 'Skjønnsfastsatt',
-}
+};
 
 export const pensjonsgivendeSkjønnsfastsettelseÅrsakLabels: Record<PensjonsgivendeSkjønnsfastsettelseÅrsak, string> = {
     AVVIK_25_PROSENT_VARIG_ENDRING: '25% avvik og varig endring (§ 8-35 tredje ledd første punktum)',
     SISTE_TRE_YRKESAKTIV: 'Har blitt yrkesaktiv i løpet av de siste tre årene (§ 8-35 tredje ledd andre punktum)',
-}
+};
 
 interface VisPensjonsgivendeInntektProps {
-    yrkesaktivitetId: string
+    yrkesaktivitetId: string;
 }
 
 function VisPensjonsgivendeInntekt({ yrkesaktivitetId }: VisPensjonsgivendeInntektProps): ReactElement {
-    const { data, isLoading, isError } = usePensjonsgivendeInntekt(yrkesaktivitetId)
+    const { data, isLoading, isError } = usePensjonsgivendeInntekt(yrkesaktivitetId);
 
     if (isLoading) {
         return (
             <VStack gap="space-8" className="m-4 ml-6">
                 <BodyShort>Laster pensjonsgivende inntekt...</BodyShort>
             </VStack>
-        )
+        );
     }
 
     if (isError) {
@@ -109,7 +110,7 @@ function VisPensjonsgivendeInntekt({ yrkesaktivitetId }: VisPensjonsgivendeInnte
                     Kunne ikke hente pensjonsgivende inntekt
                 </Alert>
             </VStack>
-        )
+        );
     }
 
     if (!data) {
@@ -117,7 +118,7 @@ function VisPensjonsgivendeInntekt({ yrkesaktivitetId }: VisPensjonsgivendeInnte
             <VStack gap="space-8" className="m-4 ml-6">
                 <BodyShort>Ingen data tilgjengelig</BodyShort>
             </VStack>
-        )
+        );
     }
 
     if (!data.success) {
@@ -127,12 +128,12 @@ function VisPensjonsgivendeInntekt({ yrkesaktivitetId }: VisPensjonsgivendeInnte
                     {data.feilmelding}
                 </Alert>
             </VStack>
-        )
+        );
     }
 
     return (
         <VStack gap="space-16" className="m-4 ml-6">
             <PensjonsgivendeInntektView inntektData={data.data} />
         </VStack>
-    )
+    );
 }

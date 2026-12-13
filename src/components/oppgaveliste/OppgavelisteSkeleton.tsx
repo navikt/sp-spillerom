@@ -1,8 +1,9 @@
-import { ReactElement } from 'react'
-import { Button, HStack, Skeleton, Table, Tabs, VStack } from '@navikt/ds-react'
-import { FilterIcon } from '@navikt/aksel-icons'
-import { TabsList, TabsPanel, TabsTab } from '@navikt/ds-react/Tabs'
-import { TableBody, TableDataCell, TableHeader, TableHeaderCell, TableRow } from '@navikt/ds-react/Table'
+import { ReactElement } from 'react';
+
+import { FilterIcon } from '@navikt/aksel-icons';
+import { Button, HStack, Skeleton, Table, Tabs, VStack } from '@navikt/ds-react';
+import { TableBody, TableDataCell, TableHeader, TableHeaderCell, TableRow } from '@navikt/ds-react/Table';
+import { TabsList, TabsPanel, TabsTab } from '@navikt/ds-react/Tabs';
 
 export function OppgavelisteSkeleton(): ReactElement {
     return (
@@ -35,7 +36,7 @@ export function OppgavelisteSkeleton(): ReactElement {
                 </TabsPanel>
             </Tabs>
         </HStack>
-    )
+    );
 }
 
 function OppgaveTabellSkeleton(): ReactElement {
@@ -59,7 +60,7 @@ function OppgaveTabellSkeleton(): ReactElement {
                 <OppgaveRowSkeleton />
             </TableBody>
         </Table>
-    )
+    );
 }
 
 function OppgaveRowSkeleton(): ReactElement {
@@ -81,5 +82,5 @@ function OppgaveRowSkeleton(): ReactElement {
                 <Skeleton width={180} height={30} />
             </TableDataCell>
         </TableRow>
-    )
+    );
 }

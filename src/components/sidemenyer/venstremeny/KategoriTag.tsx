@@ -1,18 +1,19 @@
-'use client'
+'use client';
 
-import { Tag } from '@navikt/ds-react'
-import { ReactElement } from 'react'
+import { ReactElement } from 'react';
 
-import { useYrkesaktivitet } from '@hooks/queries/useYrkesaktivitet'
+import { Tag } from '@navikt/ds-react';
 
-import { getKategorierFraInntektsforhold, kategoriSetTilTekstOgWarning } from './kategoriUtils'
+import { useYrkesaktivitet } from '@hooks/queries/useYrkesaktivitet';
+
+import { getKategorierFraInntektsforhold, kategoriSetTilTekstOgWarning } from './kategoriUtils';
 
 export function KategoriTag(): ReactElement | null {
-    const { data: yrkesaktivitet } = useYrkesaktivitet()
-    if (!yrkesaktivitet) return null
-    const kategorier = getKategorierFraInntektsforhold(yrkesaktivitet)
-    const { tekst: kategoriTekst, warning } = kategoriSetTilTekstOgWarning(kategorier)
-    if (!kategoriTekst) return null
+    const { data: yrkesaktivitet } = useYrkesaktivitet();
+    if (!yrkesaktivitet) return null;
+    const kategorier = getKategorierFraInntektsforhold(yrkesaktivitet);
+    const { tekst: kategoriTekst, warning } = kategoriSetTilTekstOgWarning(kategorier);
+    if (!kategoriTekst) return null;
     return (
         <Tag
             variant={warning ? 'warning' : 'neutral'}
@@ -21,5 +22,5 @@ export function KategoriTag(): ReactElement | null {
         >
             {kategoriTekst}
         </Tag>
-    )
+    );
 }

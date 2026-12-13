@@ -12,9 +12,9 @@ import {
     PensjonsgivendeInntektRequest,
     PensjonsgivendeInntektType,
     pensjonsgivendeSkjønnsfastsettelseÅrsakSchema,
-} from '@schemas/inntektRequest'
+} from '@schemas/inntektRequest';
 
-export type InntektRequestFor<K extends Inntektskategori> = Extract<InntektRequest, { inntektskategori: K }>
+export type InntektRequestFor<K extends Inntektskategori> = Extract<InntektRequest, { inntektskategori: K }>;
 
 export function getDefaultValues<K extends Inntektskategori>(
     kategori: K,
@@ -23,10 +23,10 @@ export function getDefaultValues<K extends Inntektskategori>(
     const base: InntektRequestFor<K> = {
         inntektskategori: kategori,
         data: defaultValuesMap[kategori],
-    } as InntektRequestFor<K>
+    } as InntektRequestFor<K>;
 
     // Merge persisted
-    return { ...base, ...persisted } as InntektRequestFor<K>
+    return { ...base, ...persisted } as InntektRequestFor<K>;
 }
 
 // Arbeidstaker
@@ -49,7 +49,7 @@ const arbeidstakerDefaults: Record<
         begrunnelse: '',
         refusjon: undefined,
     },
-}
+};
 
 // SELVSTENDIG / INAKTIV
 const pensjonsgivendeDefaults: Record<
@@ -63,7 +63,7 @@ const pensjonsgivendeDefaults: Record<
         årsak: pensjonsgivendeSkjønnsfastsettelseÅrsakSchema.options[0],
         begrunnelse: '',
     },
-}
+};
 
 // FRILANSER
 const frilanserDefaults: Record<
@@ -77,7 +77,7 @@ const frilanserDefaults: Record<
         årsak: frilanserSkjønnsfastsettelseÅrsakSchema.options[0],
         begrunnelse: '',
     },
-}
+};
 
 // ARBEIDSLEDIG
 const arbeidsledigDefaults: Record<
@@ -87,18 +87,18 @@ const arbeidsledigDefaults: Record<
     DAGPENGER: { type: 'DAGPENGER', dagbeløp: 0, begrunnelse: '' },
     VENTELONN: { type: 'VENTELONN', årsinntekt: 0, begrunnelse: '' },
     VARTPENGER: { type: 'VARTPENGER', årsinntekt: 0, begrunnelse: '' },
-}
+};
 
 const defaultValuesMap: {
-    ARBEIDSTAKER: ArbeidstakerInntektRequest
-    SELVSTENDIG_NÆRINGSDRIVENDE: PensjonsgivendeInntektRequest
-    INAKTIV: PensjonsgivendeInntektRequest
-    FRILANSER: FrilanserInntektRequest
-    ARBEIDSLEDIG: ArbeidsledigInntektRequest
+    ARBEIDSTAKER: ArbeidstakerInntektRequest;
+    SELVSTENDIG_NÆRINGSDRIVENDE: PensjonsgivendeInntektRequest;
+    INAKTIV: PensjonsgivendeInntektRequest;
+    FRILANSER: FrilanserInntektRequest;
+    ARBEIDSLEDIG: ArbeidsledigInntektRequest;
 } = {
     ARBEIDSTAKER: arbeidstakerDefaults['DEFAULT'],
     SELVSTENDIG_NÆRINGSDRIVENDE: pensjonsgivendeDefaults['PENSJONSGIVENDE_INNTEKT'],
     INAKTIV: pensjonsgivendeDefaults['PENSJONSGIVENDE_INNTEKT'],
     FRILANSER: frilanserDefaults['AINNTEKT'],
     ARBEIDSLEDIG: arbeidsledigDefaults['DAGPENGER'],
-}
+};

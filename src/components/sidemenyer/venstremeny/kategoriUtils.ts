@@ -1,5 +1,5 @@
-import type { Yrkesaktivitet } from '@schemas/yrkesaktivitet'
-import { yrkesaktivitetKodeverk } from '@components/saksbilde/yrkesaktivitet/YrkesaktivitetKodeverk'
+import { yrkesaktivitetKodeverk } from '@components/saksbilde/yrkesaktivitet/YrkesaktivitetKodeverk';
+import type { Yrkesaktivitet } from '@schemas/yrkesaktivitet';
 
 // Sorteringsrekkefølge for inntektskategorier
 export const KATEGORI_SORTERING = [
@@ -9,41 +9,41 @@ export const KATEGORI_SORTERING = [
     'ARBEIDSLEDIG',
     'INAKTIV',
     'ANNET',
-] as const
+] as const;
 
-export type KategoriKode = (typeof KATEGORI_SORTERING)[number]
+export type KategoriKode = (typeof KATEGORI_SORTERING)[number];
 
 export function getKategorierFraInntektsforhold(yrkesaktivitet: Yrkesaktivitet[]): Set<string> {
-    return new Set(yrkesaktivitet.map((forhold) => forhold.kategorisering.inntektskategori))
+    return new Set(yrkesaktivitet.map((forhold) => forhold.kategorisering.inntektskategori));
 }
 
 export function getKategoriNavn(kode: string): string {
-    const alternativ = yrkesaktivitetKodeverk.alternativer.find((alt) => alt.kode === kode)
-    return alternativ?.navn || kode
+    const alternativ = yrkesaktivitetKodeverk.alternativer.find((alt) => alt.kode === kode);
+    return alternativ?.navn || kode;
 }
 
 export function capitalizeFirstLetter(str: string): string {
-    return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase()
+    return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
 }
 
 export function kategoriSetTilTekstOgWarning(kategorier: Set<string>): { tekst: string | null; warning: boolean } {
-    if (kategorier.size === 0) return { tekst: 'Kategori ikke satt', warning: true }
+    if (kategorier.size === 0) return { tekst: 'Kategori ikke satt', warning: true };
 
     // Spesialhåndtering for INAKTIV
-    if (kategorier.has('INAKTIV')) return { tekst: 'Inaktiv', warning: false }
+    if (kategorier.has('INAKTIV')) return { tekst: 'Inaktiv', warning: false };
 
     // Spesialhåndtering for ANNET
-    if (kategorier.has('ANNET')) return { tekst: 'Kategori ikke satt', warning: true }
+    if (kategorier.has('ANNET')) return { tekst: 'Kategori ikke satt', warning: true };
 
     // Sorter kategoriene etter definert rekkefølge
     const sorterteKategorier = Array.from(kategorier)
         .filter((kat) => KATEGORI_SORTERING.includes(kat as KategoriKode))
-        .sort((a, b) => KATEGORI_SORTERING.indexOf(a as KategoriKode) - KATEGORI_SORTERING.indexOf(b as KategoriKode))
+        .sort((a, b) => KATEGORI_SORTERING.indexOf(a as KategoriKode) - KATEGORI_SORTERING.indexOf(b as KategoriKode));
 
-    if (sorterteKategorier.length === 0) return { tekst: 'Kategori ikke satt', warning: true }
+    if (sorterteKategorier.length === 0) return { tekst: 'Kategori ikke satt', warning: true };
 
     // Hent navn fra kodeverket
-    const kategoriNavn = sorterteKategorier.map(getKategoriNavn)
+    const kategoriNavn = sorterteKategorier.map(getKategoriNavn);
 
     // Bygg setning programmatisk og kapitaliser
     const tekst = capitalizeFirstLetter(
@@ -53,49 +53,49 @@ export function kategoriSetTilTekstOgWarning(kategorier: Set<string>): { tekst: 
               ? `${kategoriNavn[0]} og ${kategoriNavn[1]}`
               : `${kategoriNavn.slice(0, -1).join(', ')} og ${kategoriNavn[kategoriNavn.length - 1]}`
         ).toLowerCase(),
-    )
+    );
 
-    return { tekst, warning: false }
+    return { tekst, warning: false };
 }
 
 // type som extender Yrkesaktivitet med dekningsgrad
-export type YrkesaktivitetMedDekningsgrad = Yrkesaktivitet & { dekningsgrad: number }
+export type YrkesaktivitetMedDekningsgrad = Yrkesaktivitet & { dekningsgrad: number };
 
 export function beregnDekningsgradTiVenstremeny(
     yrkesaktivitet: YrkesaktivitetMedDekningsgrad[],
 ): { tekst: string; tall: number } | null {
-    if (!yrkesaktivitet || yrkesaktivitet.length === 0) return null
+    if (!yrkesaktivitet || yrkesaktivitet.length === 0) return null;
     // Filtrer kun yrkesaktiviteter hvor personen er sykmeldt fra
     const sykmeldteYrkesaktiviteter = yrkesaktivitet.filter((ya) => {
         // Sjekk at sykmeldt er eksplisitt true (ikke bare truthy)
-        return ya.kategorisering.sykmeldt === true
-    })
+        return ya.kategorisering.sykmeldt === true;
+    });
 
-    if (sykmeldteYrkesaktiviteter.length === 0) return null
+    if (sykmeldteYrkesaktiviteter.length === 0) return null;
 
-    const kategorier = getKategorierFraInntektsforhold(sykmeldteYrkesaktiviteter)
+    const kategorier = getKategorierFraInntektsforhold(sykmeldteYrkesaktiviteter);
 
     // Vis bare dekningsgrad for næringsdrivende eller inaktive
-    const harNæringsdrivende = kategorier.has('SELVSTENDIG_NÆRINGSDRIVENDE')
-    const harInaktiv = kategorier.has('INAKTIV')
-    if (!harNæringsdrivende && !harInaktiv) return null
+    const harNæringsdrivende = kategorier.has('SELVSTENDIG_NÆRINGSDRIVENDE');
+    const harInaktiv = kategorier.has('INAKTIV');
+    if (!harNæringsdrivende && !harInaktiv) return null;
 
     // Finn yrkesaktivitet med næringsdrivende eller inaktiv kategorisering
     const næringsdrivende = sykmeldteYrkesaktiviteter.find(
         (ya) => ya.kategorisering.inntektskategori === 'SELVSTENDIG_NÆRINGSDRIVENDE',
-    )
-    const inaktiv = sykmeldteYrkesaktiviteter.find((ya) => ya.kategorisering.inntektskategori === 'INAKTIV')
+    );
+    const inaktiv = sykmeldteYrkesaktiviteter.find((ya) => ya.kategorisering.inntektskategori === 'INAKTIV');
 
     // Prioriter næringsdrivende hvis den finnes
     if (næringsdrivende) {
-        const tekst = kategorier.size > 1 ? 'Dekningsgrad (næringsdrivende)' : 'Dekningsgrad'
-        return { tekst, tall: næringsdrivende.dekningsgrad }
+        const tekst = kategorier.size > 1 ? 'Dekningsgrad (næringsdrivende)' : 'Dekningsgrad';
+        return { tekst, tall: næringsdrivende.dekningsgrad };
     }
 
     // Ellers bruk inaktiv hvis den finnes
     if (inaktiv) {
-        return { tekst: 'Dekningsgrad', tall: inaktiv.dekningsgrad }
+        return { tekst: 'Dekningsgrad', tall: inaktiv.dekningsgrad };
     }
 
-    return null
+    return null;
 }

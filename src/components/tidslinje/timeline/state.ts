@@ -1,30 +1,30 @@
-import { Dayjs } from 'dayjs'
-import { RefObject, useEffect, useRef, useState } from 'react'
+import { Dayjs } from 'dayjs';
+import { RefObject, useEffect, useRef, useState } from 'react';
 
-import { ZoomLevel, zoomLevels } from '@components/tidslinje/timeline/zoom/TimelineZoom'
-import { getNumberOfDays } from '@components/tidslinje/timeline/index'
+import { getNumberOfDays } from '@components/tidslinje/timeline/index';
+import { ZoomLevel, zoomLevels } from '@components/tidslinje/timeline/zoom/TimelineZoom';
 
 export function useTimelineState(earliestDate: Dayjs, latestDate: Dayjs) {
-    const timelineScrollableContainerRef = useRef<HTMLDivElement>(null)
-    const [zoomLevel, setZoomLevel] = useState<ZoomLevel>('6 måneder')
-    const [zoomSpanInDays, setZoomSpanInDays] = useState<number>(zoomLevels[zoomLevel])
+    const timelineScrollableContainerRef = useRef<HTMLDivElement>(null);
+    const [zoomLevel, setZoomLevel] = useState<ZoomLevel>('6 måneder');
+    const [zoomSpanInDays, setZoomSpanInDays] = useState<number>(zoomLevels[zoomLevel]);
 
-    const containerWidth = useResizeObserver(timelineScrollableContainerRef)
+    const containerWidth = useResizeObserver(timelineScrollableContainerRef);
 
-    const pxPerDay = containerWidth ? containerWidth / zoomSpanInDays : 0
-    const numberOfDaysBetweenPeriods = getNumberOfDays(earliestDate, latestDate)
-    const timelineStartDate = latestDate.subtract(zoomSpanInDays - 1, 'day')
+    const pxPerDay = containerWidth ? containerWidth / zoomSpanInDays : 0;
+    const numberOfDaysBetweenPeriods = getNumberOfDays(earliestDate, latestDate);
+    const timelineStartDate = latestDate.subtract(zoomSpanInDays - 1, 'day');
 
-    const fitsInContainer = containerWidth ? containerWidth > numberOfDaysBetweenPeriods * pxPerDay : false
+    const fitsInContainer = containerWidth ? containerWidth > numberOfDaysBetweenPeriods * pxPerDay : false;
 
-    const startDate = fitsInContainer ? timelineStartDate : earliestDate
+    const startDate = fitsInContainer ? timelineStartDate : earliestDate;
 
     const numberOfDaysInTimeline = fitsInContainer
         ? getNumberOfDays(timelineStartDate, latestDate)
-        : numberOfDaysBetweenPeriods
+        : numberOfDaysBetweenPeriods;
 
-    const dayLength = pxPerDay
-    const width = numberOfDaysInTimeline * pxPerDay
+    const dayLength = pxPerDay;
+    const width = numberOfDaysInTimeline * pxPerDay;
 
     return {
         startDate,
@@ -35,41 +35,41 @@ export function useTimelineState(earliestDate: Dayjs, latestDate: Dayjs) {
         setZoomLevel,
         setZoomSpanInDays,
         timelineScrollableContainerRef,
-    }
+    };
 }
 
 function useResizeObserver(ref: RefObject<HTMLElement | null>) {
-    const [width, setWidth] = useState(0)
+    const [width, setWidth] = useState(0);
 
     useEffect(() => {
-        if (!ref.current) return
+        if (!ref.current) return;
 
         const observer = new ResizeObserver(([entry]) => {
-            setWidth(entry.contentRect.width)
-        })
+            setWidth(entry.contentRect.width);
+        });
 
-        observer.observe(ref.current)
+        observer.observe(ref.current);
 
-        return () => observer.disconnect()
-    }, [ref])
+        return () => observer.disconnect();
+    }, [ref]);
 
-    return width
+    return width;
 }
 
 export function useExpandableRows() {
-    const [expandedRows, setExpandedRows] = useState<Set<number>>(new Set())
+    const [expandedRows, setExpandedRows] = useState<Set<number>>(new Set());
 
     function toggleRowExpanded(rowIndex: number) {
         setExpandedRows((prev) => {
-            const next = new Set(prev)
+            const next = new Set(prev);
             if (next.has(rowIndex)) {
-                next.delete(rowIndex)
+                next.delete(rowIndex);
             } else {
-                next.add(rowIndex)
+                next.add(rowIndex);
             }
-            return next
-        })
+            return next;
+        });
     }
 
-    return { expandedRows, toggleRowExpanded }
+    return { expandedRows, toggleRowExpanded };
 }

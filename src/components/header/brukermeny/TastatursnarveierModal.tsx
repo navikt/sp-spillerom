@@ -1,20 +1,21 @@
-import React, { Dispatch, ReactElement, SetStateAction } from 'react'
-import { Dialog, Heading, Table } from '@navikt/ds-react'
-import { TableBody, TableDataCell, TableRow } from '@navikt/ds-react/Table'
+import React, { Dispatch, ReactElement, SetStateAction } from 'react';
 
-import { ShortcutMetadata, shortcutMetadata } from '@components/tastatursnarveier/shortcutMetadata'
-import { Shortcut } from '@components/header/Shortcut'
+import { Dialog, Heading, Table } from '@navikt/ds-react';
+import { TableBody, TableDataCell, TableRow } from '@navikt/ds-react/Table';
+
+import { Shortcut } from '@components/header/Shortcut';
+import { ShortcutMetadata, shortcutMetadata } from '@components/tastatursnarveier/shortcutMetadata';
 
 interface TastatursnarveierModalProps {
-    open: boolean
-    onOpenChange: Dispatch<SetStateAction<boolean>>
+    open: boolean;
+    onOpenChange: Dispatch<SetStateAction<boolean>>;
 }
 
 export function TastatursnarveierModal({ open, onOpenChange }: TastatursnarveierModalProps): ReactElement {
     const [utviklerOnlyShortcuts, shortcuts] = shortcutMetadata.reduce<[ShortcutMetadata[], ShortcutMetadata[]]>(
         ([a, b], shortcut) => (shortcut.utviklerOnly ? [[...a, shortcut], b] : [a, [...b, shortcut]]),
         [[], []],
-    )
+    );
     return (
         <Dialog open={open} onOpenChange={onOpenChange} aria-label="Tastatursnarveier modal">
             <Dialog.Popup width="small">
@@ -56,5 +57,5 @@ export function TastatursnarveierModal({ open, onOpenChange }: Tastatursnarveier
                 </Dialog.Body>
             </Dialog.Popup>
         </Dialog>
-    )
+    );
 }

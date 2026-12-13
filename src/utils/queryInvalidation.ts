@@ -1,6 +1,6 @@
-import { QueryClient, QueryKey } from '@tanstack/react-query'
+import { QueryClient, QueryKey } from '@tanstack/react-query';
 
-import { queryKeys } from './queryKeys'
+import { queryKeys } from './queryKeys';
 
 /**
  * Type-safe hjelpefunksjoner for invalidering av React Query caches
@@ -13,14 +13,14 @@ import { queryKeys } from './queryKeys'
  * Invaliderer alle saksbehandlingsperioder queries
  */
 export function invaliderAlleBehandlinger(queryClient: QueryClient): Promise<void> {
-    return queryClient.invalidateQueries({ queryKey: queryKeys.alleBehandlinger() })
+    return queryClient.invalidateQueries({ queryKey: queryKeys.alleBehandlinger() });
 }
 
 /**
  * Invaliderer saksbehandlingsperioder for en spesifikk person
  */
 export function invaliderBehandlinger(queryClient: QueryClient, pseudoId: string): Promise<void> {
-    return queryClient.invalidateQueries({ queryKey: queryKeys.behandlinger(pseudoId) })
+    return queryClient.invalidateQueries({ queryKey: queryKeys.behandlinger(pseudoId) });
 }
 
 export function invaliderBehandlingHistorikk(
@@ -30,7 +30,7 @@ export function invaliderBehandlingHistorikk(
 ): Promise<void> {
     return queryClient.invalidateQueries({
         queryKey: queryKeys.behandlingHistorikk(pseudoId, behandlingId),
-    })
+    });
 }
 
 export function invaliderYrkesaktivitet(
@@ -38,7 +38,7 @@ export function invaliderYrkesaktivitet(
     pseudoId: string,
     behandlingId: string,
 ): Promise<void> {
-    return queryClient.invalidateQueries({ queryKey: queryKeys.yrkesaktivitet(pseudoId, behandlingId) })
+    return queryClient.invalidateQueries({ queryKey: queryKeys.yrkesaktivitet(pseudoId, behandlingId) });
 }
 
 export function invaliderSykepengegrunnlag(
@@ -48,7 +48,7 @@ export function invaliderSykepengegrunnlag(
 ): Promise<void> {
     return queryClient.invalidateQueries({
         queryKey: queryKeys.sykepengegrunnlag(pseudoId, behandlingId),
-    })
+    });
 }
 
 export function invaliderUtbetalingsberegning(
@@ -58,18 +58,18 @@ export function invaliderUtbetalingsberegning(
 ): Promise<void> {
     return queryClient.invalidateQueries({
         queryKey: queryKeys.utbetalingsberegning(pseudoId, behandlingId),
-    })
+    });
 }
 
 export function invaliderTidslinje(queryClient: QueryClient, pseudoId: string): Promise<void> {
-    return queryClient.invalidateQueries({ queryKey: queryKeys.tidslinje(pseudoId) })
+    return queryClient.invalidateQueries({ queryKey: queryKeys.tidslinje(pseudoId) });
 }
 
 /**
  * Invaliderer historikk queries for en spesifikk periode
  */
 export function invaliderHistory(queryClient: QueryClient, pseudoId: string, behandlingId: string): Promise<void> {
-    return queryClient.invalidateQueries({ queryKey: queryKeys.history(pseudoId, behandlingId) })
+    return queryClient.invalidateQueries({ queryKey: queryKeys.history(pseudoId, behandlingId) });
 }
 
 /**
@@ -82,7 +82,7 @@ export function invaliderTilkommenInntekt(
 ): Promise<void> {
     return queryClient.invalidateQueries({
         queryKey: queryKeys.tilkommenInntekt(pseudoId, behandlingId),
-    })
+    });
 }
 
 /**
@@ -95,7 +95,7 @@ export function invaliderVilkaarsvurderinger(
 ): Promise<void> {
     return queryClient.invalidateQueries({
         queryKey: queryKeys.vilkaarsvurderinger(pseudoId, behandlingId),
-    })
+    });
 }
 
 export function invaliderValideringer(
@@ -106,14 +106,14 @@ export function invaliderValideringer(
 ): Promise<void> {
     return queryClient.invalidateQueries({
         queryKey: queryKeys.valideringer(pseudoId, behandlingId, sluttValidering),
-    })
+    });
 }
 
 /**
  * Invaliderer dokumenter queries for en spesifikk periode
  */
 export function invaliderDokumenter(queryClient: QueryClient, pseudoId: string, behandlingId: string): Promise<void> {
-    return queryClient.invalidateQueries({ queryKey: queryKeys.dokumenter(pseudoId, behandlingId) })
+    return queryClient.invalidateQueries({ queryKey: queryKeys.dokumenter(pseudoId, behandlingId) });
 }
 
 /**
@@ -132,7 +132,7 @@ export function invaliderAllePeriodeQueries(
         invaliderHistory(queryClient, pseudoId, behandlingId),
         invaliderBehandlingHistorikk(queryClient, pseudoId, behandlingId),
         invaliderTidslinje(queryClient, pseudoId),
-    ])
+    ]);
 }
 
 /**
@@ -148,7 +148,7 @@ export function invaliderAlleSaksbehandlingsperiodeQueries(
         invaliderBehandlinger(queryClient, pseudoId),
         invaliderBehandlingHistorikk(queryClient, pseudoId, behandlingId),
         invaliderTidslinje(queryClient, pseudoId),
-    ])
+    ]);
 }
 
 /**
@@ -166,7 +166,7 @@ export function invaliderYrkesaktivitetRelaterteQueries(
         invaliderSykepengegrunnlag(queryClient, pseudoId, behandlingId),
         invaliderUtbetalingsberegning(queryClient, pseudoId, behandlingId),
         invaliderTidslinje(queryClient, pseudoId),
-    ])
+    ]);
 }
 
 /**
@@ -184,7 +184,7 @@ export function invaliderBeregningsrelaterteQueries(
         invaliderUtbetalingsberegning(queryClient, pseudoId, behandlingId),
         invaliderHistory(queryClient, pseudoId, behandlingId),
         invaliderTidslinje(queryClient, pseudoId),
-    ])
+    ]);
 }
 
 /**
@@ -202,7 +202,7 @@ export function invaliderTilkommenInntektRelaterteQueries(
         invaliderHistory(queryClient, pseudoId, behandlingId),
         invaliderUtbetalingsberegning(queryClient, pseudoId, behandlingId),
         invaliderTidslinje(queryClient, pseudoId),
-    ])
+    ]);
 }
 
 /**
@@ -220,7 +220,7 @@ export function invaliderSaksbehandlingsperiodeStatusQueries(
         invaliderBehandlinger(queryClient, pseudoId),
         invaliderBehandlingHistorikk(queryClient, pseudoId, behandlingId),
         invaliderTidslinje(queryClient, pseudoId),
-    ])
+    ]);
 }
 
 /**
@@ -228,12 +228,12 @@ export function invaliderSaksbehandlingsperiodeStatusQueries(
  * Bruk denne hvis du trenger å invaliderer en query key direkte
  */
 export function invaliderQuery(queryClient: QueryClient, queryKey: QueryKey): Promise<void> {
-    return queryClient.invalidateQueries({ queryKey })
+    return queryClient.invalidateQueries({ queryKey });
 }
 
 /**
  * Refetcher queries med en query key
  */
 export function refetchQuery(queryClient: QueryClient, queryKey: QueryKey): Promise<void> {
-    return queryClient.refetchQueries({ queryKey })
+    return queryClient.refetchQueries({ queryKey });
 }

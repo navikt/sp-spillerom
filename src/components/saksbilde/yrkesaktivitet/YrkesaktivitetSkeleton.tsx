@@ -1,5 +1,6 @@
-import { Skeleton, Table, VStack } from '@navikt/ds-react'
-import { ReactElement } from 'react'
+import { ReactElement } from 'react';
+
+import { Skeleton, Table, VStack } from '@navikt/ds-react';
 import {
     TableBody,
     TableDataCell,
@@ -7,7 +8,7 @@ import {
     TableHeader,
     TableHeaderCell,
     TableRow,
-} from '@navikt/ds-react/Table'
+} from '@navikt/ds-react/Table';
 
 export function YrkesaktivitetSkeleton(): ReactElement {
     return (
@@ -48,5 +49,5 @@ export function YrkesaktivitetSkeleton(): ReactElement {
             </Table>
             <Skeleton width={200} height={40} />
         </VStack>
-    )
+    );
 }

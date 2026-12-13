@@ -1,5 +1,6 @@
-import React, { ReactElement } from 'react'
-import { Bleed, BodyShort, Box, Heading, HStack, Skeleton, VStack } from '@navikt/ds-react'
+import React, { ReactElement } from 'react';
+
+import { Bleed, BodyShort, Box, Heading, HStack, Skeleton, VStack } from '@navikt/ds-react';
 
 export function SykepengegrunnlagSkeleton(): ReactElement {
     return (
@@ -29,7 +30,7 @@ export function SykepengegrunnlagSkeleton(): ReactElement {
                 </Box>
             </Bleed>
         </VStack>
-    )
+    );
 }
 
 function YrkesaktivitetRad(): ReactElement {
@@ -41,5 +42,5 @@ function YrkesaktivitetRad(): ReactElement {
             </HStack>
             <Skeleton width={100} />
         </HStack>
-    )
+    );
 }

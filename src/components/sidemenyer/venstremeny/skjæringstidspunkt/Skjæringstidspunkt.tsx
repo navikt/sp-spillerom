@@ -1,18 +1,19 @@
-import { ReactElement, useState } from 'react'
-import { BodyShort, Button, HStack, Tooltip } from '@navikt/ds-react'
+import { ReactElement, useState } from 'react';
 
-import { getFormattedDateString } from '@utils/date-format'
-import { SkjæringstidspunktForm } from '@components/sidemenyer/venstremeny/skjæringstidspunkt/SkjæringstidspunktForm'
-import { SkjæringstidspunktIcon } from '@components/ikoner/SkjæringstidspunktIcon'
-import { cn } from '@utils/tw'
+import { BodyShort, Button, HStack, Tooltip } from '@navikt/ds-react';
+
+import { SkjæringstidspunktIcon } from '@components/ikoner/SkjæringstidspunktIcon';
+import { SkjæringstidspunktForm } from '@components/sidemenyer/venstremeny/skjæringstidspunkt/SkjæringstidspunktForm';
+import { getFormattedDateString } from '@utils/date-format';
+import { cn } from '@utils/tw';
 
 interface SkjæringstidspunktProps {
-    dato: string
-    behandlingId: string
+    dato: string;
+    behandlingId: string;
 }
 
 export function Skjæringstidspunkt({ dato, behandlingId }: SkjæringstidspunktProps): ReactElement {
-    const [isEditing, setIsEditing] = useState(false)
+    const [isEditing, setIsEditing] = useState(false);
 
     return (
         <HStack gap="space-8" align={isEditing ? 'start' : 'center'} className="mb-4" wrap={false}>
@@ -30,5 +31,5 @@ export function Skjæringstidspunkt({ dato, behandlingId }: SkjæringstidspunktP
                 </>
             )}
         </HStack>
-    )
+    );
 }

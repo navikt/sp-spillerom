@@ -1,40 +1,41 @@
-import { Fragment, ReactElement, useState } from 'react'
-import { BodyShort, Button, Detail, Table, VStack } from '@navikt/ds-react'
-import { ChevronDownIcon, ChevronUpIcon } from '@navikt/aksel-icons'
+import { Fragment, ReactElement, useState } from 'react';
 
-import { PensjonsgivendeInntekt } from '@schemas/pensjonsgivende'
+import { ChevronDownIcon, ChevronUpIcon } from '@navikt/aksel-icons';
+import { BodyShort, Button, Detail, Table, VStack } from '@navikt/ds-react';
+
+import { PensjonsgivendeInntekt } from '@schemas/pensjonsgivende';
 
 interface PensjonsgivendeInntektVisningProps {
-    pensjonsgivendeInntekt: PensjonsgivendeInntekt
+    pensjonsgivendeInntekt: PensjonsgivendeInntekt;
 }
 
 interface InntektRad {
-    år: number
-    type: string
-    beløp: number | null
-    skatteordning: string
+    år: number;
+    type: string;
+    beløp: number | null;
+    skatteordning: string;
 }
 
 interface GroupedByYear {
-    [year: string]: InntektRad[]
+    [year: string]: InntektRad[];
 }
 
 export function PensjonsgivendeInntektVisning({
     pensjonsgivendeInntekt,
 }: PensjonsgivendeInntektVisningProps): ReactElement {
-    const [expandedYears, setExpandedYears] = useState<Set<string>>(new Set())
+    const [expandedYears, setExpandedYears] = useState<Set<string>>(new Set());
 
     const toggleYear = (year: string) => {
         setExpandedYears((prev) => {
-            const newSet = new Set(prev)
+            const newSet = new Set(prev);
             if (newSet.has(year)) {
-                newSet.delete(year)
+                newSet.delete(year);
             } else {
-                newSet.add(year)
+                newSet.add(year);
             }
-            return newSet
-        })
-    }
+            return newSet;
+        });
+    };
 
     const formatCurrency = (amount: number) => {
         return new Intl.NumberFormat('nb-NO', {
@@ -42,14 +43,14 @@ export function PensjonsgivendeInntektVisning({
             currency: 'NOK',
             minimumFractionDigits: 0,
             maximumFractionDigits: 0,
-        }).format(amount)
-    }
+        }).format(amount);
+    };
 
     // Konverter data til rader for tabellen
-    const tableRader: InntektRad[] = []
+    const tableRader: InntektRad[] = [];
 
     // Sorter etter år, nyeste først
-    const sortedData = [...pensjonsgivendeInntekt].sort((a, b) => b.inntektsaar - a.inntektsaar)
+    const sortedData = [...pensjonsgivendeInntekt].sort((a, b) => b.inntektsaar - a.inntektsaar);
 
     sortedData.forEach((årData) => {
         if (årData.pensjonsgivendeInntekt === null) {
@@ -59,11 +60,11 @@ export function PensjonsgivendeInntektVisning({
                 type: 'Ingen data',
                 beløp: null,
                 skatteordning: '-',
-            })
+            });
         } else {
             // År med data - lag rader for hver inntektstype som har verdi
             årData.pensjonsgivendeInntekt.forEach((inntektItem) => {
-                const skatteordning = inntektItem.skatteordning === 'FASTLAND' ? 'NORSK' : inntektItem.skatteordning
+                const skatteordning = inntektItem.skatteordning === 'FASTLAND' ? 'NORSK' : inntektItem.skatteordning;
 
                 // Lønnsinntekt
                 if (
@@ -76,7 +77,7 @@ export function PensjonsgivendeInntektVisning({
                         type: 'Lønnsinntekt',
                         beløp: parseInt(inntektItem.pensjonsgivendeInntektAvLoennsinntekt),
                         skatteordning,
-                    })
+                    });
                 }
 
                 // Lønnsinntekt bare pensjonsdel
@@ -90,7 +91,7 @@ export function PensjonsgivendeInntektVisning({
                         type: 'Lønn (pensjonsdel)',
                         beløp: parseInt(inntektItem.pensjonsgivendeInntektAvLoennsinntektBarePensjonsdel),
                         skatteordning,
-                    })
+                    });
                 }
 
                 // Næringsinntekt
@@ -104,7 +105,7 @@ export function PensjonsgivendeInntektVisning({
                         type: 'Næringsinntekt',
                         beløp: parseInt(inntektItem.pensjonsgivendeInntektAvNaeringsinntekt),
                         skatteordning,
-                    })
+                    });
                 }
 
                 // Fiske/fangst/familiebarnehage
@@ -120,7 +121,7 @@ export function PensjonsgivendeInntektVisning({
                             inntektItem.pensjonsgivendeInntektAvNaeringsinntektFraFiskeFangstEllerFamiliebarnehage,
                         ),
                         skatteordning,
-                    })
+                    });
                 }
 
                 // Hvis ingen inntektstyper har verdi, vis en rad med total 0
@@ -129,7 +130,7 @@ export function PensjonsgivendeInntektVisning({
                     inntektItem.pensjonsgivendeInntektAvLoennsinntektBarePensjonsdel,
                     inntektItem.pensjonsgivendeInntektAvNaeringsinntekt,
                     inntektItem.pensjonsgivendeInntektAvNaeringsinntektFraFiskeFangstEllerFamiliebarnehage,
-                ].some((verdi) => verdi !== null && verdi !== '' && verdi !== '0')
+                ].some((verdi) => verdi !== null && verdi !== '' && verdi !== '0');
 
                 if (!harInntekt) {
                     tableRader.push({
@@ -137,31 +138,31 @@ export function PensjonsgivendeInntektVisning({
                         type: 'Ingen inntekt',
                         beløp: 0,
                         skatteordning,
-                    })
+                    });
                 }
-            })
+            });
         }
-    })
+    });
 
     // Gruppere data per år
     const groupedByYear: GroupedByYear = tableRader.reduce((acc, rad) => {
-        const year = rad.år.toString()
+        const year = rad.år.toString();
         if (!acc[year]) {
-            acc[year] = []
+            acc[year] = [];
         }
-        acc[year].push(rad)
-        return acc
-    }, {} as GroupedByYear)
+        acc[year].push(rad);
+        return acc;
+    }, {} as GroupedByYear);
 
     // Sortere år synkende (nyest først)
-    const sortedYears = Object.keys(groupedByYear).sort((a: string, b: string) => parseInt(b) - parseInt(a))
+    const sortedYears = Object.keys(groupedByYear).sort((a: string, b: string) => parseInt(b) - parseInt(a));
 
     if (tableRader.length === 0) {
         return (
             <VStack gap="space-8" className="mt-2">
                 <Detail className="text-ax-neutral-700">Ingen pensjonsgivende inntekt funnet</Detail>
             </VStack>
-        )
+        );
     }
 
     return (
@@ -182,11 +183,11 @@ export function PensjonsgivendeInntektVisning({
                 </Table.Header>
                 <Table.Body>
                     {sortedYears.map((year) => {
-                        const yearData = groupedByYear[year]
+                        const yearData = groupedByYear[year];
                         const yearTotal = yearData.reduce((sum: number, rad) => {
-                            const beløp = rad.beløp ?? 0
-                            return sum + beløp
-                        }, 0)
+                            const beløp = rad.beløp ?? 0;
+                            return sum + beløp;
+                        }, 0);
 
                         // Sjekk om året bare har "Ingen data" eller "Ingen inntekt"
                         const harBareIngenData = yearData.every(
@@ -195,9 +196,9 @@ export function PensjonsgivendeInntektVisning({
                                 rad.type === 'Ingen inntekt' ||
                                 rad.beløp === null ||
                                 rad.beløp === 0,
-                        )
+                        );
 
-                        const isYearExpanded = expandedYears.has(year)
+                        const isYearExpanded = expandedYears.has(year);
 
                         return (
                             <Fragment key={year}>
@@ -261,10 +262,10 @@ export function PensjonsgivendeInntektVisning({
                                         </Table.Row>
                                     ))}
                             </Fragment>
-                        )
+                        );
                     })}
                 </Table.Body>
             </Table>
         </VStack>
-    )
+    );
 }

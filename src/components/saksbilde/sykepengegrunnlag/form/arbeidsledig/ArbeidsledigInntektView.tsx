@@ -1,16 +1,17 @@
-import React, { ReactElement } from 'react'
-import { BodyShort, HStack, Tag, VStack } from '@navikt/ds-react'
+import React, { ReactElement } from 'react';
 
-import { InntektRequestFor } from '@components/saksbilde/sykepengegrunnlag/form/defaultValues'
-import { formaterBeløpKroner } from '@schemas/pengerUtils'
-import { ArbeidsledigInntektType, InntektRequest } from '@schemas/inntektRequest'
+import { BodyShort, HStack, Tag, VStack } from '@navikt/ds-react';
+
+import { InntektRequestFor } from '@components/saksbilde/sykepengegrunnlag/form/defaultValues';
+import { ArbeidsledigInntektType, InntektRequest } from '@schemas/inntektRequest';
+import { formaterBeløpKroner } from '@schemas/pengerUtils';
 
 type ArbeidsledigInntektViewProps = {
-    inntektRequest?: InntektRequestFor<'ARBEIDSLEDIG'>
-}
+    inntektRequest?: InntektRequestFor<'ARBEIDSLEDIG'>;
+};
 
 export function ArbeidsledigInntektView({ inntektRequest }: ArbeidsledigInntektViewProps): ReactElement {
-    const inntektRequestData = inntektRequest?.data
+    const inntektRequestData = inntektRequest?.data;
 
     if (!inntektRequestData) {
         return (
@@ -18,10 +19,10 @@ export function ArbeidsledigInntektView({ inntektRequest }: ArbeidsledigInntektV
                 <BodyShort weight="semibold">Dagbeløp</BodyShort>
                 <BodyShort className="text-right">-</BodyShort>
             </VStack>
-        )
+        );
     }
 
-    const { årsinntekt, dagbeløp, begrunnelse } = normalize(inntektRequestData)
+    const { årsinntekt, dagbeløp, begrunnelse } = normalize(inntektRequestData);
 
     return (
         <>
@@ -54,15 +55,15 @@ export function ArbeidsledigInntektView({ inntektRequest }: ArbeidsledigInntektV
                 </VStack>
             )}
         </>
-    )
+    );
 }
 
 function normalize(data?: InntektRequest['data']) {
-    if (!data) return {}
+    if (!data) return {};
     return {
         type: data.type as ArbeidsledigInntektType,
         årsinntekt: 'årsinntekt' in data ? data.årsinntekt : undefined,
         dagbeløp: 'dagbeløp' in data ? data.dagbeløp : undefined,
         begrunnelse: 'begrunnelse' in data ? data.begrunnelse : undefined,
-    }
+    };
 }

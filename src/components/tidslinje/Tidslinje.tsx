@@ -1,43 +1,44 @@
-'use client'
+'use client';
 
-import React, { PropsWithChildren, ReactElement } from 'react'
-import { BodyShort, Button, Heading, HGrid, HStack, Skeleton, VStack } from '@navikt/ds-react'
-import dayjs from 'dayjs'
-import { CheckmarkCircleFillIcon, PencilFillIcon, PlusCircleFillIcon } from '@navikt/aksel-icons'
-import { useParams, useRouter } from 'next/navigation'
+import dayjs from 'dayjs';
+import { useParams, useRouter } from 'next/navigation';
+import React, { PropsWithChildren, ReactElement } from 'react';
 
-import { usePersonRouteParams } from '@hooks/useRouteParams'
-import { getFormattedDateString, getFormattedDatetimeString } from '@utils/date-format'
-import { formaterBeløpKroner } from '@schemas/pengerUtils'
-import { TimelinePeriod, TimelineVariant } from '@components/tidslinje/timeline/period/TimelinePeriod'
-import { TimelineRow } from '@components/tidslinje/timeline/row/TimelineRow'
-import { TimelineZoom } from '@components/tidslinje/timeline/zoom/TimelineZoom'
-import { Timeline } from '@components/tidslinje/timeline/Timeline'
-import { BehandlingStatus } from '@schemas/behandling'
-import { statusTilTekst } from '@components/statustag/StatusTag'
-import { useTidslinje } from '@hooks/queries/useTidslinje'
-import { useBehandlingsperiodeMedLoading } from '@hooks/queries/useBehandlingsperiode'
-import { useTilkommenInntektById } from '@hooks/queries/useTilkommenInntektById'
-import { groupTidslinjeData } from '@components/tidslinje/groupTidslinjeData'
-import { TilkommenInntektKnapp } from '@components/tidslinje/TilkommenInntektKnapp'
-import { TimelinePin } from '@components/tidslinje/timeline/pin/TimelinePin'
+import { CheckmarkCircleFillIcon, PencilFillIcon, PlusCircleFillIcon } from '@navikt/aksel-icons';
+import { BodyShort, Button, Heading, HGrid, HStack, Skeleton, VStack } from '@navikt/ds-react';
+
+import { statusTilTekst } from '@components/statustag/StatusTag';
+import { TilkommenInntektKnapp } from '@components/tidslinje/TilkommenInntektKnapp';
+import { groupTidslinjeData } from '@components/tidslinje/groupTidslinjeData';
+import { Timeline } from '@components/tidslinje/timeline/Timeline';
+import { TimelinePeriod, TimelineVariant } from '@components/tidslinje/timeline/period/TimelinePeriod';
+import { TimelinePin } from '@components/tidslinje/timeline/pin/TimelinePin';
+import { TimelineRow } from '@components/tidslinje/timeline/row/TimelineRow';
+import { TimelineZoom } from '@components/tidslinje/timeline/zoom/TimelineZoom';
+import { useBehandlingsperiodeMedLoading } from '@hooks/queries/useBehandlingsperiode';
+import { useTidslinje } from '@hooks/queries/useTidslinje';
+import { useTilkommenInntektById } from '@hooks/queries/useTilkommenInntektById';
+import { usePersonRouteParams } from '@hooks/useRouteParams';
+import { BehandlingStatus } from '@schemas/behandling';
+import { formaterBeløpKroner } from '@schemas/pengerUtils';
+import { getFormattedDateString, getFormattedDatetimeString } from '@utils/date-format';
 
 export function Tidslinje(): ReactElement {
-    const router = useRouter()
-    const { pseudoId } = usePersonRouteParams()
-    const params = useParams() // Brukes kun for behandlingId og tilkommenId som kan være undefined
+    const router = useRouter();
+    const { pseudoId } = usePersonRouteParams();
+    const params = useParams(); // Brukes kun for behandlingId og tilkommenId som kan være undefined
 
-    const { data, isLoading, isError, refetch } = useTidslinje()
+    const { data, isLoading, isError, refetch } = useTidslinje();
 
-    if (isLoading) return <TimelineSkeleton />
-    if (isError) return <TimelineError refetch={refetch} />
-    if (data == null || data.length === 0) return <TimelineEmpty />
+    if (isLoading) return <TimelineSkeleton />;
+    if (isError) return <TimelineError refetch={refetch} />;
+    if (data == null || data.length === 0) return <TimelineEmpty />;
 
-    const { behandlinger, tilkomneInntekter } = groupTidslinjeData(data)
+    const { behandlinger, tilkomneInntekter } = groupTidslinjeData(data);
 
     // TODO bruke ekte maksdato - blir kanskje tilgjengelig i data fra useTidslinje?
     // evt et eget kall for å hente maksdato. Skal vises i venstremeny også.
-    const fakeMaksdato = '2025-01-10'
+    const fakeMaksdato = '2025-01-10';
 
     return (
         <div className="relative">
@@ -107,7 +108,7 @@ export function Tidslinje(): ReactElement {
             </Timeline>
             <TilkommenInntektKnapp />
         </div>
-    )
+    );
 }
 
 const statusTilVariant: Record<BehandlingStatus | 'GHOST', TimelineVariant> = {
@@ -117,7 +118,7 @@ const statusTilVariant: Record<BehandlingStatus | 'GHOST', TimelineVariant> = {
     GODKJENT: 'godkjent',
     REVURDERT: 'revurdert',
     GHOST: 'ghost',
-}
+};
 
 export const statusTilIkon: Record<BehandlingStatus | 'GHOST', ReactElement> = {
     UNDER_BEHANDLING: <PencilFillIcon />,
@@ -126,18 +127,18 @@ export const statusTilIkon: Record<BehandlingStatus | 'GHOST', ReactElement> = {
     GODKJENT: <CheckmarkCircleFillIcon />,
     REVURDERT: <CheckmarkCircleFillIcon />,
     GHOST: <CheckmarkCircleFillIcon />,
-}
+};
 
 function TilkommenInntektPopover({
     behandlingId,
     tilkommenInntektId,
 }: {
-    behandlingId: string
-    tilkommenInntektId: string
+    behandlingId: string;
+    tilkommenInntektId: string;
 }): ReactElement {
-    const { tilkommenInntekt, isLoading } = useTilkommenInntektById(behandlingId, tilkommenInntektId)
+    const { tilkommenInntekt, isLoading } = useTilkommenInntektById(behandlingId, tilkommenInntektId);
     if (!tilkommenInntekt || isLoading) {
-        return <></>
+        return <></>;
     }
 
     return (
@@ -156,13 +157,13 @@ function TilkommenInntektPopover({
             <BodyShort size="small">Opprettet:</BodyShort>
             <BodyShort size="small">{getFormattedDatetimeString(tilkommenInntekt.opprettet)}</BodyShort>
         </PopoverContentWrapper>
-    )
+    );
 }
 
 function BehandlingPopover({ behandlingId }: { behandlingId: string }): ReactElement {
-    const { behandling, isLoading } = useBehandlingsperiodeMedLoading(behandlingId)
+    const { behandling, isLoading } = useBehandlingsperiodeMedLoading(behandlingId);
     if (!behandling || isLoading) {
-        return <></>
+        return <></>;
     }
 
     return (
@@ -194,7 +195,7 @@ function BehandlingPopover({ behandlingId }: { behandlingId: string }): ReactEle
                 </>
             )}
         </PopoverContentWrapper>
-    )
+    );
 }
 
 function PopoverContentWrapper({ heading, children }: PropsWithChildren<{ heading: string }>): ReactElement {
@@ -207,7 +208,7 @@ function PopoverContentWrapper({ heading, children }: PropsWithChildren<{ headin
                 {children}
             </HGrid>
         </VStack>
-    )
+    );
 }
 
 function TimelineSkeleton(): ReactElement {
@@ -218,7 +219,7 @@ function TimelineSkeleton(): ReactElement {
             <Skeleton variant="rectangle" height={14} className="mt-[15px] ml-[265px] grow" />
             <Skeleton variant="rectangle" height={36} width={246} className="self-end" />
         </VStack>
-    )
+    );
 }
 
 function TimelineRowSkeleton(): ReactElement {
@@ -227,7 +228,7 @@ function TimelineRowSkeleton(): ReactElement {
             <Skeleton variant="text" width={248} height={42} />
             <Skeleton variant="text" height={42} className="grow" />
         </HStack>
-    )
+    );
 }
 
 function TimelineError({ refetch }: { refetch: () => void }): ReactElement {
@@ -243,7 +244,7 @@ function TimelineError({ refetch }: { refetch: () => void }): ReactElement {
                 Prøv igjen
             </Button>
         </HStack>
-    )
+    );
 }
 
 function TimelineEmpty(): ReactElement {
@@ -256,5 +257,5 @@ function TimelineEmpty(): ReactElement {
         >
             <BodyShort>Fant ingen søknader/behandlinger.</BodyShort>
         </HStack>
-    )
+    );
 }

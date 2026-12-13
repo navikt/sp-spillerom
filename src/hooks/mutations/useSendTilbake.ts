@@ -1,19 +1,18 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-
-import { postAndParse } from '@utils/fetch'
-import { ProblemDetailsError } from '@utils/ProblemDetailsError'
-import { Behandling, behandlingSchema } from '@schemas/behandling'
-import { invaliderSaksbehandlingsperiodeStatusQueries } from '@utils/queryInvalidation'
-import { useRouteParams } from '@hooks/useRouteParams'
+import { useRouteParams } from '@hooks/useRouteParams';
+import { Behandling, behandlingSchema } from '@schemas/behandling';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { ProblemDetailsError } from '@utils/ProblemDetailsError';
+import { postAndParse } from '@utils/fetch';
+import { invaliderSaksbehandlingsperiodeStatusQueries } from '@utils/queryInvalidation';
 
 interface MutationProps {
-    behandlingId: string
-    kommentar: string
+    behandlingId: string;
+    kommentar: string;
 }
 
 export function useSendTilbake() {
-    const { pseudoId, behandlingId } = useRouteParams()
-    const queryClient = useQueryClient()
+    const { pseudoId, behandlingId } = useRouteParams();
+    const queryClient = useQueryClient();
 
     return useMutation<Behandling, ProblemDetailsError, MutationProps>({
         mutationFn: async ({ behandlingId, kommentar }) =>
@@ -21,7 +20,7 @@ export function useSendTilbake() {
                 kommentar,
             }),
         onSuccess: async () => {
-            await invaliderSaksbehandlingsperiodeStatusQueries(queryClient, pseudoId, behandlingId)
+            await invaliderSaksbehandlingsperiodeStatusQueries(queryClient, pseudoId, behandlingId);
         },
-    })
+    });
 }

@@ -1,18 +1,19 @@
-'use client'
+'use client';
 
-import React, { ReactElement } from 'react'
-import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { Button, Chips, ErrorSummary, Heading, Textarea, UNSAFE_Combobox as Combobox, VStack } from '@navikt/ds-react'
-import { ErrorSummaryItem } from '@navikt/ds-react/ErrorSummary'
-import { z } from 'zod/v4'
+import React, { ReactElement } from 'react';
+import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form';
+import { z } from 'zod/v4';
 
-import { useBeregningsregler } from '@hooks/queries/useBeregningsregler'
-import { useOpprettSykepengegrunnlag } from '@hooks/mutations/useOpprettSykepengegrunnlag'
-import { OpprettSykepengegrunnlagRequest } from '@schemas/sykepengegrunnlag'
-import { PengerField } from '@components/saksbilde/sykepengegrunnlag/form/PengerField'
-import { DateField } from '@components/saksbilde/sykepengegrunnlag/form/DateField'
-import { BeregningsreglerArray } from '@schemas/beregningsregler'
+import { Button, Chips, ErrorSummary, Heading, Textarea, UNSAFE_Combobox as Combobox, VStack } from '@navikt/ds-react';
+import { ErrorSummaryItem } from '@navikt/ds-react/ErrorSummary';
+
+import { DateField } from '@components/saksbilde/sykepengegrunnlag/form/DateField';
+import { PengerField } from '@components/saksbilde/sykepengegrunnlag/form/PengerField';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useOpprettSykepengegrunnlag } from '@hooks/mutations/useOpprettSykepengegrunnlag';
+import { useBeregningsregler } from '@hooks/queries/useBeregningsregler';
+import { BeregningsreglerArray } from '@schemas/beregningsregler';
+import { OpprettSykepengegrunnlagRequest } from '@schemas/sykepengegrunnlag';
 
 const frihåndSykepengegrunnlagFormSchema = z
     .object({
@@ -27,29 +28,29 @@ const frihåndSykepengegrunnlagFormSchema = z
                 code: 'custom',
                 path: ['beregningsgrunnlag'],
                 message: 'Beregningsgrunnlag er påkrevd og må være større enn 0',
-            })
+            });
         }
         if (!values.begrunnelse || values.begrunnelse.trim().length === 0) {
             ctx.addIssue({
                 code: 'custom',
                 path: ['begrunnelse'],
                 message: 'Begrunnelse er påkrevd',
-            })
+            });
         }
         if (values.valgteÅrsaker.length === 0) {
             ctx.addIssue({
                 code: 'custom',
                 path: ['valgteÅrsaker'],
                 message: 'Minst én beregningskode må velges',
-            })
+            });
         }
-    })
+    });
 
-type FrihåndSykepengegrunnlagFormData = z.infer<typeof frihåndSykepengegrunnlagFormSchema>
+type FrihåndSykepengegrunnlagFormData = z.infer<typeof frihåndSykepengegrunnlagFormSchema>;
 
 export function FrihåndSykepengegrunnlagForm(): ReactElement {
-    const mutation = useOpprettSykepengegrunnlag()
-    const { data: beregningsregler } = useBeregningsregler()
+    const mutation = useOpprettSykepengegrunnlag();
+    const { data: beregningsregler } = useBeregningsregler();
 
     const form = useForm<FrihåndSykepengegrunnlagFormData>({
         resolver: zodResolver(frihåndSykepengegrunnlagFormSchema),
@@ -60,29 +61,29 @@ export function FrihåndSykepengegrunnlagForm(): ReactElement {
             datoForGBegrensning: null,
         },
         shouldFocusError: false,
-    })
+    });
 
-    const valgteÅrsaker = useWatch({ control: form.control, name: 'valgteÅrsaker' })
+    const valgteÅrsaker = useWatch({ control: form.control, name: 'valgteÅrsaker' });
 
-    const sykepengegrunnlagKoder = getSykepengegrunnlagKoder(beregningsregler)
+    const sykepengegrunnlagKoder = getSykepengegrunnlagKoder(beregningsregler);
 
     const handleLeggTilÅrsak = (kode: string) => {
-        const regel = sykepengegrunnlagKoder.find((r) => r.value === kode)
+        const regel = sykepengegrunnlagKoder.find((r) => r.value === kode);
         if (regel && !valgteÅrsaker.some((årsak) => årsak.kode === kode)) {
-            form.setValue('valgteÅrsaker', [...valgteÅrsaker, { kode, beskrivelse: regel.beskrivelse }])
+            form.setValue('valgteÅrsaker', [...valgteÅrsaker, { kode, beskrivelse: regel.beskrivelse }]);
         }
-    }
+    };
 
     const handleFjernÅrsak = (kode: string) => {
         form.setValue(
             'valgteÅrsaker',
             valgteÅrsaker.filter((årsak) => årsak.kode !== kode),
-        )
-    }
+        );
+    };
 
     async function onSubmit(data: FrihåndSykepengegrunnlagFormData) {
         if (!data.beregningsgrunnlag) {
-            return // Skal ikke skje pga validering, men TypeScript trenger dette
+            return; // Skal ikke skje pga validering, men TypeScript trenger dette
         }
 
         const request: OpprettSykepengegrunnlagRequest = {
@@ -90,9 +91,9 @@ export function FrihåndSykepengegrunnlagForm(): ReactElement {
             begrunnelse: data.begrunnelse,
             beregningskoder: data.valgteÅrsaker.map((årsak) => årsak.kode),
             datoForGBegrensning: data.datoForGBegrensning ?? null,
-        }
+        };
 
-        await mutation.mutateAsync(request)
+        await mutation.mutateAsync(request);
     }
 
     return (
@@ -108,7 +109,7 @@ export function FrihåndSykepengegrunnlagForm(): ReactElement {
                             label="Beregningskoder"
                             options={sykepengegrunnlagKoder}
                             onToggleSelected={(option) => {
-                                handleLeggTilÅrsak(option)
+                                handleLeggTilÅrsak(option);
                             }}
                         />
                         {valgteÅrsaker.length > 0 && (
@@ -179,24 +180,24 @@ export function FrihåndSykepengegrunnlagForm(): ReactElement {
                 </VStack>
             </VStack>
         </FormProvider>
-    )
+    );
 }
 
 // Filtrer beregningsregler som har SYKEPENGEGRUNNLAG i kodeverdien
 function getSykepengegrunnlagKoder(beregningsregler: BeregningsreglerArray | undefined) {
-    if (!beregningsregler) return []
+    if (!beregningsregler) return [];
 
-    const unikeKoder = new Map<string, { kode: string; beskrivelse: string }>()
+    const unikeKoder = new Map<string, { kode: string; beskrivelse: string }>();
     beregningsregler
         .filter((regel) => regel.kode.includes('SYKEPENGEGRUNNLAG'))
         .forEach((regel) => {
             if (!unikeKoder.has(regel.kode)) {
-                unikeKoder.set(regel.kode, { kode: regel.kode, beskrivelse: regel.beskrivelse })
+                unikeKoder.set(regel.kode, { kode: regel.kode, beskrivelse: regel.beskrivelse });
             }
-        })
+        });
     return Array.from(unikeKoder.values()).map((regel) => ({
         value: regel.kode,
         label: regel.beskrivelse,
         beskrivelse: regel.beskrivelse,
-    }))
+    }));
 }

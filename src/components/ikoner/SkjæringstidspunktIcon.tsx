@@ -1,4 +1,4 @@
-import { ReactElement, SVGProps } from 'react'
+import { ReactElement, SVGProps } from 'react';
 
 export const SkjæringstidspunktIcon = ({ fontSize = '1rem', ...props }: SVGProps<SVGSVGElement>): ReactElement => {
     return (
@@ -20,5 +20,5 @@ export const SkjæringstidspunktIcon = ({ fontSize = '1rem', ...props }: SVGProp
             />
             <circle cx={12} cy={14.5} r={2.3} fill="#0063c1" />
         </svg>
-    )
-}
+    );
+};

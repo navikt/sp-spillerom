@@ -1,26 +1,27 @@
-'use client'
+'use client';
 
-import { ReactElement, useState } from 'react'
-import { Button, Dialog, HStack, ReadMore, Textarea } from '@navikt/ds-react'
-import { ExpandIcon, ShrinkIcon } from '@navikt/aksel-icons'
+import { ReactElement, useState } from 'react';
 
-import { Behandling } from '@schemas/behandling'
+import { ExpandIcon, ShrinkIcon } from '@navikt/aksel-icons';
+import { Button, Dialog, HStack, ReadMore, Textarea } from '@navikt/ds-react';
+
+import { Behandling } from '@schemas/behandling';
 
 interface IndividuellBegrunnelseProps {
-    aktivSaksbehandlingsperiode: Behandling
+    aktivSaksbehandlingsperiode: Behandling;
 }
 
 export function IndividuellBegrunnelse({
     aktivSaksbehandlingsperiode,
 }: IndividuellBegrunnelseProps): ReactElement | null {
-    const [begrunnelse, setBegrunnelse] = useState(() => getBegrunnelseFromStorage(aktivSaksbehandlingsperiode))
+    const [begrunnelse, setBegrunnelse] = useState(() => getBegrunnelseFromStorage(aktivSaksbehandlingsperiode));
     const [openReadMore, setOpenReadMore] = useState(
         () => getBegrunnelseFromStorage(aktivSaksbehandlingsperiode) !== '',
-    )
+    );
 
     function handleChange(value: string) {
-        setBegrunnelse(value)
-        sessionStorage.setItem(`${aktivSaksbehandlingsperiode.id}-individuell-begrunnelse`, JSON.stringify(value))
+        setBegrunnelse(value);
+        sessionStorage.setItem(`${aktivSaksbehandlingsperiode.id}-individuell-begrunnelse`, JSON.stringify(value));
     }
 
     return (
@@ -72,18 +73,18 @@ export function IndividuellBegrunnelse({
                 )}
             </div>
         </>
-    )
+    );
 }
 
 function getBegrunnelseFromStorage(periode: Behandling) {
-    const storageValue = sessionStorage.getItem(`${periode.id}-individuell-begrunnelse`)
-    return periode.individuellBegrunnelse ?? (storageValue ? JSON.parse(storageValue) : '')
+    const storageValue = sessionStorage.getItem(`${periode.id}-individuell-begrunnelse`);
+    return periode.individuellBegrunnelse ?? (storageValue ? JSON.parse(storageValue) : '');
 }
 
 interface BegrunnelseTextAreaProps {
-    begrunnelse?: string
-    minRows?: number
-    handleChange: (value: string) => void
+    begrunnelse?: string;
+    minRows?: number;
+    handleChange: (value: string) => void;
 }
 
 function BegrunnelseTextArea({ begrunnelse, handleChange, minRows = 6 }: BegrunnelseTextAreaProps): ReactElement {
@@ -96,5 +97,5 @@ function BegrunnelseTextArea({ begrunnelse, handleChange, minRows = 6 }: Begrunn
             onChange={(e) => handleChange(e.target.value)}
             minRows={minRows}
         />
-    )
+    );
 }

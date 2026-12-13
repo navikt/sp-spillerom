@@ -1,13 +1,12 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-
-import { postAndParse } from '@utils/fetch'
-import { Dokument, dokumentSchema } from '@/schemas/dokument'
-import { useRouteParams } from '@hooks/useRouteParams'
-import { queryKeys } from '@utils/queryKeys'
+import { Dokument, dokumentSchema } from '@/schemas/dokument';
+import { useRouteParams } from '@hooks/useRouteParams';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { postAndParse } from '@utils/fetch';
+import { queryKeys } from '@utils/queryKeys';
 
 export function useHentAinntektDokument828() {
-    const { pseudoId, behandlingId } = useRouteParams()
-    const queryClient = useQueryClient()
+    const { pseudoId, behandlingId } = useRouteParams();
+    const queryClient = useQueryClient();
 
     return useMutation<Dokument, Error>({
         mutationFn: async () => {
@@ -15,23 +14,23 @@ export function useHentAinntektDokument828() {
                 `/api/bakrommet/v1/${pseudoId}/behandlinger/${behandlingId}/dokumenter/ainntekt/hent-8-28`,
                 dokumentSchema,
                 undefined,
-            )
+            );
         },
         onSuccess: (nyttDokument: Dokument) => {
             // Oppdater dokumenter-cachen direkte uten invalidering
-            const queryKey = queryKeys.dokumenter(pseudoId, behandlingId)
+            const queryKey = queryKeys.dokumenter(pseudoId, behandlingId);
 
             queryClient.setQueryData<Dokument[]>(queryKey, (existingDokumenter = []) => {
                 // Legg det nye dokumentet øverst i listen
-                return [nyttDokument, ...existingDokumenter]
-            })
+                return [nyttDokument, ...existingDokumenter];
+            });
         },
-    })
+    });
 }
 
 export function useHentAinntektDokument830() {
-    const { pseudoId, behandlingId } = useRouteParams()
-    const queryClient = useQueryClient()
+    const { pseudoId, behandlingId } = useRouteParams();
+    const queryClient = useQueryClient();
 
     return useMutation<Dokument, Error>({
         mutationFn: async () => {
@@ -39,16 +38,16 @@ export function useHentAinntektDokument830() {
                 `/api/bakrommet/v1/${pseudoId}/behandlinger/${behandlingId}/dokumenter/ainntekt/hent-8-30`,
                 dokumentSchema,
                 undefined,
-            )
+            );
         },
         onSuccess: (nyttDokument: Dokument) => {
             // Oppdater dokumenter-cachen direkte uten invalidering
-            const queryKey = queryKeys.dokumenter(pseudoId, behandlingId)
+            const queryKey = queryKeys.dokumenter(pseudoId, behandlingId);
 
             queryClient.setQueryData<Dokument[]>(queryKey, (existingDokumenter = []) => {
                 // Legg det nye dokumentet øverst i listen
-                return [nyttDokument, ...existingDokumenter]
-            })
+                return [nyttDokument, ...existingDokumenter];
+            });
         },
-    })
+    });
 }

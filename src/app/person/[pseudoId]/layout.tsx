@@ -1,11 +1,12 @@
-import { PropsWithChildren, ReactElement } from 'react'
-import { PageBlock } from '@navikt/ds-react/Page'
+import { PropsWithChildren, ReactElement } from 'react';
 
-import { PersonHeader } from '@components/personheader/PersonHeader'
-import { Tidslinje } from '@components/tidslinje/Tidslinje'
-import { Venstremeny } from '@components/sidemenyer/venstremeny/Venstremeny'
-import { Høyremeny } from '@components/sidemenyer/høyremeny/Høyremeny'
-import { DokumentVisningProvider } from '@/app/person/[pseudoId]/dokumentVisningContext'
+import { PageBlock } from '@navikt/ds-react/Page';
+
+import { DokumentVisningProvider } from '@/app/person/[pseudoId]/dokumentVisningContext';
+import { PersonHeader } from '@components/personheader/PersonHeader';
+import { Høyremeny } from '@components/sidemenyer/høyremeny/Høyremeny';
+import { Venstremeny } from '@components/sidemenyer/venstremeny/Venstremeny';
+import { Tidslinje } from '@components/tidslinje/Tidslinje';
 
 export default async function PersonLayout({ children }: PropsWithChildren): Promise<ReactElement> {
     return (
@@ -20,5 +21,5 @@ export default async function PersonLayout({ children }: PropsWithChildren): Pro
                 </DokumentVisningProvider>
             </div>
         </PageBlock>
-    )
+    );
 }

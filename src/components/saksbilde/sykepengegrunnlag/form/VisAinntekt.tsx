@@ -1,39 +1,40 @@
-import React, { ReactElement, useEffect } from 'react'
-import { Alert, Bleed, BodyShort, Box, HStack, Skeleton, Table, VStack } from '@navikt/ds-react'
-import { TableBody, TableDataCell, TableHeader, TableHeaderCell, TableRow } from '@navikt/ds-react/Table'
+import React, { ReactElement, useEffect } from 'react';
 
-import { useAinntektYrkesaktivitet } from '@hooks/queries/useAinntektYrkesaktivitet'
-import { AinntektInntektDataView } from '@components/saksbilde/sykepengegrunnlag/form/ainntekt/AinntektInntektDataView'
-import { FetchError } from '@components/saksbilde/FetchError'
-import { InntektTag } from '@components/ikoner/kilde/kildeTags'
+import { Alert, Bleed, BodyShort, Box, HStack, Skeleton, Table, VStack } from '@navikt/ds-react';
+import { TableBody, TableDataCell, TableHeader, TableHeaderCell, TableRow } from '@navikt/ds-react/Table';
+
+import { InntektTag } from '@components/ikoner/kilde/kildeTags';
+import { FetchError } from '@components/saksbilde/FetchError';
+import { AinntektInntektDataView } from '@components/saksbilde/sykepengegrunnlag/form/ainntekt/AinntektInntektDataView';
+import { useAinntektYrkesaktivitet } from '@hooks/queries/useAinntektYrkesaktivitet';
 
 interface VisAinntektProps {
-    yrkesaktivitetId: string
-    setValue: (name: 'data.årsinntekt', value: number) => void
+    yrkesaktivitetId: string;
+    setValue: (name: 'data.årsinntekt', value: number) => void;
 }
 
 export function VisAinntekt({ yrkesaktivitetId, setValue }: VisAinntektProps): ReactElement {
-    const { data, isLoading, isError, refetch } = useAinntektYrkesaktivitet(yrkesaktivitetId)
+    const { data, isLoading, isError, refetch } = useAinntektYrkesaktivitet(yrkesaktivitetId);
 
     useEffect(() => {
         if (data?.success) {
-            setValue('data.årsinntekt', data.data.omregnetÅrsinntekt ?? 0)
+            setValue('data.årsinntekt', data.data.omregnetÅrsinntekt ?? 0);
         }
-    }, [data, setValue])
+    }, [data, setValue]);
 
-    if (isLoading) return <VisAinntektSkeleton />
+    if (isLoading) return <VisAinntektSkeleton />;
 
-    if (isError || !data) return <FetchError refetch={refetch} message="Kunne ikke hente a-inntekt." />
+    if (isError || !data) return <FetchError refetch={refetch} message="Kunne ikke hente a-inntekt." />;
 
     if (!data.success) {
         return (
             <Alert variant="warning" size="small">
                 {data.feilmelding}
             </Alert>
-        )
+        );
     }
 
-    return <AinntektInntektDataView inntektData={data.data} />
+    return <AinntektInntektDataView inntektData={data.data} />;
 }
 
 function VisAinntektSkeleton(): ReactElement {
@@ -79,5 +80,5 @@ function VisAinntektSkeleton(): ReactElement {
                 </Box>
             </Bleed>
         </VStack>
-    )
+    );
 }

@@ -1,9 +1,9 @@
-import { useQuery } from '@tanstack/react-query'
-import { z } from 'zod'
+import { z } from 'zod';
 
-import { inaktivPensjonsgivendeSchema, selvstendigNæringsdrivendePensjonsgivendeSchema } from '@schemas/inntektData'
-import { queryKeys } from '@utils/queryKeys'
-import { useRouteParams } from '@hooks/useRouteParams'
+import { useRouteParams } from '@hooks/useRouteParams';
+import { inaktivPensjonsgivendeSchema, selvstendigNæringsdrivendePensjonsgivendeSchema } from '@schemas/inntektData';
+import { useQuery } from '@tanstack/react-query';
+import { queryKeys } from '@utils/queryKeys';
 
 const pensjonsgivendeInntektSuccessResponseSchema = z.object({
     success: z.literal(true),
@@ -11,41 +11,41 @@ const pensjonsgivendeInntektSuccessResponseSchema = z.object({
         inaktivPensjonsgivendeSchema,
         selvstendigNæringsdrivendePensjonsgivendeSchema,
     ]),
-})
+});
 
 const pensjonsgivendeInntektErrorResponseSchema = z.object({
     success: z.literal(false),
     feilmelding: z.string(),
-})
+});
 
 const pensjonsgivendeInntektResponseSchema = z.discriminatedUnion('success', [
     pensjonsgivendeInntektSuccessResponseSchema,
     pensjonsgivendeInntektErrorResponseSchema,
-])
+]);
 
-export type PensjonsgivendeInntektResponse = z.infer<typeof pensjonsgivendeInntektResponseSchema>
+export type PensjonsgivendeInntektResponse = z.infer<typeof pensjonsgivendeInntektResponseSchema>;
 
 export function usePensjonsgivendeInntekt(yrkesaktivitetId: string, enabled: boolean = true) {
-    const { pseudoId, behandlingId } = useRouteParams()
+    const { pseudoId, behandlingId } = useRouteParams();
 
     return useQuery({
         queryKey: queryKeys.pensjonsgivendeInntekt(pseudoId, behandlingId, yrkesaktivitetId),
         queryFn: async (): Promise<PensjonsgivendeInntektResponse> => {
             if (!pseudoId || !behandlingId || !yrkesaktivitetId) {
-                throw new Error('PersonId, behandlingId og yrkesaktivitetId må være tilstede')
+                throw new Error('PersonId, behandlingId og yrkesaktivitetId må være tilstede');
             }
 
             const response = await fetch(
                 `/api/bakrommet/v1/${pseudoId}/behandlinger/${behandlingId}/yrkesaktivitet/${yrkesaktivitetId}/pensjonsgivendeinntekt`,
-            )
+            );
 
             if (!response.ok) {
-                throw new Error('Kunne ikke hente pensjonsgivende inntekt')
+                throw new Error('Kunne ikke hente pensjonsgivende inntekt');
             }
 
-            const data = await response.json()
-            return pensjonsgivendeInntektResponseSchema.parse(data)
+            const data = await response.json();
+            return pensjonsgivendeInntektResponseSchema.parse(data);
         },
         enabled: enabled && !!pseudoId && !!behandlingId && !!yrkesaktivitetId,
-    })
+    });
 }

@@ -1,19 +1,20 @@
-import { ReactElement } from 'react'
-import { BodyShort, HStack, Tooltip, VStack } from '@navikt/ds-react'
-import { BriefcaseIcon, PersonIcon } from '@navikt/aksel-icons'
+import { ReactElement } from 'react';
 
-import { useUtbetalingsberegning } from '@hooks/queries/useUtbetalingsberegning'
-import { usePersoninfo } from '@hooks/queries/usePersoninfo'
-import { useOrganisasjonsnavn } from '@hooks/queries/useOrganisasjonsnavn'
-import { formaterBeløpØre } from '@schemas/pengerUtils'
+import { BriefcaseIcon, PersonIcon } from '@navikt/aksel-icons';
+import { BodyShort, HStack, Tooltip, VStack } from '@navikt/ds-react';
+
+import { useOrganisasjonsnavn } from '@hooks/queries/useOrganisasjonsnavn';
+import { usePersoninfo } from '@hooks/queries/usePersoninfo';
+import { useUtbetalingsberegning } from '@hooks/queries/useUtbetalingsberegning';
+import { formaterBeløpØre } from '@schemas/pengerUtils';
 
 interface ArbeidsgiverRadProps {
-    orgnummer: string
-    refusjon: string
+    orgnummer: string;
+    refusjon: string;
 }
 
 function ArbeidsgiverRad({ orgnummer, refusjon }: ArbeidsgiverRadProps): ReactElement {
-    const { data: organisasjonsnavn } = useOrganisasjonsnavn(orgnummer)
+    const { data: organisasjonsnavn } = useOrganisasjonsnavn(orgnummer);
 
     return (
         <HStack justify="space-between">
@@ -27,27 +28,27 @@ function ArbeidsgiverRad({ orgnummer, refusjon }: ArbeidsgiverRadProps): ReactEl
             </HStack>
             <BodyShort size="small">{refusjon}</BodyShort>
         </HStack>
-    )
+    );
 }
 
 export function BeløpForPerioden(): ReactElement {
-    const { data: utbetalingsberegning } = useUtbetalingsberegning()
-    const { data: personinfo } = usePersoninfo()
+    const { data: utbetalingsberegning } = useUtbetalingsberegning();
+    const { data: personinfo } = usePersoninfo();
 
     // Hent oppdrag fra spilleromOppdrag
-    const oppdrag = utbetalingsberegning?.beregningData?.spilleromOppdrag?.oppdrag || []
+    const oppdrag = utbetalingsberegning?.beregningData?.spilleromOppdrag?.oppdrag || [];
 
     // Filtrer oppdrag basert på fagområde
-    const personUtbetalinger = oppdrag.filter((oppdrag) => oppdrag.fagområde === 'SP')
-    const arbeidsgiverUtbetalinger = oppdrag.filter((oppdrag) => oppdrag.fagområde === 'SPREF')
+    const personUtbetalinger = oppdrag.filter((oppdrag) => oppdrag.fagområde === 'SP');
+    const arbeidsgiverUtbetalinger = oppdrag.filter((oppdrag) => oppdrag.fagområde === 'SPREF');
 
     // Beregn total beløp ved å bruke totalbeløp direkte fra oppdragene
-    const totalPersonUtbetaling = personUtbetalinger.reduce((sum, oppdrag) => sum + oppdrag.totalbeløp, 0)
-    const totalArbeidsgiverUtbetaling = arbeidsgiverUtbetalinger.reduce((sum, oppdrag) => sum + oppdrag.totalbeløp, 0)
-    const totalUtbetaling = totalPersonUtbetaling + totalArbeidsgiverUtbetaling
+    const totalPersonUtbetaling = personUtbetalinger.reduce((sum, oppdrag) => sum + oppdrag.totalbeløp, 0);
+    const totalArbeidsgiverUtbetaling = arbeidsgiverUtbetalinger.reduce((sum, oppdrag) => sum + oppdrag.totalbeløp, 0);
+    const totalUtbetaling = totalPersonUtbetaling + totalArbeidsgiverUtbetaling;
 
     if (totalUtbetaling === 0) {
-        return <></>
+        return <></>;
     }
 
     return (
@@ -88,5 +89,5 @@ export function BeløpForPerioden(): ReactElement {
                 )}
             </VStack>
         </div>
-    )
+    );
 }

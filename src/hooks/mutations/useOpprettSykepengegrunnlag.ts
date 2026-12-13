@@ -1,18 +1,17 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-
-import { postAndParse } from '@utils/fetch'
-import { ProblemDetailsError } from '@utils/ProblemDetailsError'
 import {
     SykepengegrunnlagResponse,
     sykepengegrunnlagResponseSchema,
     OpprettSykepengegrunnlagRequest,
-} from '@/schemas/sykepengegrunnlag'
-import { invaliderBeregningsrelaterteQueries } from '@utils/queryInvalidation'
-import { useRouteParams } from '@hooks/useRouteParams'
+} from '@/schemas/sykepengegrunnlag';
+import { useRouteParams } from '@hooks/useRouteParams';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { ProblemDetailsError } from '@utils/ProblemDetailsError';
+import { postAndParse } from '@utils/fetch';
+import { invaliderBeregningsrelaterteQueries } from '@utils/queryInvalidation';
 
 export function useOpprettSykepengegrunnlag() {
-    const { pseudoId, behandlingId } = useRouteParams()
-    const queryClient = useQueryClient()
+    const { pseudoId, behandlingId } = useRouteParams();
+    const queryClient = useQueryClient();
 
     return useMutation<SykepengegrunnlagResponse, ProblemDetailsError, OpprettSykepengegrunnlagRequest>({
         mutationFn: async (request) => {
@@ -20,10 +19,10 @@ export function useOpprettSykepengegrunnlag() {
                 `/api/bakrommet/v2/${pseudoId}/behandlinger/${behandlingId}/sykepengegrunnlag`,
                 sykepengegrunnlagResponseSchema,
                 request,
-            )
+            );
         },
         onSuccess: () => {
-            invaliderBeregningsrelaterteQueries(queryClient, pseudoId, behandlingId)
+            invaliderBeregningsrelaterteQueries(queryClient, pseudoId, behandlingId);
         },
-    })
+    });
 }

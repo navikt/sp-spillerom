@@ -1,20 +1,20 @@
-'use client'
+'use client';
 
-import React, { ReactElement } from 'react'
+import React, { ReactElement } from 'react';
 
-import { useUtbetalingsberegning } from '@hooks/queries/useUtbetalingsberegning'
+import { useUtbetalingsberegning } from '@hooks/queries/useUtbetalingsberegning';
 
 export function OppdragDebug(): ReactElement {
-    const { data: utbetalingsberegning } = useUtbetalingsberegning()
+    const { data: utbetalingsberegning } = useUtbetalingsberegning();
 
-    const oppdrag = utbetalingsberegning?.beregningData?.spilleromOppdrag?.oppdrag
+    const oppdrag = utbetalingsberegning?.beregningData?.spilleromOppdrag?.oppdrag;
 
     if (!oppdrag || oppdrag.length === 0) {
         return (
             <div className="p-4">
                 <p className="text-ax-neutral-700">Ingen oppdrag funnet for denne saksbehandlingsperioden.</p>
             </div>
-        )
+        );
     }
 
     return (
@@ -31,5 +31,5 @@ export function OppdragDebug(): ReactElement {
                 ))}
             </div>
         </div>
-    )
+    );
 }

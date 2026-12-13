@@ -1,8 +1,9 @@
-import { ReactElement } from 'react'
-import { Tabs } from '@navikt/ds-react'
-import { TabsList, TabsTab } from '@navikt/ds-react/Tabs'
+import { ReactElement } from 'react';
 
-import { StartBehandling } from '@components/saksbilde/start-behandling/StartBehandling'
+import { Tabs } from '@navikt/ds-react';
+import { TabsList, TabsTab } from '@navikt/ds-react/Tabs';
+
+import { StartBehandling } from '@components/saksbilde/start-behandling/StartBehandling';
 
 export default async function PersonPage(): Promise<ReactElement> {
     return (
@@ -14,5 +15,5 @@ export default async function PersonPage(): Promise<ReactElement> {
                 <StartBehandling value="start-behandling" />
             </Tabs>
         </section>
-    )
+    );
 }

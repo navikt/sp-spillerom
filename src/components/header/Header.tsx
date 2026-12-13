@@ -1,11 +1,12 @@
-import React, { ReactElement } from 'react'
-import { InternalHeader, Spacer } from '@navikt/ds-react'
+import React, { ReactElement } from 'react';
 
-import { BrukerMeny } from '@components/header/brukermeny/BrukerMeny'
-import { SystemMeny } from '@components/header/systemmeny/SystemMeny'
-import { Personsøk } from '@components/personsøk/Personsøk'
-import { UtviklingMeny } from '@components/header/utvikling/UtviklingMeny'
-import { AkselNextInternalHeaderLink } from '@components/header/AkselNextInternalHeaderLink'
+import { InternalHeader, Spacer } from '@navikt/ds-react';
+
+import { AkselNextInternalHeaderLink } from '@components/header/AkselNextInternalHeaderLink';
+import { BrukerMeny } from '@components/header/brukermeny/BrukerMeny';
+import { SystemMeny } from '@components/header/systemmeny/SystemMeny';
+import { UtviklingMeny } from '@components/header/utvikling/UtviklingMeny';
+import { Personsøk } from '@components/personsøk/Personsøk';
 
 export function Header(): ReactElement {
     return (
@@ -17,5 +18,5 @@ export function Header(): ReactElement {
             <SystemMeny />
             <BrukerMeny />
         </InternalHeader>
-    )
+    );
 }

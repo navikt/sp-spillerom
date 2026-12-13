@@ -1,60 +1,61 @@
-'use client'
+'use client';
 
-import React, { ReactElement } from 'react'
-import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { Button, ErrorSummary, HStack, Select, Textarea, TextField, VStack } from '@navikt/ds-react'
-import { PadlockLockedIcon, XMarkIcon } from '@navikt/aksel-icons'
-import { useRouter } from 'next/navigation'
-import dayjs from 'dayjs'
-import { ErrorSummaryItem } from '@navikt/ds-react/ErrorSummary'
+import dayjs from 'dayjs';
+import { useRouter } from 'next/navigation';
+import React, { ReactElement } from 'react';
+import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form';
 
-import { useOpprettTilkommenInntekt } from '@hooks/mutations/useOpprettTilkommenInntekt'
+import { PadlockLockedIcon, XMarkIcon } from '@navikt/aksel-icons';
+import { Button, ErrorSummary, HStack, Select, Textarea, TextField, VStack } from '@navikt/ds-react';
+import { ErrorSummaryItem } from '@navikt/ds-react/ErrorSummary';
+
+import { Organisasjonsnavn } from '@components/organisasjon/Organisasjonsnavn';
+import { DateField } from '@components/saksbilde/sykepengegrunnlag/form/DateField';
+import { PengerField } from '@components/saksbilde/sykepengegrunnlag/form/PengerField';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useOpprettTilkommenInntekt } from '@hooks/mutations/useOpprettTilkommenInntekt';
+import { useAktivBehandling } from '@hooks/queries/useAktivBehandling';
+import { useOrganisasjonsnavn } from '@hooks/queries/useOrganisasjonsnavn';
+import { formaterBeløpKroner } from '@schemas/pengerUtils';
 import {
     OpprettTilkommenInntektRequest,
     opprettTilkommenInntektRequestSchema,
     TilkommenInntektYrkesaktivitetType,
-} from '@schemas/tilkommenInntekt'
-import { DateField } from '@components/saksbilde/sykepengegrunnlag/form/DateField'
-import { PengerField } from '@components/saksbilde/sykepengegrunnlag/form/PengerField'
-import { useOrganisasjonsnavn } from '@hooks/queries/useOrganisasjonsnavn'
-import { Organisasjonsnavn } from '@components/organisasjon/Organisasjonsnavn'
-import { formaterBeløpKroner } from '@schemas/pengerUtils'
-import { useAktivBehandling } from '@hooks/queries/useAktivBehandling'
+} from '@schemas/tilkommenInntekt';
 
 const yrkesaktivitetTypeLabels: Record<TilkommenInntektYrkesaktivitetType, string> = {
     VIRKSOMHET: 'Virksomhet',
     PRIVATPERSON: 'Privatperson',
     NÆRINGSDRIVENDE: 'Næringsdrivende',
-}
+};
 
 export function TilkommenInntektForm(): ReactElement {
-    const router = useRouter()
-    const mutation = useOpprettTilkommenInntekt()
-    const aktivPeriode = useAktivBehandling()
+    const router = useRouter();
+    const mutation = useOpprettTilkommenInntekt();
+    const aktivPeriode = useAktivBehandling();
 
     // Dynamisk valideringsschema
     const form = useForm({
         resolver: zodResolver(
             opprettTilkommenInntektRequestSchema.superRefine((values, ctx) => {
                 if (aktivPeriode) {
-                    const fomBehandling = dayjs(aktivPeriode.fom)
-                    const tomBehandling = dayjs(aktivPeriode.tom)
-                    const fom = dayjs(values.fom)
-                    const tom = dayjs(values.tom)
+                    const fomBehandling = dayjs(aktivPeriode.fom);
+                    const tomBehandling = dayjs(aktivPeriode.tom);
+                    const fom = dayjs(values.fom);
+                    const tom = dayjs(values.tom);
                     if (fom.isBefore(fomBehandling) || fom.isAfter(tomBehandling)) {
                         ctx.addIssue({
                             code: 'custom',
                             path: ['fom'],
                             message: `Fra-dato må være mellom ${fomBehandling.format('DD.MM.YYYY')} og ${tomBehandling.format('DD.MM.YYYY')}`,
-                        })
+                        });
                     }
                     if (tom.isBefore(fomBehandling) || tom.isAfter(tomBehandling)) {
                         ctx.addIssue({
                             code: 'custom',
                             path: ['tom'],
                             message: `Til-dato må være mellom ${fomBehandling.format('DD.MM.YYYY')} og ${tomBehandling.format('DD.MM.YYYY')}`,
-                        })
+                        });
                     }
                 }
             }),
@@ -69,28 +70,28 @@ export function TilkommenInntektForm(): ReactElement {
             ekskluderteDager: [],
         },
         shouldFocusError: false,
-    })
+    });
 
-    const ident = useWatch({ control: form.control, name: 'ident' })
-    const fom = useWatch({ control: form.control, name: 'fom' })
-    const tom = useWatch({ control: form.control, name: 'tom' })
-    const inntektForPerioden = useWatch({ control: form.control, name: 'inntektForPerioden' })
+    const ident = useWatch({ control: form.control, name: 'ident' });
+    const fom = useWatch({ control: form.control, name: 'fom' });
+    const tom = useWatch({ control: form.control, name: 'tom' });
+    const inntektForPerioden = useWatch({ control: form.control, name: 'inntektForPerioden' });
 
-    const harGyldigOrgnummer = ident && ident.length === 9
-    const { data: organisasjonsnavn } = useOrganisasjonsnavn(harGyldigOrgnummer ? ident : '')
+    const harGyldigOrgnummer = ident && ident.length === 9;
+    const { data: organisasjonsnavn } = useOrganisasjonsnavn(harGyldigOrgnummer ? ident : '');
 
-    const antallDager = kalkulerAntallDager(fom, tom)
+    const antallDager = kalkulerAntallDager(fom, tom);
 
     // Beregn inntekt per dag
-    const inntektPerDag = !inntektForPerioden || antallDager === 0 ? undefined : inntektForPerioden / antallDager
+    const inntektPerDag = !inntektForPerioden || antallDager === 0 ? undefined : inntektForPerioden / antallDager;
 
     async function onSubmit(data: OpprettTilkommenInntektRequest) {
-        await mutation.mutateAsync(data)
+        await mutation.mutateAsync(data);
     }
 
     const handleAvbryt = () => {
-        router.back()
-    }
+        router.back();
+    };
 
     return (
         <FormProvider {...form}>
@@ -253,29 +254,29 @@ export function TilkommenInntektForm(): ReactElement {
                 </VStack>
             </VStack>
         </FormProvider>
-    )
+    );
 }
 
 // Beregn antall virkedager mellom fom og tom (inkludert begge ender)
 function kalkulerAntallDager(fom: string, tom: string): number {
-    if (!fom || !tom) return 0
+    if (!fom || !tom) return 0;
 
-    const fomDate = dayjs(fom)
-    const tomDate = dayjs(tom)
-    if (!fomDate.isValid() || !tomDate.isValid()) return 0
+    const fomDate = dayjs(fom);
+    const tomDate = dayjs(tom);
+    if (!fomDate.isValid() || !tomDate.isValid()) return 0;
 
-    const sluttDato = tomDate.endOf('day')
-    let gjeldendeDato = fomDate.startOf('day')
-    let virkedager = 0
+    const sluttDato = tomDate.endOf('day');
+    let gjeldendeDato = fomDate.startOf('day');
+    let virkedager = 0;
 
     while (gjeldendeDato.isBefore(sluttDato) || gjeldendeDato.isSame(sluttDato, 'day')) {
-        const ukedag = gjeldendeDato.day()
-        const erHelg = ukedag === 0 || ukedag === 6
+        const ukedag = gjeldendeDato.day();
+        const erHelg = ukedag === 0 || ukedag === 6;
         if (!erHelg) {
-            virkedager += 1
+            virkedager += 1;
         }
-        gjeldendeDato = gjeldendeDato.add(1, 'day')
+        gjeldendeDato = gjeldendeDato.add(1, 'day');
     }
 
-    return virkedager
+    return virkedager;
 }

@@ -1,26 +1,28 @@
-import '@navikt/ds-css'
-import '../styles/globals.css'
-import type { Metadata } from 'next'
-import React, { PropsWithChildren, ReactElement } from 'react'
-import { Page } from '@navikt/ds-react'
-import Script from 'next/script'
+import '@navikt/ds-css';
+import '../styles/globals.css';
 
-import { erDemo, erDev, erLokal } from '@/env'
-import { Header } from '@/components/header/Header'
-import { Preload } from '@/app/preload'
-import { Providers } from '@/app/providers'
-import { ErrorBoundary } from '@/components/ErrorBoundary'
-import { QueryErrors } from '@/components/QueryErrors'
+import type { Metadata } from 'next';
+import Script from 'next/script';
+import React, { PropsWithChildren, ReactElement } from 'react';
+
+import { Page } from '@navikt/ds-react';
+
+import { Preload } from '@/app/preload';
+import { Providers } from '@/app/providers';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { QueryErrors } from '@/components/QueryErrors';
+import { Header } from '@/components/header/Header';
+import { erDemo, erDev, erLokal } from '@/env';
 
 function title() {
     function postfix() {
-        if (erDev) return ' - dev'
-        if (erDemo) return ' - demo'
-        if (erLokal) return ' - localhost'
-        return ''
+        if (erDev) return ' - dev';
+        if (erDemo) return ' - demo';
+        if (erLokal) return ' - localhost';
+        return '';
     }
 
-    return `Spillerom${postfix()}`
+    return `Spillerom${postfix()}`;
 }
 
 export const metadata: Metadata = {
@@ -28,7 +30,7 @@ export const metadata: Metadata = {
     icons: {
         icon: `/favicons/${erLokal ? 'favicon-local.ico' : 'favicon-dev.ico'}`,
     },
-}
+};
 
 export default async function RootLayout({ children }: Readonly<PropsWithChildren>): Promise<ReactElement> {
     return (
@@ -55,5 +57,5 @@ export default async function RootLayout({ children }: Readonly<PropsWithChildre
                 </Providers>
             </body>
         </html>
-    )
+    );
 }

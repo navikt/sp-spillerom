@@ -1,4 +1,4 @@
-import { z } from 'zod/v4'
+import { z } from 'zod/v4';
 
 export const dagtypeSchema = z.enum([
     'Syk',
@@ -9,7 +9,7 @@ export const dagtypeSchema = z.enum([
     'Permisjon',
     'Avslått',
     'AndreYtelser',
-])
+]);
 
 export const andreYtelserBegrunnelseSchema = z.enum([
     'AndreYtelserAap',
@@ -19,9 +19,9 @@ export const andreYtelserBegrunnelseSchema = z.enum([
     'AndreYtelserOpplaringspenger',
     'AndreYtelserPleiepenger',
     'AndreYtelserSvangerskapspenger',
-])
+]);
 
-export const kildeSchema = z.enum(['Søknad', 'Saksbehandler'])
+export const kildeSchema = z.enum(['Søknad', 'Saksbehandler']);
 
 export const dagSchema = z.object({
     dato: z.string(), // ISO date string
@@ -30,11 +30,11 @@ export const dagSchema = z.object({
     avslåttBegrunnelse: z.array(z.string()).optional(),
     andreYtelserBegrunnelse: z.array(z.string()).optional(),
     kilde: kildeSchema.nullable(),
-})
+});
 
-export const dagoversiktSchema = z.array(dagSchema)
+export const dagoversiktSchema = z.array(dagSchema);
 
-export type Dag = z.infer<typeof dagSchema>
-export type Dagtype = z.infer<typeof dagtypeSchema>
-export type Kilde = z.infer<typeof kildeSchema>
-export type Dagoversikt = z.infer<typeof dagoversiktSchema>
+export type Dag = z.infer<typeof dagSchema>;
+export type Dagtype = z.infer<typeof dagtypeSchema>;
+export type Kilde = z.infer<typeof kildeSchema>;
+export type Dagoversikt = z.infer<typeof dagoversiktSchema>;

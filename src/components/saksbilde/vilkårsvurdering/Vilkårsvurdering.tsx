@@ -1,8 +1,9 @@
-'use client'
+'use client';
 
-import React, { ReactElement, useState } from 'react'
-import { Accordion, BodyShort, Table, Tag, TagProps } from '@navikt/ds-react'
-import { AccordionContent, AccordionHeader, AccordionItem } from '@navikt/ds-react/Accordion'
+import React, { ReactElement, useState } from 'react';
+
+import { Accordion, BodyShort, Table, Tag, TagProps } from '@navikt/ds-react';
+import { AccordionContent, AccordionHeader, AccordionItem } from '@navikt/ds-react/Accordion';
 import {
     TableBody,
     TableDataCell,
@@ -10,53 +11,53 @@ import {
     TableHeader,
     TableHeaderCell,
     TableRow,
-} from '@navikt/ds-react/Table'
+} from '@navikt/ds-react/Table';
 
-import { VilkårsvurderingForm } from '@/components/saksbilde/vilkårsvurdering/VilkårsvurderingForm'
-import { VilkårsvurderingSkeleton } from '@components/saksbilde/vilkårsvurdering/VilkårsvurderingSkeleton'
-import { useVilkaarsvurderinger } from '@hooks/queries/useVilkaarsvurderinger'
-import { Hovedspørsmål } from '@schemas/saksbehandlergrensesnitt'
-import { Vilkaarsvurdering, Vurdering } from '@schemas/vilkaarsvurdering'
-import { useSaksbehandlerui } from '@hooks/queries/useSaksbehandlerui'
-import { FetchError } from '@components/saksbilde/FetchError'
+import { VilkårsvurderingForm } from '@/components/saksbilde/vilkårsvurdering/VilkårsvurderingForm';
+import { FetchError } from '@components/saksbilde/FetchError';
+import { VilkårsvurderingSkeleton } from '@components/saksbilde/vilkårsvurdering/VilkårsvurderingSkeleton';
+import { useSaksbehandlerui } from '@hooks/queries/useSaksbehandlerui';
+import { useVilkaarsvurderinger } from '@hooks/queries/useVilkaarsvurderinger';
+import { Hovedspørsmål } from '@schemas/saksbehandlergrensesnitt';
+import { Vilkaarsvurdering, Vurdering } from '@schemas/vilkaarsvurdering';
 
-import { kategoriLabels } from './kategorier'
+import { kategoriLabels } from './kategorier';
 
 export function Vilkårsvurdering(): ReactElement {
-    const [expandedRow, setExpandedRow] = useState<string | undefined>(undefined)
-    const { data: vilkårsvurderinger, isLoading, isError, refetch } = useVilkaarsvurderinger()
+    const [expandedRow, setExpandedRow] = useState<string | undefined>(undefined);
+    const { data: vilkårsvurderinger, isLoading, isError, refetch } = useVilkaarsvurderinger();
     const {
         data: kodeverk,
         isLoading: kodeverkLoading,
         isError: kodeverkError,
         refetch: refetchKodeverk,
-    } = useSaksbehandlerui()
+    } = useSaksbehandlerui();
 
-    if (isLoading || kodeverkLoading || !kodeverk) return <VilkårsvurderingSkeleton />
+    if (isLoading || kodeverkLoading || !kodeverk) return <VilkårsvurderingSkeleton />;
     if (isError || kodeverkError) {
         return (
             <FetchError
                 refetch={() => void Promise.all([refetch(), refetchKodeverk()])}
                 message="Kunne ikke laste vilkårsvurdering."
             />
-        )
+        );
     }
 
     const gruppert = kodeverk.reduce(
         (acc, item) => {
-            const key = item.kategori ?? 'ukjent'
-            ;(acc[key] ||= []).push(item)
-            return acc
+            const key = item.kategori ?? 'ukjent';
+            (acc[key] ||= []).push(item);
+            return acc;
         },
         {} as Record<string, Hovedspørsmål[]>,
-    )
+    );
 
     return (
         <Accordion size="small" indent={false}>
             {Object.entries(gruppert).map(([kategori, vilkårListe]) => {
                 const vurdertAntall = vilkårListe.filter((v) =>
                     vilkårsvurderinger?.some((vv) => vv.hovedspørsmål === v.kode),
-                ).length
+                ).length;
 
                 return (
                     <AccordionItem key={kategori} defaultOpen={kategori === 'generelle_bestemmelser'}>
@@ -76,11 +77,11 @@ export function Vilkårsvurdering(): ReactElement {
                                 </TableHeader>
                                 <TableBody>
                                     {vilkårListe.map((vilkår, index) => {
-                                        const isLast = index === vilkårListe.length - 1
-                                        const rowKey = `${kategori}-${index}`
+                                        const isLast = index === vilkårListe.length - 1;
+                                        const rowKey = `${kategori}-${index}`;
                                         const vilkårsvurdering = vilkårsvurderinger?.find(
                                             (v) => v.hovedspørsmål === vilkår.kode,
-                                        )
+                                        );
 
                                         return (
                                             <TableExpandableRow
@@ -113,32 +114,32 @@ export function Vilkårsvurdering(): ReactElement {
                                                     {getVurderingText(vilkårsvurdering?.vurdering)}
                                                 </TableDataCell>
                                             </TableExpandableRow>
-                                        )
+                                        );
                                     })}
                                 </TableBody>
                             </Table>
                         </AccordionContent>
                     </AccordionItem>
-                )
+                );
             })}
         </Accordion>
-    )
+    );
 }
 
 function getVurderingTag(vilkår: Hovedspørsmål, vurdering?: Vilkaarsvurdering): ReactElement {
     function tagFarge(vurdering?: Vurdering): TagProps['variant'] {
         switch (vurdering) {
             case 'OPPFYLT': {
-                return 'success'
+                return 'success';
             }
             case 'IKKE_OPPFYLT': {
-                return 'error'
+                return 'error';
             }
             case 'IKKE_RELEVANT': {
-                return 'info'
+                return 'info';
             }
             default: {
-                return 'warning'
+                return 'warning';
             }
         }
     }
@@ -147,25 +148,25 @@ function getVurderingTag(vilkår: Hovedspørsmål, vurdering?: Vilkaarsvurdering
         <Tag size="small" className="w-20 justify-start" variant={tagFarge(vurdering?.vurdering)}>
             {vilkår.paragrafTag}
         </Tag>
-    )
+    );
 }
 
 function getVurderingText(vurdering?: Vurdering): string {
     switch (vurdering) {
         case 'OPPFYLT': {
-            return 'Oppfylt'
+            return 'Oppfylt';
         }
         case 'IKKE_OPPFYLT': {
-            return 'Ikke oppfylt'
+            return 'Ikke oppfylt';
         }
         case 'IKKE_RELEVANT': {
-            return 'Ikke relevant'
+            return 'Ikke relevant';
         }
         case 'SKAL_IKKE_VURDERES': {
-            return 'Skal ikke vurderes'
+            return 'Skal ikke vurderes';
         }
         default: {
-            return 'Ikke vurdert'
+            return 'Ikke vurdert';
         }
     }
 }

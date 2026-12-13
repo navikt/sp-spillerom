@@ -1,24 +1,24 @@
-import { useState } from 'react'
+import { useState } from 'react';
 
 interface ModalProps {
-    tittel: string
-    melding: string
-    onBekreft: () => void
+    tittel: string;
+    melding: string;
+    onBekreft: () => void;
 }
 
 export const useBekreftelsesModal = () => {
-    const [isOpen, setIsOpen] = useState(false)
-    const [modalProps, setModalProps] = useState<ModalProps | null>(null)
+    const [isOpen, setIsOpen] = useState(false);
+    const [modalProps, setModalProps] = useState<ModalProps | null>(null);
 
     const visBekreftelsesmodal = (props: ModalProps) => {
-        setModalProps(props)
-        setIsOpen(true)
-    }
+        setModalProps(props);
+        setIsOpen(true);
+    };
 
     const handleBekreft = () => {
-        modalProps?.onBekreft()
-        setIsOpen(false)
-    }
+        modalProps?.onBekreft();
+        setIsOpen(false);
+    };
 
     return {
         isOpen,
@@ -26,5 +26,5 @@ export const useBekreftelsesModal = () => {
         modalProps,
         visBekreftelsesmodal,
         handleBekreft,
-    }
-}
+    };
+};

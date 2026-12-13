@@ -1,30 +1,31 @@
-import React, { ReactElement, useState } from 'react'
-import { useController } from 'react-hook-form'
-import { TextField } from '@navikt/ds-react'
+import React, { ReactElement, useState } from 'react';
+import { useController } from 'react-hook-form';
 
-import { cn } from '@utils/tw'
-import { formaterBeløpKroner } from '@schemas/pengerUtils'
+import { TextField } from '@navikt/ds-react';
+
+import { formaterBeløpKroner } from '@schemas/pengerUtils';
+import { cn } from '@utils/tw';
 
 interface PengerFieldProps {
-    name: string
-    label: string
-    readOnly?: boolean
-    className: string
+    name: string;
+    label: string;
+    readOnly?: boolean;
+    className: string;
 }
 
 export function PengerField({ name, label, readOnly = false, className }: PengerFieldProps): ReactElement {
-    const { field, fieldState } = useController({ name })
-    const [editingValue, setEditingValue] = useState<string | null>(null)
+    const { field, fieldState } = useController({ name });
+    const [editingValue, setEditingValue] = useState<string | null>(null);
 
-    const parse = (val: string) => Number(val.replace(/\s/g, '').replace(',', '.'))
+    const parse = (val: string) => Number(val.replace(/\s/g, '').replace(',', '.'));
 
     const commit = (value: string) => {
-        const parsed = parse(value)
-        field.onChange(value.trim() === '' || isNaN(parsed) ? undefined : parsed)
-        setEditingValue(null)
-    }
+        const parsed = parse(value);
+        field.onChange(value.trim() === '' || isNaN(parsed) ? undefined : parsed);
+        setEditingValue(null);
+    };
 
-    const displayValue = editingValue ?? (field.value == null ? '' : formaterBeløpKroner(field.value, 2, 'decimal'))
+    const displayValue = editingValue ?? (field.value == null ? '' : formaterBeløpKroner(field.value, 2, 'decimal'));
 
     return (
         <TextField
@@ -33,22 +34,22 @@ export function PengerField({ name, label, readOnly = false, className }: Penger
             id={name.replaceAll('.', '-')}
             onMouseDown={(e) => {
                 if (document.activeElement !== e.target) {
-                    e.preventDefault()
-                    ;(e.target as HTMLInputElement).select()
+                    e.preventDefault();
+                    (e.target as HTMLInputElement).select();
                 }
             }}
             onFocus={(e) => {
-                setEditingValue(e.target.value)
+                setEditingValue(e.target.value);
             }}
             onChange={(e) => setEditingValue(e.target.value)}
             onBlur={(e) => {
-                const value = e.target.value
-                commit(value)
-                field.onBlur()
+                const value = e.target.value;
+                commit(value);
+                field.onBlur();
             }}
             onKeyDown={(e) => {
                 if (e.key === 'Enter') {
-                    commit((e.target as HTMLInputElement).value)
+                    commit((e.target as HTMLInputElement).value);
                 }
             }}
             className={cn('[&_input]:text-right', className)}
@@ -56,5 +57,5 @@ export function PengerField({ name, label, readOnly = false, className }: Penger
             label={label}
             size="small"
         />
-    )
+    );
 }

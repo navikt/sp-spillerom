@@ -1,21 +1,22 @@
-import React, { ReactElement } from 'react'
-import { BodyShort, HStack, Tag, VStack } from '@navikt/ds-react'
+import React, { ReactElement } from 'react';
 
-import { InntektRequestFor } from '@components/saksbilde/sykepengegrunnlag/form/defaultValues'
-import { InntektData } from '@schemas/inntektData'
-import { SykepengegrunnlagBase } from '@schemas/sykepengegrunnlag'
-import { formaterBeløpKroner } from '@schemas/pengerUtils'
-import { frilanserSkjønnsfastsettelseÅrsakLabels } from '@components/saksbilde/sykepengegrunnlag/form/frilanser/FrilanserInntektFormFields'
-import { AinntektInntektDataView } from '@components/saksbilde/sykepengegrunnlag/form/ainntekt/AinntektInntektDataView'
+import { BodyShort, HStack, Tag, VStack } from '@navikt/ds-react';
+
+import { AinntektInntektDataView } from '@components/saksbilde/sykepengegrunnlag/form/ainntekt/AinntektInntektDataView';
+import { InntektRequestFor } from '@components/saksbilde/sykepengegrunnlag/form/defaultValues';
+import { frilanserSkjønnsfastsettelseÅrsakLabels } from '@components/saksbilde/sykepengegrunnlag/form/frilanser/FrilanserInntektFormFields';
+import { InntektData } from '@schemas/inntektData';
+import { formaterBeløpKroner } from '@schemas/pengerUtils';
+import { SykepengegrunnlagBase } from '@schemas/sykepengegrunnlag';
 
 type FrilanserInntektViewProps = {
-    inntektRequest?: InntektRequestFor<'FRILANSER'>
-    inntektData?: InntektData | null
-    sykepengegrunnlag?: SykepengegrunnlagBase | null
-}
+    inntektRequest?: InntektRequestFor<'FRILANSER'>;
+    inntektData?: InntektData | null;
+    sykepengegrunnlag?: SykepengegrunnlagBase | null;
+};
 
 export function FrilanserInntektView({ inntektRequest, inntektData }: FrilanserInntektViewProps): ReactElement {
-    const inntektRequestData = inntektRequest?.data
+    const inntektRequestData = inntektRequest?.data;
 
     if (!inntektRequestData) {
         return (
@@ -23,15 +24,15 @@ export function FrilanserInntektView({ inntektRequest, inntektData }: FrilanserI
                 <BodyShort weight="semibold">Årsinntekt</BodyShort>
                 <BodyShort className="text-right">-</BodyShort>
             </VStack>
-        )
+        );
     }
 
     if (inntektData?.inntektstype === 'FRILANSER_AINNTEKT') {
-        return <AinntektInntektDataView inntektData={inntektData} />
+        return <AinntektInntektDataView inntektData={inntektData} />;
     }
 
     if (inntektRequestData.type == 'SKJONNSFASTSETTELSE') {
-        const { årsinntekt, årsak, begrunnelse } = inntektRequestData
+        const { årsinntekt, årsak, begrunnelse } = inntektRequestData;
 
         return (
             <>
@@ -59,7 +60,7 @@ export function FrilanserInntektView({ inntektRequest, inntektData }: FrilanserI
                     </VStack>
                 )}
             </>
-        )
+        );
     }
-    return <></>
+    return <></>;
 }

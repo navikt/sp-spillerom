@@ -1,19 +1,20 @@
-'use client'
+'use client';
 
-import React, { ReactElement, useState } from 'react'
-import { ActionMenu, BodyShort, Detail, Tooltip } from '@navikt/ds-react'
-import { InternalHeaderButton } from '@navikt/ds-react/InternalHeader'
-import { useRouter } from 'next/navigation'
-import { PersonGroupIcon } from '@navikt/aksel-icons'
+import { useRouter } from 'next/navigation';
+import React, { ReactElement, useState } from 'react';
 
-import { useRegisterShortcutHandler } from '@components/tastatursnarveier/useRegisterShortcutHandler'
-import { useTestpersoner } from '@hooks/queries/useTestpersoner'
-import { useNullstillSession } from '@hooks/mutations/useNullstillSession'
+import { PersonGroupIcon } from '@navikt/aksel-icons';
+import { ActionMenu, BodyShort, Detail, Tooltip } from '@navikt/ds-react';
+import { InternalHeaderButton } from '@navikt/ds-react/InternalHeader';
+
+import { useRegisterShortcutHandler } from '@components/tastatursnarveier/useRegisterShortcutHandler';
+import { useNullstillSession } from '@hooks/mutations/useNullstillSession';
+import { useTestpersoner } from '@hooks/queries/useTestpersoner';
 
 export function TestdataMeny(): ReactElement {
-    const [open, setOpen] = useState(false)
+    const [open, setOpen] = useState(false);
 
-    useRegisterShortcutHandler('open_testdata', () => setOpen((prev) => !prev))
+    useRegisterShortcutHandler('open_testdata', () => setOpen((prev) => !prev));
 
     return (
         <ActionMenu open={open} onOpenChange={setOpen}>
@@ -26,20 +27,20 @@ export function TestdataMeny(): ReactElement {
             </Tooltip>
             <TestdataMenyContent onClose={() => setOpen(false)} />
         </ActionMenu>
-    )
+    );
 }
 
 function TestdataMenyContent({ onClose }: { onClose: () => void }): ReactElement {
-    const router = useRouter()
-    const testpersoner = useTestpersoner()
-    const nullstillSession = useNullstillSession()
+    const router = useRouter();
+    const testpersoner = useTestpersoner();
+    const nullstillSession = useNullstillSession();
 
     const navigateTo = (path: string) => {
-        onClose()
-        router.push(path)
-    }
+        onClose();
+        router.push(path);
+    };
 
-    const testpersonerMedPersonId = testpersoner.data?.filter((p) => p.spilleromId !== null) ?? []
+    const testpersonerMedPersonId = testpersoner.data?.filter((p) => p.spilleromId !== null) ?? [];
 
     const renderTestpersoner = () => {
         if (testpersoner.isLoading) {
@@ -47,7 +48,7 @@ function TestdataMenyContent({ onClose }: { onClose: () => void }): ReactElement
                 <BodyShort size="small" className="p-3">
                     Laster...
                 </BodyShort>
-            )
+            );
         }
 
         if (testpersoner.isError) {
@@ -55,7 +56,7 @@ function TestdataMenyContent({ onClose }: { onClose: () => void }): ReactElement
                 <BodyShort size="small" className="p-3 text-ax-danger-700">
                     Feil: {testpersoner.error?.message ?? 'Ukjent feil'}
                 </BodyShort>
-            )
+            );
         }
 
         if (testpersonerMedPersonId.length === 0) {
@@ -63,7 +64,7 @@ function TestdataMenyContent({ onClose }: { onClose: () => void }): ReactElement
                 <BodyShort size="small" className="p-3">
                     Ingen testpersoner tilgjengelig
                 </BodyShort>
-            )
+            );
         }
 
         return testpersonerMedPersonId.map((person) => (
@@ -77,8 +78,8 @@ function TestdataMenyContent({ onClose }: { onClose: () => void }): ReactElement
                 </BodyShort>
                 <Detail>{person.fnr}</Detail>
             </ActionMenu.Item>
-        ))
-    }
+        ));
+    };
 
     return (
         <ActionMenu.Content className="min-w-[320px]">
@@ -91,5 +92,5 @@ function TestdataMenyContent({ onClose }: { onClose: () => void }): ReactElement
                 {renderTestpersoner()}
             </ActionMenu.Group>
         </ActionMenu.Content>
-    )
+    );
 }

@@ -1,54 +1,55 @@
-'use client'
+'use client';
 
-import React, { ReactElement } from 'react'
-import { BodyShort, Table } from '@navikt/ds-react'
-import { TableBody, TableDataCell } from '@navikt/ds-react/Table'
+import React, { ReactElement } from 'react';
 
-import { useKafkaOutbox } from '@hooks/queries/useKafkaOutbox'
+import { BodyShort, Table } from '@navikt/ds-react';
+import { TableBody, TableDataCell } from '@navikt/ds-react/Table';
 
-type PayloadRecord = Record<string, unknown>
+import { useKafkaOutbox } from '@hooks/queries/useKafkaOutbox';
+
+type PayloadRecord = Record<string, unknown>;
 
 function asPayloadRecord(payload: unknown): PayloadRecord | null {
     if (payload && typeof payload === 'object' && !Array.isArray(payload)) {
-        return payload as PayloadRecord
+        return payload as PayloadRecord;
     }
 
-    return null
+    return null;
 }
 
 function hentMetadataFraPayload(payload: unknown): { fnr?: string; fom?: string; tom?: string } {
-    const record = asPayloadRecord(payload)
+    const record = asPayloadRecord(payload);
 
     if (!record) {
-        return {}
+        return {};
     }
 
     const plukkString = (key: string): string | undefined => {
-        const value = record[key]
+        const value = record[key];
 
         if (typeof value === 'string' || typeof value === 'number') {
-            return String(value)
+            return String(value);
         }
 
-        return undefined
-    }
+        return undefined;
+    };
 
     return {
         fnr: plukkString('fnr'),
         fom: plukkString('fom'),
         tom: plukkString('tom'),
-    }
+    };
 }
 
 export function KafkaOutboxTabell(): ReactElement {
-    const { data: entries, isLoading, isError, error } = useKafkaOutbox()
+    const { data: entries, isLoading, isError, error } = useKafkaOutbox();
 
     if (isLoading) {
         return (
             <div className="p-4">
                 <BodyShort>Laster Kafka outbox...</BodyShort>
             </div>
-        )
+        );
     }
 
     if (isError) {
@@ -58,7 +59,7 @@ export function KafkaOutboxTabell(): ReactElement {
                     Feil ved henting av Kafka outbox: {error?.message || 'Ukjent feil'}
                 </BodyShort>
             </div>
-        )
+        );
     }
 
     if (!entries || entries.length === 0) {
@@ -66,10 +67,10 @@ export function KafkaOutboxTabell(): ReactElement {
             <div className="p-4">
                 <BodyShort>Ingen upubliserte Kafka-meldinger funnet.</BodyShort>
             </div>
-        )
+        );
     }
 
-    const sortedEntries = [...entries].sort((a, b) => b.id - a.id)
+    const sortedEntries = [...entries].sort((a, b) => b.id - a.id);
 
     return (
         <div className="p-4">
@@ -87,7 +88,7 @@ export function KafkaOutboxTabell(): ReactElement {
                 </Table.Header>
                 <TableBody>
                     {sortedEntries.map((entry) => {
-                        const { fnr, fom, tom } = hentMetadataFraPayload(entry.payload)
+                        const { fnr, fom, tom } = hentMetadataFraPayload(entry.payload);
 
                         return (
                             <Table.ExpandableRow
@@ -113,10 +114,10 @@ export function KafkaOutboxTabell(): ReactElement {
                                 <TableDataCell className="text-sm">{fom ?? '-'}</TableDataCell>
                                 <TableDataCell className="text-sm">{tom ?? '-'}</TableDataCell>
                             </Table.ExpandableRow>
-                        )
+                        );
                     })}
                 </TableBody>
             </Table>
         </div>
-    )
+    );
 }

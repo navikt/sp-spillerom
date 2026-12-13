@@ -22,7 +22,7 @@ const ordnaerForsikring = [
             },
         ],
     },
-]
+];
 export const yrkesaktivitetKodeverk = {
     kode: 'INNTEKTSKATEGORI',
     navn: 'Type yrkesaktivitet',
@@ -221,4 +221,4 @@ export const yrkesaktivitetKodeverk = {
             navn: 'Arbeidsledig',
         },
     ],
-}
+};

@@ -1,34 +1,35 @@
-import React, { ReactElement, useEffect, useRef } from 'react'
-import { Controller, useFormContext, UseFormGetValues, UseFormSetValue, useWatch } from 'react-hook-form'
-import { BodyShort, HStack, Radio, RadioGroup, Select, Skeleton, VStack } from '@navikt/ds-react'
-import dayjs from 'dayjs'
+import dayjs from 'dayjs';
+import React, { ReactElement, useEffect, useRef } from 'react';
+import { Controller, useFormContext, UseFormGetValues, UseFormSetValue, useWatch } from 'react-hook-form';
 
+import { BodyShort, HStack, Radio, RadioGroup, Select, Skeleton, VStack } from '@navikt/ds-react';
+
+import { useDokumentVisningContext } from '@/app/person/[pseudoId]/dokumentVisningContext';
+import { FetchError } from '@components/saksbilde/FetchError';
+import { PengerField } from '@components/saksbilde/sykepengegrunnlag/form/PengerField';
+import { RefusjonFields } from '@components/saksbilde/sykepengegrunnlag/form/RefusjonFields';
+import { VisAinntekt } from '@components/saksbilde/sykepengegrunnlag/form/VisAinntekt';
+import { InntektRequestFor } from '@components/saksbilde/sykepengegrunnlag/form/defaultValues';
+import { OpenDocumentInSidebarButton } from '@components/sidemenyer/høyremeny/dokumenter/OpenDocumentInSidebarButton';
+import { useAktivBehandling } from '@hooks/queries/useAktivBehandling';
+import { useInntektsmeldinger } from '@hooks/queries/useInntektsmeldinger';
 import {
     ArbeidstakerInntektType,
     arbeidstakerInntektTypeSchema,
     ArbeidstakerSkjønnsfastsettelseÅrsak,
     arbeidstakerSkjønnsfastsettelseÅrsakSchema,
     RefusjonInfo,
-} from '@schemas/inntektRequest'
-import { PengerField } from '@components/saksbilde/sykepengegrunnlag/form/PengerField'
-import { InntektRequestFor } from '@components/saksbilde/sykepengegrunnlag/form/defaultValues'
-import { useInntektsmeldinger } from '@hooks/queries/useInntektsmeldinger'
-import { getFormattedDatetimeString } from '@utils/date-format'
-import { RefusjonFields } from '@components/saksbilde/sykepengegrunnlag/form/RefusjonFields'
-import { useAktivBehandling } from '@hooks/queries/useAktivBehandling'
-import { Inntektsmelding } from '@schemas/inntektsmelding'
-import { VisAinntekt } from '@components/saksbilde/sykepengegrunnlag/form/VisAinntekt'
-import { useDokumentVisningContext } from '@/app/person/[pseudoId]/dokumentVisningContext'
-import { OpenDocumentInSidebarButton } from '@components/sidemenyer/høyremeny/dokumenter/OpenDocumentInSidebarButton'
-import { FetchError } from '@components/saksbilde/FetchError'
+} from '@schemas/inntektRequest';
+import { Inntektsmelding } from '@schemas/inntektsmelding';
+import { getFormattedDatetimeString } from '@utils/date-format';
 
 export function ArbeidstakerInntektFormFields({ yrkesaktivitetId }: { yrkesaktivitetId: string }): ReactElement {
-    const { control, setValue } = useFormContext<InntektRequestFor<'ARBEIDSTAKER'>>()
-    const { hideSelectButtonForAll } = useDokumentVisningContext()
-    const refusjon = useWatch({ control, name: 'data.refusjon' })
-    const valgtType = useWatch({ control, name: 'data.type' })
-    const visRefusjonsFelter = !!refusjon?.[0]?.fom
-    const aktivSaksbehandlingsperiode = useAktivBehandling()
+    const { control, setValue } = useFormContext<InntektRequestFor<'ARBEIDSTAKER'>>();
+    const { hideSelectButtonForAll } = useDokumentVisningContext();
+    const refusjon = useWatch({ control, name: 'data.refusjon' });
+    const valgtType = useWatch({ control, name: 'data.type' });
+    const visRefusjonsFelter = !!refusjon?.[0]?.fom;
+    const aktivSaksbehandlingsperiode = useAktivBehandling();
 
     return (
         <>
@@ -50,22 +51,22 @@ export function ArbeidstakerInntektFormFields({ yrkesaktivitetId }: { yrkesaktiv
                             id="data-type"
                             value={field.value}
                             onChange={(value) => {
-                                const valg = value.currentTarget.value
-                                field.onChange(valg)
+                                const valg = value.currentTarget.value;
+                                field.onChange(valg);
 
                                 if (valg !== 'INNTEKTSMELDING') {
-                                    hideSelectButtonForAll()
+                                    hideSelectButtonForAll();
                                 }
 
                                 if (valg === 'SKJONNSFASTSETTELSE') {
-                                    setValue('data.årsak', arbeidstakerSkjønnsfastsettelseÅrsakSchema.options[0])
+                                    setValue('data.årsak', arbeidstakerSkjønnsfastsettelseÅrsakSchema.options[0]);
                                 }
                                 if (valg === 'INNTEKTSMELDING') {
-                                    setValue('data.inntektsmeldingId', '')
-                                    setValue('data.årsinntekt', 0)
+                                    setValue('data.inntektsmeldingId', '');
+                                    setValue('data.årsinntekt', 0);
                                 }
                                 if (valg === 'SKJONNSFASTSETTELSE') {
-                                    setValue('data.årsinntekt', 0)
+                                    setValue('data.årsinntekt', 0);
                                 }
                             }}
                             error={fieldState.error?.message != undefined}
@@ -110,9 +111,9 @@ export function ArbeidstakerInntektFormFields({ yrkesaktivitetId }: { yrkesaktiv
                         if (value) {
                             setValue('data.refusjon', [
                                 { fom: aktivSaksbehandlingsperiode?.skjæringstidspunkt ?? '', tom: null, beløp: 0 },
-                            ])
+                            ]);
                         } else {
-                            setValue('data.refusjon', undefined)
+                            setValue('data.refusjon', undefined);
                         }
                     }}
                     value={visRefusjonsFelter}
@@ -124,7 +125,7 @@ export function ArbeidstakerInntektFormFields({ yrkesaktivitetId }: { yrkesaktiv
 
             {visRefusjonsFelter && <RefusjonFields />}
         </>
-    )
+    );
 }
 
 const typeLabels: Record<ArbeidstakerInntektType, string> = {
@@ -132,29 +133,29 @@ const typeLabels: Record<ArbeidstakerInntektType, string> = {
     INNTEKTSMELDING: 'Inntektsmelding',
     AINNTEKT: 'A-inntekt',
     SKJONNSFASTSETTELSE: 'Skjønnsfastsatt',
-}
+};
 
 export const arbeidstakerSkjønnsfastsettelseÅrsakLabels: Record<ArbeidstakerSkjønnsfastsettelseÅrsak, string> = {
     AVVIK_25_PROSENT: 'Skjønnsfastsettelse ved mer enn 25 % avvik (§ 8-30 andre ledd)',
     MANGELFULL_RAPPORTERING: 'Skjønnsfastsettelse ved mangelfull eller uriktig rapportering (§ 8-30 tredje ledd)',
     TIDSAVGRENSET: 'Skjønnsfastsettelse ved tidsbegrenset arbeidsforhold under 6 måneder (§ 8-30 fjerde ledd)',
-}
+};
 
 function VelgInntektsmelding({ yrkesaktivitetId }: { yrkesaktivitetId: string }): ReactElement {
-    const { control, setValue, getValues } = useFormContext<InntektRequestFor<'ARBEIDSTAKER'>>()
-    const { data: inntektsmeldinger, isLoading, isError, refetch } = useInntektsmeldinger(yrkesaktivitetId)
-    const { selectDokument } = useDokumentVisningContext()
-    const valgtInntektsmeldingId = useWatch({ control, name: 'data.inntektsmeldingId' })
+    const { control, setValue, getValues } = useFormContext<InntektRequestFor<'ARBEIDSTAKER'>>();
+    const { data: inntektsmeldinger, isLoading, isError, refetch } = useInntektsmeldinger(yrkesaktivitetId);
+    const { selectDokument } = useDokumentVisningContext();
+    const valgtInntektsmeldingId = useWatch({ control, name: 'data.inntektsmeldingId' });
 
-    useSyncInntektsmelding(valgtInntektsmeldingId, setValue, getValues, inntektsmeldinger)
+    useSyncInntektsmelding(valgtInntektsmeldingId, setValue, getValues, inntektsmeldinger);
 
-    if (isLoading) return <VelgInntektsmeldingSkeleton />
+    if (isLoading) return <VelgInntektsmeldingSkeleton />;
 
     if (isError || !inntektsmeldinger) {
-        return <FetchError refetch={refetch} message="Kunne ikke laste inntektsmeldinger." />
+        return <FetchError refetch={refetch} message="Kunne ikke laste inntektsmeldinger." />;
     }
 
-    if (inntektsmeldinger.length === 0) return <BodyShort>Fant ingen inntektsmeldinger å vise.</BodyShort>
+    if (inntektsmeldinger.length === 0) return <BodyShort>Fant ingen inntektsmeldinger å vise.</BodyShort>;
 
     return (
         <Controller
@@ -178,14 +179,14 @@ function VelgInntektsmelding({ yrkesaktivitetId }: { yrkesaktivitetId: string })
                                         id={i === 0 ? 'data-inntektsmeldingId' : undefined}
                                         value={inntektsmelding.inntektsmeldingId}
                                         onChange={(e) => {
-                                            field.onChange(e.target.value)
+                                            field.onChange(e.target.value);
 
-                                            const refusjon = refusjonFra(inntektsmelding)
-                                            const harRefusjon = refusjon.length > 1 || refusjon[0].beløp !== 0
+                                            const refusjon = refusjonFra(inntektsmelding);
+                                            const harRefusjon = refusjon.length > 1 || refusjon[0].beløp !== 0;
 
-                                            setValue('data.årsinntekt', Number(inntektsmelding.beregnetInntekt) * 12)
-                                            setValue('data.refusjon', harRefusjon ? refusjon : undefined)
-                                            selectDokument(e.target.value)
+                                            setValue('data.årsinntekt', Number(inntektsmelding.beregnetInntekt) * 12);
+                                            setValue('data.refusjon', harRefusjon ? refusjon : undefined);
+                                            selectDokument(e.target.value);
                                         }}
                                     >
                                         Mottatt: {getFormattedDatetimeString(inntektsmelding.mottattDato)}
@@ -197,7 +198,7 @@ function VelgInntektsmelding({ yrkesaktivitetId }: { yrkesaktivitetId: string })
                 </RadioGroup>
             )}
         />
-    )
+    );
 }
 
 function VelgInntektsmeldingSkeleton(): ReactElement {
@@ -212,35 +213,35 @@ function VelgInntektsmeldingSkeleton(): ReactElement {
                 <Skeleton width={280} />
             </HStack>
         </VStack>
-    )
+    );
 }
 
 export function refusjonFra(inntektsmelding: Inntektsmelding): RefusjonInfo[] {
-    const { refusjon, endringIRefusjoner: endringer = [], foersteFravaersdag } = inntektsmelding
-    const sortedEndringer = [...endringer].sort((a, b) => dayjs(a.endringsdato).diff(dayjs(b.endringsdato)))
+    const { refusjon, endringIRefusjoner: endringer = [], foersteFravaersdag } = inntektsmelding;
+    const sortedEndringer = [...endringer].sort((a, b) => dayjs(a.endringsdato).diff(dayjs(b.endringsdato)));
 
-    const periods = []
-    let currentFom: string = foersteFravaersdag ?? ''
-    let currentBeløp: number = Number(refusjon?.beloepPrMnd) ?? 0
+    const periods = [];
+    let currentFom: string = foersteFravaersdag ?? '';
+    let currentBeløp: number = Number(refusjon?.beloepPrMnd) ?? 0;
 
     for (let i = 0; i < sortedEndringer.length; i++) {
-        const next = sortedEndringer[i]
+        const next = sortedEndringer[i];
         periods.push({
             fom: currentFom,
             tom: dayjs(next.endringsdato).subtract(1, 'day').format('YYYY-MM-DD'),
             beløp: currentBeløp,
-        })
-        currentFom = next.endringsdato ?? ''
-        currentBeløp = Number(next.beloep) ?? 0
+        });
+        currentFom = next.endringsdato ?? '';
+        currentBeløp = Number(next.beloep) ?? 0;
     }
 
     periods.push({
         fom: currentFom,
         tom: refusjon?.opphoersdato ?? null,
         beløp: currentBeløp,
-    })
+    });
 
-    return periods
+    return periods;
 }
 
 function useSyncInntektsmelding(
@@ -249,44 +250,44 @@ function useSyncInntektsmelding(
     getValues: UseFormGetValues<InntektRequestFor<'ARBEIDSTAKER'>>,
     inntektsmeldinger?: Inntektsmelding[],
 ) {
-    const { dokumentStateMap, syncDokumentStateWithForm } = useDokumentVisningContext()
-    const didRun = useRef(false)
+    const { dokumentStateMap, syncDokumentStateWithForm } = useDokumentVisningContext();
+    const didRun = useRef(false);
 
     // Setter årsinntekt avhengig av persistert valg av inntektsmelding og oppdaterer dokument-state.
     // Skal bare kjøre én gang - etter inntektsmeldinger er fetchet
     useEffect(() => {
-        if (!inntektsmeldinger || didRun.current) return
+        if (!inntektsmeldinger || didRun.current) return;
 
-        didRun.current = true
+        didRun.current = true;
 
         syncDokumentStateWithForm(
             inntektsmeldinger.map((m) => m.inntektsmeldingId),
             valgtId,
-        )
+        );
 
-        const valgt = inntektsmeldinger.find((im) => im.inntektsmeldingId === valgtId)
+        const valgt = inntektsmeldinger.find((im) => im.inntektsmeldingId === valgtId);
         if (valgt) {
-            setValue('data.årsinntekt', Number(valgt.beregnetInntekt) * 12)
+            setValue('data.årsinntekt', Number(valgt.beregnetInntekt) * 12);
         }
-    }, [inntektsmeldinger, valgtId, syncDokumentStateWithForm, setValue])
+    }, [inntektsmeldinger, valgtId, syncDokumentStateWithForm, setValue]);
 
     // Oppdaterer state i form når inntektsmelding velges fra dokumentvisningen
     useEffect(() => {
-        const selectedId = Object.keys(dokumentStateMap).find((key) => dokumentStateMap[key].isSelected)
+        const selectedId = Object.keys(dokumentStateMap).find((key) => dokumentStateMap[key].isSelected);
 
         if (!inntektsmeldinger || !selectedId || getValues('data.inntektsmeldingId') === selectedId) {
-            return
+            return;
         }
 
-        const valgt = inntektsmeldinger.find((im) => im.inntektsmeldingId === selectedId)
+        const valgt = inntektsmeldinger.find((im) => im.inntektsmeldingId === selectedId);
 
-        if (!valgt) return
+        if (!valgt) return;
 
-        const refusjon = refusjonFra(valgt)
-        const harRefusjon = refusjon.length > 1 || refusjon[0].beløp !== 0
+        const refusjon = refusjonFra(valgt);
+        const harRefusjon = refusjon.length > 1 || refusjon[0].beløp !== 0;
 
-        setValue('data.inntektsmeldingId', valgt.inntektsmeldingId)
-        setValue('data.årsinntekt', Number(valgt.beregnetInntekt) * 12)
-        setValue('data.refusjon', harRefusjon ? refusjon : undefined)
-    }, [dokumentStateMap, inntektsmeldinger, setValue, getValues])
+        setValue('data.inntektsmeldingId', valgt.inntektsmeldingId);
+        setValue('data.årsinntekt', Number(valgt.beregnetInntekt) * 12);
+        setValue('data.refusjon', harRefusjon ? refusjon : undefined);
+    }, [dokumentStateMap, inntektsmeldinger, setValue, getValues]);
 }

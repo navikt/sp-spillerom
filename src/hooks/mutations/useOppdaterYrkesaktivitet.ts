@@ -1,52 +1,54 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-
-import { putNoContent } from '@utils/fetch'
-import { Dagoversikt } from '@/schemas/dagoversikt'
-import { Perioder } from '@/schemas/yrkesaktivitet'
-import { YrkesaktivitetKategorisering, yrkesaktivitetKategoriseringSchema } from '@schemas/yrkesaktivitetKategorisering'
-import { invaliderYrkesaktivitetRelaterteQueries, invaliderBehandlingHistorikk } from '@utils/queryInvalidation'
-import { useRouteParams } from '@hooks/useRouteParams'
+import { Dagoversikt } from '@/schemas/dagoversikt';
+import { Perioder } from '@/schemas/yrkesaktivitet';
+import { useRouteParams } from '@hooks/useRouteParams';
+import {
+    YrkesaktivitetKategorisering,
+    yrkesaktivitetKategoriseringSchema,
+} from '@schemas/yrkesaktivitetKategorisering';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { putNoContent } from '@utils/fetch';
+import { invaliderYrkesaktivitetRelaterteQueries, invaliderBehandlingHistorikk } from '@utils/queryInvalidation';
 
 type KategoriseringMutationProps = {
-    yrkesaktivitetId: string
-    kategorisering: YrkesaktivitetKategorisering
-}
+    yrkesaktivitetId: string;
+    kategorisering: YrkesaktivitetKategorisering;
+};
 
 type OppdaterDagerMutationProps = {
-    yrkesaktivitetId: string
-    dager: Dagoversikt // Kun dagene som skal oppdateres
-    notat: string
-}
+    yrkesaktivitetId: string;
+    dager: Dagoversikt; // Kun dagene som skal oppdateres
+    notat: string;
+};
 
 type OppdaterPerioderMutationProps = {
-    yrkesaktivitetId: string
-    perioder: Perioder | null
-}
+    yrkesaktivitetId: string;
+    perioder: Perioder | null;
+};
 
 export function useOppdaterYrkesaktivitetKategorisering() {
-    const { pseudoId, behandlingId } = useRouteParams()
-    const queryClient = useQueryClient()
+    const { pseudoId, behandlingId } = useRouteParams();
+    const queryClient = useQueryClient();
 
     return useMutation<void, Error, KategoriseringMutationProps>({
         mutationFn: async ({ yrkesaktivitetId, kategorisering }) => {
             // Valider kategorisering mot schema før sending
-            const validertKategorisering = yrkesaktivitetKategoriseringSchema.parse(kategorisering)
+            const validertKategorisering = yrkesaktivitetKategoriseringSchema.parse(kategorisering);
             return await putNoContent(
                 `/api/bakrommet/v1/${pseudoId}/behandlinger/${behandlingId}/yrkesaktivitet/${yrkesaktivitetId}/kategorisering`,
                 validertKategorisering,
-            )
+            );
         },
         onSuccess: () => {
-            invaliderYrkesaktivitetRelaterteQueries(queryClient, pseudoId, behandlingId)
+            invaliderYrkesaktivitetRelaterteQueries(queryClient, pseudoId, behandlingId);
             // Invalider historikk siden kategorisering endring kan legge til ny historikkinnslag
-            invaliderBehandlingHistorikk(queryClient, pseudoId, behandlingId)
+            invaliderBehandlingHistorikk(queryClient, pseudoId, behandlingId);
         },
-    })
+    });
 }
 
 export function useOppdaterYrkesaktivitetDagoversikt() {
-    const { pseudoId, behandlingId } = useRouteParams()
-    const queryClient = useQueryClient()
+    const { pseudoId, behandlingId } = useRouteParams();
+    const queryClient = useQueryClient();
 
     return useMutation<void, Error, OppdaterDagerMutationProps>({
         mutationFn: async ({ yrkesaktivitetId, dager, notat }) => {
@@ -54,27 +56,27 @@ export function useOppdaterYrkesaktivitetDagoversikt() {
             return await putNoContent(
                 `/api/bakrommet/v1/${pseudoId}/behandlinger/${behandlingId}/yrkesaktivitet/${yrkesaktivitetId}/dagoversikt`,
                 { dager, notat },
-            )
+            );
         },
         onSuccess: () => {
-            invaliderYrkesaktivitetRelaterteQueries(queryClient, pseudoId, behandlingId)
+            invaliderYrkesaktivitetRelaterteQueries(queryClient, pseudoId, behandlingId);
         },
-    })
+    });
 }
 
 export function useOppdaterYrkesaktivitetPerioder() {
-    const { pseudoId, behandlingId } = useRouteParams()
-    const queryClient = useQueryClient()
+    const { pseudoId, behandlingId } = useRouteParams();
+    const queryClient = useQueryClient();
 
     return useMutation<void, Error, OppdaterPerioderMutationProps>({
         mutationFn: async ({ yrkesaktivitetId, perioder }) => {
             return await putNoContent(
                 `/api/bakrommet/v1/${pseudoId}/behandlinger/${behandlingId}/yrkesaktivitet/${yrkesaktivitetId}/perioder`,
                 perioder,
-            )
+            );
         },
         onSuccess: () => {
-            invaliderYrkesaktivitetRelaterteQueries(queryClient, pseudoId, behandlingId)
+            invaliderYrkesaktivitetRelaterteQueries(queryClient, pseudoId, behandlingId);
         },
-    })
+    });
 }

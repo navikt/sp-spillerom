@@ -1,49 +1,49 @@
-import { useParams } from 'next/navigation'
+import { useParams } from 'next/navigation';
 
 export interface PersonRouteParams {
-    pseudoId: string
+    pseudoId: string;
 }
 
 export interface PersonBehandlingRouteParams extends PersonRouteParams {
-    behandlingId: string
+    behandlingId: string;
 }
 
 export interface PersonBehandlingTilkommenInntektRouteParams extends PersonBehandlingRouteParams {
-    tilkommenId: string
+    tilkommenId: string;
 }
 
 export interface PersonSoknadRouteParams extends PersonRouteParams {
-    soknadId: string
+    soknadId: string;
 }
 
 export function useRouteParams(): PersonBehandlingRouteParams {
-    const params = useParams()
+    const params = useParams();
     return {
         pseudoId: params.pseudoId as string,
         behandlingId: params.behandlingId as string,
-    }
+    };
 }
 
 export function usePersonRouteParams(): PersonRouteParams {
-    const params = useParams()
+    const params = useParams();
     return {
         pseudoId: params.pseudoId as string,
-    }
+    };
 }
 
 export function usePersonBehandlingTilkommenInntektRouteParams(): PersonBehandlingTilkommenInntektRouteParams {
-    const params = useParams()
+    const params = useParams();
     return {
         pseudoId: params.pseudoId as string,
         behandlingId: params.behandlingId as string,
         tilkommenId: params.tilkommenId as string,
-    }
+    };
 }
 
 export function usePersonSoknadRouteParams(): PersonSoknadRouteParams {
-    const params = useParams()
+    const params = useParams();
     return {
         pseudoId: params.pseudoId as string,
         soknadId: params.soknadId as string,
-    }
+    };
 }

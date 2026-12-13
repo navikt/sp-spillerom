@@ -1,19 +1,20 @@
-'use client'
+'use client';
 
-import React, { ReactElement } from 'react'
-import { ExternalLinkIcon } from '@navikt/aksel-icons'
-import { ActionMenuItem } from '@navikt/ds-react/ActionMenu'
+import React, { ReactElement } from 'react';
 
-import { useGlobalHandlers } from '@components/tastatursnarveier/useGlobalHandlers'
-import { keyCodeLabel, modifierLabels, shortcutMetadata } from '@components/tastatursnarveier/shortcutMetadata'
+import { ExternalLinkIcon } from '@navikt/aksel-icons';
+import { ActionMenuItem } from '@navikt/ds-react/ActionMenu';
+
+import { keyCodeLabel, modifierLabels, shortcutMetadata } from '@components/tastatursnarveier/shortcutMetadata';
+import { useGlobalHandlers } from '@components/tastatursnarveier/useGlobalHandlers';
 
 export function SystemMenyLinks(): ReactElement[] {
-    const { externalLinks } = useGlobalHandlers()
+    const { externalLinks } = useGlobalHandlers();
 
     return shortcutMetadata
         .filter((meta) => meta.id in externalLinks)
         .map((meta) => {
-            const { id, key, modifier, externalLinkTekst } = meta
+            const { id, key, modifier, externalLinkTekst } = meta;
             return (
                 <ActionMenuItem
                     key={id}
@@ -23,6 +24,6 @@ export function SystemMenyLinks(): ReactElement[] {
                 >
                     {externalLinkTekst}
                 </ActionMenuItem>
-            )
-        })
+            );
+        });
 }

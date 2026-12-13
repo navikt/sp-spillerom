@@ -1,25 +1,25 @@
-'use client'
+'use client';
 
-import React, { PropsWithChildren, ReactElement, useState } from 'react'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import isSameOrAfter from 'dayjs/plugin/isSameOrAfter'
-import isSameOrBefore from 'dayjs/plugin/isSameOrBefore'
-import isBetween from 'dayjs/plugin/isBetween'
-import customParseFormat from 'dayjs/plugin/customParseFormat'
-import 'dayjs/locale/nb'
-import dayjs from 'dayjs'
+import dayjs from 'dayjs';
+import customParseFormat from 'dayjs/plugin/customParseFormat';
+import isBetween from 'dayjs/plugin/isBetween';
+import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
+import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
+import React, { PropsWithChildren, ReactElement, useState } from 'react';
+import 'dayjs/locale/nb';
 
-import { ThemeProvider } from '@components/ThemeProvider'
-import { ShortcutProvider } from '@components/tastatursnarveier/context'
-import { ToastProvider } from '@components/ToastProvider'
-import { MockSessionProvider } from '@components/providers/MockSessionProvider'
-import { AnonymizationProvider } from '@components/anonymization/context'
+import { ThemeProvider } from '@components/ThemeProvider';
+import { ToastProvider } from '@components/ToastProvider';
+import { AnonymizationProvider } from '@components/anonymization/context';
+import { MockSessionProvider } from '@components/providers/MockSessionProvider';
+import { ShortcutProvider } from '@components/tastatursnarveier/context';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-dayjs.extend(isSameOrAfter)
-dayjs.extend(isSameOrBefore)
-dayjs.extend(isBetween)
-dayjs.extend(customParseFormat)
-dayjs.locale('nb')
+dayjs.extend(isSameOrAfter);
+dayjs.extend(isSameOrBefore);
+dayjs.extend(isBetween);
+dayjs.extend(customParseFormat);
+dayjs.locale('nb');
 
 export function Providers({ children }: PropsWithChildren): ReactElement {
     const [queryClient] = useState(
@@ -36,7 +36,7 @@ export function Providers({ children }: PropsWithChildren): ReactElement {
                     },
                 },
             }),
-    )
+    );
 
     return (
         <ThemeProvider>
@@ -50,5 +50,5 @@ export function Providers({ children }: PropsWithChildren): ReactElement {
                 </QueryClientProvider>
             </AnonymizationProvider>
         </ThemeProvider>
-    )
+    );
 }

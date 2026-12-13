@@ -1,13 +1,13 @@
-import { useQuery } from '@tanstack/react-query'
-import { z } from 'zod/v4'
+import { z } from 'zod/v4';
 
-import { fetchAndParse } from '@utils/fetch'
-import { queryKeys } from '@utils/queryKeys'
-import { useRouteParams } from '@hooks/useRouteParams'
-import { Validering, valideringSchema } from '@schemas/validering'
+import { useRouteParams } from '@hooks/useRouteParams';
+import { Validering, valideringSchema } from '@schemas/validering';
+import { useQuery } from '@tanstack/react-query';
+import { fetchAndParse } from '@utils/fetch';
+import { queryKeys } from '@utils/queryKeys';
 
 export function useValideringer(sluttvalidering: boolean) {
-    const { pseudoId, behandlingId } = useRouteParams()
+    const { pseudoId, behandlingId } = useRouteParams();
 
     return useQuery<Validering[], Error>({
         queryKey: queryKeys.valideringer(pseudoId, behandlingId, sluttvalidering),
@@ -17,5 +17,5 @@ export function useValideringer(sluttvalidering: boolean) {
                 z.array(valideringSchema),
             ),
         enabled: Boolean(pseudoId && behandlingId),
-    })
+    });
 }

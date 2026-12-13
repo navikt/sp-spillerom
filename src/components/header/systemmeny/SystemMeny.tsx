@@ -1,10 +1,11 @@
-import { ReactElement } from 'react'
-import { ActionMenu, Tooltip } from '@navikt/ds-react'
-import { MenuGridIcon } from '@navikt/aksel-icons'
-import { InternalHeaderButton } from '@navikt/ds-react/InternalHeader'
-import { ActionMenuContent, ActionMenuGroup, ActionMenuTrigger } from '@navikt/ds-react/ActionMenu'
+import { ReactElement } from 'react';
 
-import { SystemMenyLinks } from '@components/header/systemmeny/SystemMenyLinks'
+import { MenuGridIcon } from '@navikt/aksel-icons';
+import { ActionMenu, Tooltip } from '@navikt/ds-react';
+import { ActionMenuContent, ActionMenuGroup, ActionMenuTrigger } from '@navikt/ds-react/ActionMenu';
+import { InternalHeaderButton } from '@navikt/ds-react/InternalHeader';
+
+import { SystemMenyLinks } from '@components/header/systemmeny/SystemMenyLinks';
 
 export function SystemMeny(): ReactElement {
     return (
@@ -22,5 +23,5 @@ export function SystemMeny(): ReactElement {
                 </ActionMenuGroup>
             </ActionMenuContent>
         </ActionMenu>
-    )
+    );
 }

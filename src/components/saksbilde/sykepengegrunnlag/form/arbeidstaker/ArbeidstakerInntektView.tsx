@@ -1,34 +1,35 @@
-import React, { Fragment, ReactElement } from 'react'
-import { Bleed, BodyShort, Box, HGrid, HStack, Table, VStack } from '@navikt/ds-react'
-import { TableBody, TableDataCell, TableHeader, TableHeaderCell, TableRow } from '@navikt/ds-react/Table'
+import React, { Fragment, ReactElement } from 'react';
 
-import { formaterBeløpKroner } from '@schemas/pengerUtils'
-import { InntektRequestFor } from '@components/saksbilde/sykepengegrunnlag/form/defaultValues'
+import { Bleed, BodyShort, Box, HGrid, HStack, Table, VStack } from '@navikt/ds-react';
+import { TableBody, TableDataCell, TableHeader, TableHeaderCell, TableRow } from '@navikt/ds-react/Table';
+
+import { InntektsmeldingKildeTag, InntektTag, SaksbehandlerKildeTag } from '@components/ikoner/kilde/kildeTags';
+import { AinntektInntektDataView } from '@components/saksbilde/sykepengegrunnlag/form/ainntekt/AinntektInntektDataView';
 import {
     arbeidstakerSkjønnsfastsettelseÅrsakLabels,
     refusjonFra,
-} from '@components/saksbilde/sykepengegrunnlag/form/arbeidstaker/ArbeidstakerInntektFormFields'
+} from '@components/saksbilde/sykepengegrunnlag/form/arbeidstaker/ArbeidstakerInntektFormFields';
+import { InntektRequestFor } from '@components/saksbilde/sykepengegrunnlag/form/defaultValues';
+import { OpenDocumentInSidebarButton } from '@components/sidemenyer/høyremeny/dokumenter/OpenDocumentInSidebarButton';
+import { InntektData } from '@schemas/inntektData';
 import {
     ArbeidstakerInntektType,
     ArbeidstakerSkjønnsfastsettelseÅrsak,
     InntektRequest,
     RefusjonInfo,
-} from '@schemas/inntektRequest'
-import { InntektData } from '@schemas/inntektData'
-import { notNull } from '@utils/tsUtils'
-import { getFormattedDateString, getFormattedDatetimeString } from '@utils/date-format'
-import { InntektsmeldingKildeTag, InntektTag, SaksbehandlerKildeTag } from '@components/ikoner/kilde/kildeTags'
-import { AinntektInntektDataView } from '@components/saksbilde/sykepengegrunnlag/form/ainntekt/AinntektInntektDataView'
-import { Inntektsmelding } from '@schemas/inntektsmelding'
-import { OpenDocumentInSidebarButton } from '@components/sidemenyer/høyremeny/dokumenter/OpenDocumentInSidebarButton'
+} from '@schemas/inntektRequest';
+import { Inntektsmelding } from '@schemas/inntektsmelding';
+import { formaterBeløpKroner } from '@schemas/pengerUtils';
+import { getFormattedDateString, getFormattedDatetimeString } from '@utils/date-format';
+import { notNull } from '@utils/tsUtils';
 
 type ArbeidstakerInntektViewProps = {
-    inntektRequest?: InntektRequestFor<'ARBEIDSTAKER'>
-    inntektData?: InntektData | null
-}
+    inntektRequest?: InntektRequestFor<'ARBEIDSTAKER'>;
+    inntektData?: InntektData | null;
+};
 
 export function ArbeidstakerInntektView({ inntektRequest, inntektData }: ArbeidstakerInntektViewProps): ReactElement {
-    const inntektRequestData = inntektRequest?.data
+    const inntektRequestData = inntektRequest?.data;
 
     if (!inntektRequestData) {
         return (
@@ -36,13 +37,13 @@ export function ArbeidstakerInntektView({ inntektRequest, inntektData }: Arbeids
                 <BodyShort weight="semibold">Årsinntekt</BodyShort>
                 <BodyShort className="text-right">-</BodyShort>
             </VStack>
-        )
+        );
     }
 
     const { type, årsinntekt, årsak, refusjon, begrunnelse, inntektsmelding } = normalize(
         inntektRequestData,
         inntektData,
-    )
+    );
 
     return (
         <>
@@ -128,7 +129,7 @@ export function ArbeidstakerInntektView({ inntektRequest, inntektData }: Arbeids
                 </VStack>
             )}
         </>
-    )
+    );
 }
 
 function normalize(data: InntektRequest['data'], inntektData?: InntektData | null) {
@@ -146,23 +147,23 @@ function normalize(data: InntektRequest['data'], inntektData?: InntektData | nul
         årsak: 'årsak' in data ? (data.årsak as ArbeidstakerSkjønnsfastsettelseÅrsak) : undefined,
         refusjon: 'refusjon' in data ? data.refusjon : undefined,
         begrunnelse: 'begrunnelse' in data ? data.begrunnelse : undefined,
-    }
+    };
 }
 
 function resolveKildeTag(refusjon: RefusjonInfo, index: number, inntektsmelding?: Inntektsmelding): ReactElement {
-    if (!inntektsmelding) return <SaksbehandlerKildeTag />
+    if (!inntektsmelding) return <SaksbehandlerKildeTag />;
 
-    const refusjonFraInntektsmelding = refusjonFra(inntektsmelding)
+    const refusjonFraInntektsmelding = refusjonFra(inntektsmelding);
 
-    const periodeFraIM = refusjonFraInntektsmelding[index]
+    const periodeFraIM = refusjonFraInntektsmelding[index];
 
     const same =
         periodeFraIM &&
         refusjon.beløp === periodeFraIM.beløp &&
         refusjon.fom === periodeFraIM.fom &&
-        refusjon.tom === periodeFraIM.tom
+        refusjon.tom === periodeFraIM.tom;
 
-    return same ? <InntektsmeldingKildeTag /> : <SaksbehandlerKildeTag />
+    return same ? <InntektsmeldingKildeTag /> : <SaksbehandlerKildeTag />;
 }
 
 function InntektsmeldingVisning({ inntektsmelding }: { inntektsmelding: Inntektsmelding }): ReactElement {
@@ -193,5 +194,5 @@ function InntektsmeldingVisning({ inntektsmelding }: { inntektsmelding: Inntekts
             <BodyShort size="small">Organisasjonsnummer:</BodyShort>
             <BodyShort size="small">{inntektsmelding.virksomhetsnummer}</BodyShort>
         </HGrid>
-    )
+    );
 }

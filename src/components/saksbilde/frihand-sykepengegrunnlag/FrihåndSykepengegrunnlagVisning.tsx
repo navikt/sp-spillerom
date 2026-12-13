@@ -1,28 +1,29 @@
-import React, { ReactElement } from 'react'
-import { Bleed, BodyLong, BodyShort, Box, HStack, VStack } from '@navikt/ds-react'
+import React, { ReactElement } from 'react';
 
-import { FrihåndSykepengegrunnlag } from '@schemas/sykepengegrunnlag'
-import { formaterBeløpKroner } from '@schemas/pengerUtils'
-import { getFormattedNorwegianLongDate } from '@utils/date-format'
-import { useBeregningsregler } from '@hooks/queries/useBeregningsregler'
+import { Bleed, BodyLong, BodyShort, Box, HStack, VStack } from '@navikt/ds-react';
+
+import { useBeregningsregler } from '@hooks/queries/useBeregningsregler';
+import { formaterBeløpKroner } from '@schemas/pengerUtils';
+import { FrihåndSykepengegrunnlag } from '@schemas/sykepengegrunnlag';
+import { getFormattedNorwegianLongDate } from '@utils/date-format';
 
 interface FrihåndSykepengegrunnlagVisningProps {
-    sykepengegrunnlag: FrihåndSykepengegrunnlag
+    sykepengegrunnlag: FrihåndSykepengegrunnlag;
 }
 
 export function FrihåndSykepengegrunnlagVisning({
     sykepengegrunnlag,
 }: FrihåndSykepengegrunnlagVisningProps): ReactElement {
-    const { data: beregningsregler } = useBeregningsregler()
+    const { data: beregningsregler } = useBeregningsregler();
 
     // Finn beskrivelser for beregningskodene
     const beregningskoderMedBeskrivelse = sykepengegrunnlag.beregningskoder.map((kode) => {
-        const regel = beregningsregler?.find((r) => r.kode === kode)
+        const regel = beregningsregler?.find((r) => r.kode === kode);
         return {
             kode,
             beskrivelse: regel?.beskrivelse || kode,
-        }
-    })
+        };
+    });
 
     return (
         <VStack gap="space-24" className="p-8">
@@ -76,5 +77,5 @@ export function FrihåndSykepengegrunnlagVisning({
                 {getFormattedNorwegianLongDate(sykepengegrunnlag.grunnbeløpVirkningstidspunkt)})
             </BodyLong>
         </VStack>
-    )
+    );
 }

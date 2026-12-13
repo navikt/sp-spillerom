@@ -1,4 +1,4 @@
-import { Bruker } from '@/schemas/bruker'
+import { Bruker } from '@/schemas/bruker';
 
 export const predefinerteBrukere: Bruker[] = [
     {
@@ -25,4 +25,4 @@ export const predefinerteBrukere: Bruker[] = [
         preferredUsername: 'kai.kombinator@nav.no',
         roller: ['SAKSBEHANDLER', 'BESLUTTER'],
     },
-]
+];

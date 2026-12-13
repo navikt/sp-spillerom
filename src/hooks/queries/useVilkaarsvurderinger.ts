@@ -1,14 +1,14 @@
-import { useQuery } from '@tanstack/react-query'
-import { z } from 'zod/v4'
+import { z } from 'zod/v4';
 
-import { fetchAndParse } from '@utils/fetch'
-import { ProblemDetailsError } from '@/utils/ProblemDetailsError'
-import { Vilkaarsvurdering, vilkaarsvurderingSchema } from '@/schemas/vilkaarsvurdering'
-import { queryKeys } from '@utils/queryKeys'
-import { useRouteParams } from '@hooks/useRouteParams'
+import { Vilkaarsvurdering, vilkaarsvurderingSchema } from '@/schemas/vilkaarsvurdering';
+import { ProblemDetailsError } from '@/utils/ProblemDetailsError';
+import { useRouteParams } from '@hooks/useRouteParams';
+import { useQuery } from '@tanstack/react-query';
+import { fetchAndParse } from '@utils/fetch';
+import { queryKeys } from '@utils/queryKeys';
 
 export function useVilkaarsvurderinger() {
-    const { pseudoId, behandlingId } = useRouteParams()
+    const { pseudoId, behandlingId } = useRouteParams();
 
     return useQuery<Vilkaarsvurdering[], ProblemDetailsError>({
         queryKey: queryKeys.vilkaarsvurderinger(pseudoId, behandlingId),
@@ -18,5 +18,5 @@ export function useVilkaarsvurderinger() {
                 z.array(vilkaarsvurderingSchema),
             ),
         enabled: !!pseudoId && !!behandlingId,
-    })
+    });
 }

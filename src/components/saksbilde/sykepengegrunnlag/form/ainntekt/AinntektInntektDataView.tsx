@@ -1,17 +1,18 @@
-import React, { ReactElement } from 'react'
-import { Bleed, BodyShort, Box, HStack, Table, VStack } from '@navikt/ds-react'
-import { TableBody, TableDataCell, TableHeader, TableHeaderCell, TableRow } from '@navikt/ds-react/Table'
-import { capitalize } from 'remeda'
+import React, { ReactElement } from 'react';
+import { capitalize } from 'remeda';
 
-import { ArbeidstakerAinntekt, FrilanserAinntekt } from '@schemas/inntektData'
-import { formaterBeløpKroner } from '@schemas/pengerUtils'
-import { InntektTag } from '@components/ikoner/kilde/kildeTags'
-import { getFormattedMonthYear } from '@utils/date-format'
+import { Bleed, BodyShort, Box, HStack, Table, VStack } from '@navikt/ds-react';
+import { TableBody, TableDataCell, TableHeader, TableHeaderCell, TableRow } from '@navikt/ds-react/Table';
+
+import { InntektTag } from '@components/ikoner/kilde/kildeTags';
+import { ArbeidstakerAinntekt, FrilanserAinntekt } from '@schemas/inntektData';
+import { formaterBeløpKroner } from '@schemas/pengerUtils';
+import { getFormattedMonthYear } from '@utils/date-format';
 
 export function AinntektInntektDataView({
     inntektData,
 }: {
-    inntektData: FrilanserAinntekt | ArbeidstakerAinntekt
+    inntektData: FrilanserAinntekt | ArbeidstakerAinntekt;
 }): ReactElement {
     return (
         <VStack>
@@ -55,12 +56,12 @@ export function AinntektInntektDataView({
                 </Box>
             </Bleed>
         </VStack>
-    )
+    );
 }
 
 function gjennomsnitt(inntektData: FrilanserAinntekt | ArbeidstakerAinntekt) {
-    const values = Object.values(inntektData.kildedata)
-    if (values.length === 0) return 0
-    const sum = values.reduce((acc, val) => acc + val, 0)
-    return sum / values.length
+    const values = Object.values(inntektData.kildedata);
+    if (values.length === 0) return 0;
+    const sum = values.reduce((acc, val) => acc + val, 0);
+    return sum / values.length;
 }

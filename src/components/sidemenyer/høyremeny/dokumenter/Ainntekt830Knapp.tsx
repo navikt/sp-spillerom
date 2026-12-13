@@ -1,26 +1,27 @@
-'use client'
+'use client';
 
-import { ReactElement } from 'react'
-import { Button } from '@navikt/ds-react'
-import { DownloadIcon } from '@navikt/aksel-icons'
+import { ReactElement } from 'react';
 
-import { useHentAinntektDokument830 } from '@/hooks/mutations/useHentAinntektDokument'
-import { useDokumenter } from '@/hooks/queries/useDokumenter'
-import { useKanSaksbehandles } from '@hooks/queries/useKanSaksbehandles'
+import { DownloadIcon } from '@navikt/aksel-icons';
+import { Button } from '@navikt/ds-react';
+
+import { useHentAinntektDokument830 } from '@/hooks/mutations/useHentAinntektDokument';
+import { useDokumenter } from '@/hooks/queries/useDokumenter';
+import { useKanSaksbehandles } from '@hooks/queries/useKanSaksbehandles';
 
 export function Ainntekt830Knapp(): ReactElement | null {
-    const hentAinntektDokument = useHentAinntektDokument830()
-    const { data: dokumenter } = useDokumenter()
-    const kanSaksbehandles = useKanSaksbehandles()
+    const hentAinntektDokument = useHentAinntektDokument830();
+    const { data: dokumenter } = useDokumenter();
+    const kanSaksbehandles = useKanSaksbehandles();
 
     // Only show button if user has saksbehandler role
     if (!kanSaksbehandles) {
-        return null
+        return null;
     }
     // Skjul knappen hvis det allerede finnes et ainntekt-dokument
-    const harAinntektDokument = dokumenter?.some((dokument) => dokument.dokumentType === 'ainntekt830')
+    const harAinntektDokument = dokumenter?.some((dokument) => dokument.dokumentType === 'ainntekt830');
     if (harAinntektDokument) {
-        return null
+        return null;
     }
 
     return (
@@ -29,7 +30,7 @@ export function Ainntekt830Knapp(): ReactElement | null {
                 variant="tertiary"
                 size="small"
                 onClick={() => {
-                    hentAinntektDokument.mutate()
+                    hentAinntektDokument.mutate();
                 }}
                 loading={hentAinntektDokument.isPending}
                 aria-label="Last ned A-inntekt 8-30 som dokument"
@@ -38,5 +39,5 @@ export function Ainntekt830Knapp(): ReactElement | null {
                 A-inntekt 8-30
             </Button>
         </div>
-    )
+    );
 }

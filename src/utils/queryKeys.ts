@@ -81,9 +81,9 @@ export const queryKeys = {
     kanSaksbehandles: (personId: string, behandlingId: string) => ['kanSaksbehandles', personId, behandlingId] as const,
 
     erBeslutter: () => ['erBeslutter'] as const,
-} as const
+} as const;
 
 /**
  * Type for alle query keys
  */
-export type QueryKey = ReturnType<(typeof queryKeys)[keyof typeof queryKeys]>
+export type QueryKey = ReturnType<(typeof queryKeys)[keyof typeof queryKeys]>;

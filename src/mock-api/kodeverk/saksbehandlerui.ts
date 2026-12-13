@@ -1,4 +1,4 @@
-import { type HovedspørsmålArray } from '@schemas/saksbehandlergrensesnitt'
+import { type HovedspørsmålArray } from '@schemas/saksbehandlergrensesnitt';
 
 export const saksbehandlerUi: HovedspørsmålArray = [
     {
@@ -1043,4 +1043,4 @@ export const saksbehandlerUi: HovedspørsmålArray = [
         sistEndretAv: 'Redacted Redactesen',
         sistEndretDato: '2025-12-16T08:57:40.254Z',
     },
-]
+];

@@ -1,43 +1,44 @@
-'use client'
+'use client';
 
-import { BodyShort, Button, Heading, HStack, Table, Tabs, VStack } from '@navikt/ds-react'
-import { Dispatch, ReactElement, SetStateAction, useState } from 'react'
-import { useRouter } from 'next/navigation'
-import { TabsList, TabsPanel, TabsTab } from '@navikt/ds-react/Tabs'
-import { FilterIcon, MinusIcon, PlusIcon } from '@navikt/aksel-icons'
-import { motion } from 'motion/react'
-import { TableBody, TableDataCell, TableHeader, TableHeaderCell, TableRow } from '@navikt/ds-react/Table'
+import { motion } from 'motion/react';
+import { useRouter } from 'next/navigation';
+import { Dispatch, ReactElement, SetStateAction, useState } from 'react';
 
-import { useAlleBehandlinger } from '@hooks/queries/useBehandlinger'
-import { Behandling } from '@schemas/behandling'
-import { getFormattedDateString, getFormattedDatetimeString } from '@/utils/date-format'
-import { getTestSafeTransition } from '@utils/tsUtils'
-import { AnimatePresenceWrapper } from '@components/AnimatePresenceWrapper'
-import { useBrukerinfo } from '@hooks/queries/useBrukerinfo'
-import { Bruker } from '@schemas/bruker'
-import { Filter, filterList, FilterStatus, filtrer } from '@components/oppgaveliste/filter'
-import { OppgavelisteSkeleton } from '@components/oppgaveliste/OppgavelisteSkeleton'
-import { FetchError } from '@components/saksbilde/FetchError'
-import { StatusTag } from '@components/statustag/StatusTag'
-import { usePersonsøk } from '@hooks/mutations/usePersonsøk'
+import { FilterIcon, MinusIcon, PlusIcon } from '@navikt/aksel-icons';
+import { BodyShort, Button, Heading, HStack, Table, Tabs, VStack } from '@navikt/ds-react';
+import { TableBody, TableDataCell, TableHeader, TableHeaderCell, TableRow } from '@navikt/ds-react/Table';
+import { TabsList, TabsPanel, TabsTab } from '@navikt/ds-react/Tabs';
 
-type SakerTabs = 'ALLE' | 'MINE' | 'BEHANDLET'
+import { getFormattedDateString, getFormattedDatetimeString } from '@/utils/date-format';
+import { AnimatePresenceWrapper } from '@components/AnimatePresenceWrapper';
+import { OppgavelisteSkeleton } from '@components/oppgaveliste/OppgavelisteSkeleton';
+import { Filter, filterList, FilterStatus, filtrer } from '@components/oppgaveliste/filter';
+import { FetchError } from '@components/saksbilde/FetchError';
+import { StatusTag } from '@components/statustag/StatusTag';
+import { usePersonsøk } from '@hooks/mutations/usePersonsøk';
+import { useAlleBehandlinger } from '@hooks/queries/useBehandlinger';
+import { useBrukerinfo } from '@hooks/queries/useBrukerinfo';
+import { Behandling } from '@schemas/behandling';
+import { Bruker } from '@schemas/bruker';
+import { getTestSafeTransition } from '@utils/tsUtils';
+
+type SakerTabs = 'ALLE' | 'MINE' | 'BEHANDLET';
 
 export function Oppgaveliste(): ReactElement {
-    const [filters, setFilters] = useState<Filter[]>(filterList)
-    const [showFilters, setShowFilters] = useState<boolean>(false)
-    const [activeTab, setActiveTab] = useState<SakerTabs>('ALLE')
-    const { data: behandlinger = [], isLoading, error, refetch } = useAlleBehandlinger()
-    const { data: aktivBruker } = useBrukerinfo()
+    const [filters, setFilters] = useState<Filter[]>(filterList);
+    const [showFilters, setShowFilters] = useState<boolean>(false);
+    const [activeTab, setActiveTab] = useState<SakerTabs>('ALLE');
+    const { data: behandlinger = [], isLoading, error, refetch } = useAlleBehandlinger();
+    const { data: aktivBruker } = useBrukerinfo();
 
-    const { mine, behandlet, alle } = splitPerioderForTabs(behandlinger, aktivBruker)
+    const { mine, behandlet, alle } = splitPerioderForTabs(behandlinger, aktivBruker);
 
     const handleTabChange = (value: string) => {
-        setActiveTab(value as SakerTabs)
-    }
+        setActiveTab(value as SakerTabs);
+    };
 
     if (isLoading) {
-        return <OppgavelisteSkeleton />
+        return <OppgavelisteSkeleton />;
     }
 
     if (error) {
@@ -45,7 +46,7 @@ export function Oppgaveliste(): ReactElement {
             <div className="p-8">
                 <FetchError refetch={refetch} message="Kunne ikke laste oppgaveliste" />
             </div>
-        )
+        );
     }
 
     return (
@@ -104,7 +105,7 @@ export function Oppgaveliste(): ReactElement {
                 </Tabs>
             </HStack>
         </>
-    )
+    );
 }
 
 function splitPerioderForTabs(saksbehandlingsperioder: Behandling[], aktivBruker?: Bruker) {
@@ -114,35 +115,35 @@ function splitPerioderForTabs(saksbehandlingsperioder: Behandling[], aktivBruker
                 (periode.status === 'TIL_BESLUTNING' && periode.beslutterNavIdent === aktivBruker?.navIdent) ||
                 periode.opprettetAvNavIdent === aktivBruker?.navIdent
             ) {
-                acc.mine.push(periode)
+                acc.mine.push(periode);
             }
             if (periode.status === 'GODKJENT') {
-                acc.behandlet.push(periode)
+                acc.behandlet.push(periode);
             }
-            acc.alle.push(periode)
-            return acc
+            acc.alle.push(periode);
+            return acc;
         },
         {
             mine: [] as Behandling[],
             behandlet: [] as Behandling[],
             alle: [] as Behandling[],
         },
-    )
+    );
 }
 
 function FilterRow({
     filter,
     setFilters,
 }: {
-    filter: Filter
-    setFilters: Dispatch<SetStateAction<Filter[]>>
+    filter: Filter;
+    setFilters: Dispatch<SetStateAction<Filter[]>>;
 }): ReactElement {
     const setStatus = (status: FilterStatus) =>
         setFilters((prev) =>
             prev.map((f) =>
                 f.key === filter.key ? { ...f, status: f.status === status ? FilterStatus.OFF : status } : f,
             ),
-        )
+        );
 
     return (
         <HStack className="w-60 border-b border-b-ax-border-neutral-subtle pb-4" justify="space-between" wrap={false}>
@@ -162,21 +163,21 @@ function FilterRow({
                 />
             </HStack>
         </HStack>
-    )
+    );
 }
 
 function OppgaveTabell({ perioder }: { perioder: Behandling[] }): ReactElement {
-    const router = useRouter()
-    const personsøk = usePersonsøk()
+    const router = useRouter();
+    const personsøk = usePersonsøk();
 
     const handleRadKlikk = (periode: Behandling) => {
         personsøk.mutate({
             request: { ident: periode.naturligIdent },
             callback: (dd) => {
-                router.push(`/person/${dd.personId}/${periode.id}`)
+                router.push(`/person/${dd.personId}/${periode.id}`);
             },
-        })
-    }
+        });
+    };
 
     return (
         <Table zebraStripes>
@@ -209,5 +210,5 @@ function OppgaveTabell({ perioder }: { perioder: Behandling[] }): ReactElement {
                 ))}
             </TableBody>
         </Table>
-    )
+    );
 }

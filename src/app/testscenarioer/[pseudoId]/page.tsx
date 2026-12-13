@@ -1,31 +1,32 @@
-'use client'
+'use client';
 
-import { ReactElement, useEffect } from 'react'
-import { useRouter } from 'next/navigation'
-import { Heading, BodyShort } from '@navikt/ds-react'
+import { useRouter } from 'next/navigation';
+import { ReactElement, useEffect } from 'react';
 
-import { erDevLokalEllerDemo } from '@/env'
-import { useScenarioer } from '@/hooks/queries/useScenarioer'
-import { TestscenarioDetaljer } from '@/components/testdata/TestscenarioDetaljer'
-import { usePersonRouteParams } from '@hooks/useRouteParams'
+import { Heading, BodyShort } from '@navikt/ds-react';
+
+import { TestscenarioDetaljer } from '@/components/testdata/TestscenarioDetaljer';
+import { erDevLokalEllerDemo } from '@/env';
+import { useScenarioer } from '@/hooks/queries/useScenarioer';
+import { usePersonRouteParams } from '@hooks/useRouteParams';
 
 export default function TestscenarioDetaljerPage(): ReactElement {
-    const router = useRouter()
-    const { pseudoId } = usePersonRouteParams()
-    const { data: scenarioer, isLoading, isError } = useScenarioer()
+    const router = useRouter();
+    const { pseudoId } = usePersonRouteParams();
+    const { data: scenarioer, isLoading, isError } = useScenarioer();
 
     useEffect(() => {
         if (!erDevLokalEllerDemo) {
-            router.push('/404')
+            router.push('/404');
         }
-    }, [router])
+    }, [router]);
 
     if (!erDevLokalEllerDemo) {
         return (
             <section className="flex-auto p-8">
                 <div>Side ikke tilgjengelig</div>
             </section>
-        )
+        );
     }
 
     if (isLoading) {
@@ -33,7 +34,7 @@ export default function TestscenarioDetaljerPage(): ReactElement {
             <section className="flex-auto p-8">
                 <div>Laster...</div>
             </section>
-        )
+        );
     }
 
     if (isError || !scenarioer) {
@@ -41,10 +42,10 @@ export default function TestscenarioDetaljerPage(): ReactElement {
             <section className="flex-auto p-8">
                 <div>Kunne ikke laste scenarier</div>
             </section>
-        )
+        );
     }
 
-    const scenario = scenarioer.find((s) => s.testperson.spilleromId === pseudoId)
+    const scenario = scenarioer.find((s) => s.testperson.spilleromId === pseudoId);
     //debugger
     if (!scenario) {
         return (
@@ -54,12 +55,12 @@ export default function TestscenarioDetaljerPage(): ReactElement {
                 </Heading>
                 <BodyShort>Fant ikke scenario for pseudoId: {pseudoId}</BodyShort>
             </section>
-        )
+        );
     }
 
     return (
         <section className="flex-auto p-8">
             <TestscenarioDetaljer scenario={scenario} />
         </section>
-    )
+    );
 }

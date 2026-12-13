@@ -1,18 +1,18 @@
 export function raise(error: Error | string): never {
     if (typeof error === 'string') {
-        throw new Error(error)
+        throw new Error(error);
     } else {
-        throw error
+        throw error;
     }
 }
 
 export function notNull<T>(value: T): value is NonNullable<T> {
-    return value != null
+    return value != null;
 }
 
 export type Nullable<T> = {
-    [P in keyof T]: T[P] | null
-}
+    [P in keyof T]: T[P] | null;
+};
 
 /**
  * Sjekker om vi kjører i Playwright test-miljø
@@ -24,7 +24,7 @@ export function erPlaywrightTest(): boolean {
         (window.navigator?.userAgent?.includes('Playwright') ||
             process.env.NODE_ENV === 'test' ||
             process.env.PLAYWRIGHT_TEST === 'true')
-    )
+    );
 }
 
 /**
@@ -33,7 +33,7 @@ export function erPlaywrightTest(): boolean {
  */
 export function getTestSafeTransition(defaultTransition: { duration: number; [key: string]: unknown }) {
     if (erPlaywrightTest()) {
-        return { ...defaultTransition, duration: 0 }
+        return { ...defaultTransition, duration: 0 };
     }
-    return defaultTransition
+    return defaultTransition;
 }

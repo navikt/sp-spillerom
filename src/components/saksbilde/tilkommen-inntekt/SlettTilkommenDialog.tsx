@@ -1,40 +1,41 @@
-import { z } from 'zod/v4'
-import { Dispatch, ReactElement, SetStateAction, useRef } from 'react'
-import { Controller, FormProvider, useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { BodyShort, Button, Dialog, Textarea, VStack } from '@navikt/ds-react'
+import { Dispatch, ReactElement, SetStateAction, useRef } from 'react';
+import { Controller, FormProvider, useForm } from 'react-hook-form';
+import { z } from 'zod/v4';
 
-import { TilkommenInntektResponse } from '@schemas/tilkommenInntekt'
-import { useSlettTilkommenInntekt } from '@hooks/mutations/useSlettTilkommenInntekt'
-import { getFormattedDateString } from '@utils/date-format'
+import { BodyShort, Button, Dialog, Textarea, VStack } from '@navikt/ds-react';
+
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useSlettTilkommenInntekt } from '@hooks/mutations/useSlettTilkommenInntekt';
+import { TilkommenInntektResponse } from '@schemas/tilkommenInntekt';
+import { getFormattedDateString } from '@utils/date-format';
 
 interface SlettTilkommenDialogProps {
-    open: boolean
-    setOpen: Dispatch<SetStateAction<boolean>>
-    tilkommenInntekt: TilkommenInntektResponse
+    open: boolean;
+    setOpen: Dispatch<SetStateAction<boolean>>;
+    tilkommenInntekt: TilkommenInntektResponse;
 }
 
 export function SlettTilkommenDialog({ open, setOpen, tilkommenInntekt }: SlettTilkommenDialogProps): ReactElement {
-    const textareaRef = useRef<HTMLTextAreaElement>(null)
-    const mutation = useSlettTilkommenInntekt()
+    const textareaRef = useRef<HTMLTextAreaElement>(null);
+    const mutation = useSlettTilkommenInntekt();
     const form = useForm<SlettTilkommenInntektSchema>({
         resolver: zodResolver(slettTilkommenInntektSchema),
         defaultValues: {
             tilkommenInntektId: tilkommenInntekt.id,
             begrunnelse: '',
         },
-    })
+    });
 
     async function onSubmit(values: SlettTilkommenInntektSchema) {
         // TODO: Begrunnelsen sendes ikke med til bakrommet sånn det er nå - se useSlettTilkommenInntekt
         await mutation.mutateAsync(values, {
             onSuccess: () => {
-                setOpen(false)
+                setOpen(false);
             },
-        })
+        });
     }
 
-    const periodeTekst = `${getFormattedDateString(tilkommenInntekt.fom)} - ${getFormattedDateString(tilkommenInntekt.tom)}`
+    const periodeTekst = `${getFormattedDateString(tilkommenInntekt.fom)} - ${getFormattedDateString(tilkommenInntekt.tom)}`;
 
     return (
         <Dialog open={open} onOpenChange={setOpen} aria-label="Slett tilkommen inntekt-periode">
@@ -83,11 +84,11 @@ export function SlettTilkommenDialog({ open, setOpen, tilkommenInntekt }: SlettT
                 </Dialog.Footer>
             </Dialog.Popup>
         </Dialog>
-    )
+    );
 }
 
 const slettTilkommenInntektSchema = z.object({
     tilkommenInntektId: z.string(),
     begrunnelse: z.string(),
-})
-type SlettTilkommenInntektSchema = z.infer<typeof slettTilkommenInntektSchema>
+});
+type SlettTilkommenInntektSchema = z.infer<typeof slettTilkommenInntektSchema>;

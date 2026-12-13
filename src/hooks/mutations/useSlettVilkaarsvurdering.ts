@@ -1,27 +1,26 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-
-import { deleteNoContent } from '@utils/fetch'
-import { ProblemDetailsError } from '@utils/ProblemDetailsError'
-import { invaliderVilkaarsvurderinger } from '@utils/queryInvalidation'
-import { useRouteParams } from '@hooks/useRouteParams'
+import { useRouteParams } from '@hooks/useRouteParams';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { ProblemDetailsError } from '@utils/ProblemDetailsError';
+import { deleteNoContent } from '@utils/fetch';
+import { invaliderVilkaarsvurderinger } from '@utils/queryInvalidation';
 
 type MutationProps = {
-    kode: string
-}
+    kode: string;
+};
 
 export function useSlettVilkaarsvurdering() {
-    const { pseudoId, behandlingId } = useRouteParams()
-    const queryClient = useQueryClient()
+    const { pseudoId, behandlingId } = useRouteParams();
+    const queryClient = useQueryClient();
 
     return useMutation<void, ProblemDetailsError, MutationProps>({
         mutationFn: async ({ kode }) => {
             return await deleteNoContent(
                 `/api/bakrommet/v1/${pseudoId}/behandlinger/${behandlingId}/vilkaarsvurdering/${kode}`,
-            )
+            );
         },
         onSuccess: () => {
             // Invalidate both v1 and v2 cache keys
-            invaliderVilkaarsvurderinger(queryClient, pseudoId, behandlingId)
+            invaliderVilkaarsvurderinger(queryClient, pseudoId, behandlingId);
         },
-    })
+    });
 }

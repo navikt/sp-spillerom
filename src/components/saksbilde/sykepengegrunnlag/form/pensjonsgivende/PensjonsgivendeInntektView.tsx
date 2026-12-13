@@ -1,12 +1,13 @@
-import React, { ReactElement } from 'react'
-import { BodyShort, HelpText, HStack, Label, Table } from '@navikt/ds-react'
+import React, { ReactElement } from 'react';
 
-import { InaktivPensjonsgivende, SelvstendigNæringsdrivendePensjonsgivende } from '@schemas/inntektData'
-import { formaterBeløpKroner } from '@schemas/pengerUtils'
+import { BodyShort, HelpText, HStack, Label, Table } from '@navikt/ds-react';
+
+import { InaktivPensjonsgivende, SelvstendigNæringsdrivendePensjonsgivende } from '@schemas/inntektData';
+import { formaterBeløpKroner } from '@schemas/pengerUtils';
 
 type PensjonsgivendeInntektViewProps = {
-    inntektData: InaktivPensjonsgivende | SelvstendigNæringsdrivendePensjonsgivende
-}
+    inntektData: InaktivPensjonsgivende | SelvstendigNæringsdrivendePensjonsgivende;
+};
 
 export function PensjonsgivendeInntektView({ inntektData }: PensjonsgivendeInntektViewProps): ReactElement {
     return (
@@ -85,5 +86,5 @@ export function PensjonsgivendeInntektView({ inntektData }: PensjonsgivendeInnte
                 <BodyShort className="text-sm">{formaterBeløpKroner(inntektData.omregnetÅrsinntekt)}</BodyShort>
             </HStack>
         </>
-    )
+    );
 }

@@ -1,22 +1,21 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-
-import { Bruker, brukerSchema } from '@/schemas/bruker'
-import { postAndParse } from '@utils/fetch'
+import { Bruker, brukerSchema } from '@/schemas/bruker';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { postAndParse } from '@utils/fetch';
 
 interface OppdaterBrukerRequest {
-    navIdent: string
+    navIdent: string;
 }
 
 export function useOppdaterBrukerRoller() {
-    const queryClient = useQueryClient()
+    const queryClient = useQueryClient();
 
     return useMutation<Bruker, Error, OppdaterBrukerRequest>({
         mutationFn: async (request: OppdaterBrukerRequest) => {
-            return postAndParse('/api/bakrommet/v1/demo/bruker', brukerSchema, request)
+            return postAndParse('/api/bakrommet/v1/demo/bruker', brukerSchema, request);
         },
         onSuccess: () => {
             // Invalider aktiv bruker query slik at ny bruker hentes
-            queryClient.invalidateQueries({ queryKey: ['brukerinfo'] })
+            queryClient.invalidateQueries({ queryKey: ['brukerinfo'] });
         },
-    })
+    });
 }

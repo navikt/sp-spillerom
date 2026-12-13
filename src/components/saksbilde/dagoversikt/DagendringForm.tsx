@@ -1,15 +1,16 @@
-import { ReactElement } from 'react'
-import { z } from 'zod/v4'
-import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { Button, Checkbox, CheckboxGroup, Heading, HStack, Select, Textarea, TextField } from '@navikt/ds-react'
+import { ReactElement } from 'react';
+import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form';
+import { z } from 'zod/v4';
 
-import { useOppdaterYrkesaktivitetDagoversikt } from '@hooks/mutations/useOppdaterYrkesaktivitet'
-import { andreYtelserBegrunnelseSchema, Dag, Dagtype, dagtypeSchema } from '@schemas/dagoversikt'
-import { Yrkesaktivitet } from '@schemas/yrkesaktivitet'
-import { useTilgjengeligeAvslagsdager } from '@components/saksbilde/vilkårsvurdering/useTilgjengeligeAvslagsdager'
+import { Button, Checkbox, CheckboxGroup, Heading, HStack, Select, Textarea, TextField } from '@navikt/ds-react';
 
-export type DagendringSchema = z.infer<typeof dagendringSchema>
+import { useTilgjengeligeAvslagsdager } from '@components/saksbilde/vilkårsvurdering/useTilgjengeligeAvslagsdager';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useOppdaterYrkesaktivitetDagoversikt } from '@hooks/mutations/useOppdaterYrkesaktivitet';
+import { andreYtelserBegrunnelseSchema, Dag, Dagtype, dagtypeSchema } from '@schemas/dagoversikt';
+import { Yrkesaktivitet } from '@schemas/yrkesaktivitet';
+
+export type DagendringSchema = z.infer<typeof dagendringSchema>;
 export const dagendringSchema = z
     .object({
         dagtype: dagtypeSchema,
@@ -23,27 +24,27 @@ export const dagendringSchema = z
         (data) => {
             // Hvis dagtype er 'Avslått', må enten avslåttBegrunnelse eller avslåttBegrunnelser være satt med minst ett element
             if (data.dagtype === 'Avslått') {
-                const harAvslåttBegrunnelse = data.avslåttBegrunnelse && data.avslåttBegrunnelse.length > 0
-                const harAvslåttBegrunnelser = data.avslåttBegrunnelser && data.avslåttBegrunnelser.length > 0
-                return harAvslåttBegrunnelse || harAvslåttBegrunnelser
+                const harAvslåttBegrunnelse = data.avslåttBegrunnelse && data.avslåttBegrunnelse.length > 0;
+                const harAvslåttBegrunnelser = data.avslåttBegrunnelser && data.avslåttBegrunnelser.length > 0;
+                return harAvslåttBegrunnelse || harAvslåttBegrunnelser;
             }
-            return true
+            return true;
         },
         {
             message: 'Du må velge minst én avslagsbegrunnelse',
             path: ['avslåttBegrunnelser'],
         },
-    )
+    );
 
 type DagendringFormProps = {
-    aktivtInntektsForhold?: Yrkesaktivitet
-    valgteDataer: Set<string>
-    lukkForm: () => void
-}
+    aktivtInntektsForhold?: Yrkesaktivitet;
+    valgteDataer: Set<string>;
+    lukkForm: () => void;
+};
 
 export function DagendringForm({ aktivtInntektsForhold, valgteDataer, lukkForm }: DagendringFormProps): ReactElement {
-    const mutation = useOppdaterYrkesaktivitetDagoversikt()
-    const tilgjengeligeAvslagsdager = useTilgjengeligeAvslagsdager()
+    const mutation = useOppdaterYrkesaktivitetDagoversikt();
+    const tilgjengeligeAvslagsdager = useTilgjengeligeAvslagsdager();
     const form = useForm<DagendringSchema>({
         resolver: zodResolver(dagendringSchema),
         defaultValues: {
@@ -54,18 +55,18 @@ export function DagendringForm({ aktivtInntektsForhold, valgteDataer, lukkForm }
             avslåttBegrunnelse: tilgjengeligeAvslagsdager.length === 1 ? tilgjengeligeAvslagsdager[0]?.kode || '' : '',
             avslåttBegrunnelser: [],
         },
-    })
+    });
 
     async function onSubmit(values: DagendringSchema) {
-        if (!aktivtInntektsForhold || valgteDataer.size === 0) return
+        if (!aktivtInntektsForhold || valgteDataer.size === 0) return;
 
-        const { dagtype, grad, notat, andreYtelserType, avslåttBegrunnelse, avslåttBegrunnelser } = values
+        const { dagtype, grad, notat, andreYtelserType, avslåttBegrunnelse, avslåttBegrunnelser } = values;
 
-        const oppdaterteDager: Dag[] = []
+        const oppdaterteDager: Dag[] = [];
 
         // Opprett kun de dagene som skal oppdateres
         valgteDataer.forEach((dato) => {
-            const eksisterendeDag = aktivtInntektsForhold.dagoversikt?.find((d) => d.dato === dato)
+            const eksisterendeDag = aktivtInntektsForhold.dagoversikt?.find((d) => d.dato === dato);
             if (eksisterendeDag) {
                 oppdaterteDager.push({
                     ...eksisterendeDag,
@@ -79,18 +80,18 @@ export function DagendringForm({ aktivtInntektsForhold, valgteDataer, lukkForm }
                                 : avslåttBegrunnelser || []
                             : undefined,
                     kilde: 'Saksbehandler',
-                })
+                });
             }
-        })
+        });
 
         await mutation.mutateAsync(
             { yrkesaktivitetId: aktivtInntektsForhold.id, dager: oppdaterteDager, notat },
             { onSuccess: () => lukkForm() },
-        )
+        );
     }
 
-    const nyGrad = useWatch({ control: form.control, name: 'grad' })
-    const nyDagtype = useWatch({ control: form.control, name: 'dagtype' })
+    const nyGrad = useWatch({ control: form.control, name: 'grad' });
+    const nyDagtype = useWatch({ control: form.control, name: 'dagtype' });
 
     return (
         <FormProvider {...form}>
@@ -112,17 +113,17 @@ export function DagendringForm({ aktivtInntektsForhold, valgteDataer, lukkForm }
                                 value={field.value}
                                 error={fieldState.error?.message}
                                 onChange={(val) => {
-                                    const valgtDagtype = val.target.value as Dagtype
+                                    const valgtDagtype = val.target.value as Dagtype;
 
-                                    field.onChange(valgtDagtype)
+                                    field.onChange(valgtDagtype);
 
                                     // Sett grad til standardverdi når man velger dagtype som støtter grad
                                     if (valgtDagtype === 'Syk' || valgtDagtype === 'SykNav') {
                                         if (!nyGrad) {
-                                            form.setValue('grad', '100')
+                                            form.setValue('grad', '100');
                                         }
                                     } else {
-                                        form.setValue('grad', '')
+                                        form.setValue('grad', '');
                                     }
                                 }}
                             >
@@ -252,5 +253,5 @@ export function DagendringForm({ aktivtInntektsForhold, valgteDataer, lukkForm }
                 </HStack>
             </form>
         </FormProvider>
-    )
+    );
 }

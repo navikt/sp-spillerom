@@ -1,4 +1,4 @@
-import { z } from 'zod/v4'
+import { z } from 'zod/v4';
 
 // TypeArbeidstaker
 export const typeArbeidstakerSchema = z.discriminatedUnion('type', [
@@ -21,16 +21,16 @@ export const typeArbeidstakerSchema = z.discriminatedUnion('type', [
         type: z.literal('PRIVAT_ARBEIDSGIVER'),
         arbeidsgiverFnr: z.string(),
     }),
-])
+]);
 
-export const frilanserForsikringSchema = z.enum(['FORSIKRING_100_PROSENT_FRA_FØRSTE_SYKEDAG', 'INGEN_FORSIKRING'])
+export const frilanserForsikringSchema = z.enum(['FORSIKRING_100_PROSENT_FRA_FØRSTE_SYKEDAG', 'INGEN_FORSIKRING']);
 
 export const selvstendigForsikringSchema = z.enum([
     'FORSIKRING_80_PROSENT_FRA_FØRSTE_SYKEDAG',
     'FORSIKRING_100_PROSENT_FRA_17_SYKEDAG',
     'FORSIKRING_100_PROSENT_FRA_FØRSTE_SYKEDAG',
     'INGEN_FORSIKRING',
-])
+]);
 
 // TypeSelvstendigNæringsdrivende
 export const typeSelvstendigNæringsdrivendeSchema = z.discriminatedUnion('type', [
@@ -54,7 +54,7 @@ export const typeSelvstendigNæringsdrivendeSchema = z.discriminatedUnion('type'
         type: z.literal('REINDRIFT'),
         forsikring: selvstendigForsikringSchema,
     }),
-])
+]);
 
 // YrkesaktivitetKategorisering
 export const yrkesaktivitetKategoriseringSchema = z.discriminatedUnion('inntektskategori', [
@@ -82,13 +82,13 @@ export const yrkesaktivitetKategoriseringSchema = z.discriminatedUnion('inntekts
         inntektskategori: z.literal('ARBEIDSLEDIG'),
         sykmeldt: z.literal(true),
     }),
-])
+]);
 
-export type YrkesaktivitetKategorisering = z.infer<typeof yrkesaktivitetKategoriseringSchema>
-export type TypeArbeidstaker = z.infer<typeof typeArbeidstakerSchema>
-export type FrilanserForsikring = z.infer<typeof frilanserForsikringSchema>
-export type SelvstendigForsikring = z.infer<typeof selvstendigForsikringSchema>
-export type TypeSelvstendigNæringsdrivende = z.infer<typeof typeSelvstendigNæringsdrivendeSchema>
+export type YrkesaktivitetKategorisering = z.infer<typeof yrkesaktivitetKategoriseringSchema>;
+export type TypeArbeidstaker = z.infer<typeof typeArbeidstakerSchema>;
+export type FrilanserForsikring = z.infer<typeof frilanserForsikringSchema>;
+export type SelvstendigForsikring = z.infer<typeof selvstendigForsikringSchema>;
+export type TypeSelvstendigNæringsdrivende = z.infer<typeof typeSelvstendigNæringsdrivendeSchema>;
 
 /**
  * Henter orgnummer fra YrkesaktivitetKategorisering hvis det finnes
@@ -96,16 +96,16 @@ export type TypeSelvstendigNæringsdrivende = z.infer<typeof typeSelvstendigNær
  */
 export function maybeOrgnummer(kategorisering: YrkesaktivitetKategorisering): string | null {
     if (kategorisering.inntektskategori === 'ARBEIDSTAKER') {
-        const type = kategorisering.typeArbeidstaker
+        const type = kategorisering.typeArbeidstaker;
         if (type.type === 'ORDINÆR' || type.type === 'MARITIM' || type.type === 'FISKER') {
-            return type.orgnummer
+            return type.orgnummer;
         }
-        return null
+        return null;
     }
     if (kategorisering.inntektskategori === 'FRILANSER') {
-        return kategorisering.orgnummer
+        return kategorisering.orgnummer;
     }
-    return null
+    return null;
 }
 
 /**
@@ -114,9 +114,9 @@ export function maybeOrgnummer(kategorisering: YrkesaktivitetKategorisering): st
  * Tilsvarer orgnummer() i Kotlin
  */
 export function orgnummer(kategorisering: YrkesaktivitetKategorisering): string {
-    const maybe = maybeOrgnummer(kategorisering)
+    const maybe = maybeOrgnummer(kategorisering);
     if (maybe === null) {
-        throw new Error(`YrkesaktivitetKategorisering har ikke orgnummer. ${kategorisering.inntektskategori}`)
+        throw new Error(`YrkesaktivitetKategorisering har ikke orgnummer. ${kategorisering.inntektskategori}`);
     }
-    return maybe
+    return maybe;
 }

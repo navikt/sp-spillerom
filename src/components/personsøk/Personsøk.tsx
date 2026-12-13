@@ -1,36 +1,37 @@
-'use client'
+'use client';
 
-import React, { ReactElement } from 'react'
-import { Search } from '@navikt/ds-react'
-import { Controller, FormProvider, useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useRouter } from 'next/navigation'
+import { useRouter } from 'next/navigation';
+import React, { ReactElement } from 'react';
+import { Controller, FormProvider, useForm } from 'react-hook-form';
 
-import { usePersonsøk } from '@hooks/mutations/usePersonsøk'
-import { PersonsøkSchema, personsøkSchema } from '@/schemas/personsøk'
+import { Search } from '@navikt/ds-react';
+
+import { PersonsøkSchema, personsøkSchema } from '@/schemas/personsøk';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { usePersonsøk } from '@hooks/mutations/usePersonsøk';
 
 export function Personsøk(): ReactElement {
-    const router = useRouter()
-    const mutation = usePersonsøk()
+    const router = useRouter();
+    const mutation = usePersonsøk();
     const form = useForm<PersonsøkSchema>({
         resolver: zodResolver(personsøkSchema),
         defaultValues: {
             ident: '',
         },
-    })
+    });
 
     async function onSubmit(values: PersonsøkSchema) {
         mutation.mutate({
             request: { ident: values.ident },
             callback: (personId) => router.push(`/person/${personId.personId}`),
-        })
+        });
     }
 
     function error() {
         if (mutation.isError) {
-            return mutation.error.problem?.title || 'Det oppstod en feil'
+            return mutation.error.problem?.title || 'Det oppstod en feil';
         }
-        return undefined
+        return undefined;
     }
 
     return (
@@ -59,5 +60,5 @@ export function Personsøk(): ReactElement {
                 />
             </form>
         </FormProvider>
-    )
+    );
 }

@@ -1,9 +1,9 @@
 export function formaterArbeidssituasjon(arbeidssituasjon: string | null | undefined): string {
     if (!arbeidssituasjon) {
-        return ''
+        return '';
     }
     if (arbeidssituasjon === 'SELVSTENDIG_NARINGSDRIVENDE') {
-        return 'Selvstendig næringsdrivende'
+        return 'Selvstendig næringsdrivende';
     }
 
     // Konverterer arbeidssituasjon fra UPPERCASE til camelCase
@@ -12,9 +12,9 @@ export function formaterArbeidssituasjon(arbeidssituasjon: string | null | undef
         .split('_')
         .map((word, index) => {
             if (index === 0) {
-                return word.charAt(0).toUpperCase() + word.slice(1)
+                return word.charAt(0).toUpperCase() + word.slice(1);
             }
-            return word.charAt(0).toUpperCase() + word.slice(1)
+            return word.charAt(0).toUpperCase() + word.slice(1);
         })
-        .join(' ')
+        .join(' ');
 }

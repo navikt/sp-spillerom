@@ -13,11 +13,10 @@ runs:
     - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: 24
-        registry-url: "https://npm.pkg.github.com"
+        registry-url: 'https://npm.pkg.github.com'
         cache: 'pnpm'
-        scope: "@navikt"
+        scope: '@navikt'
     - shell: bash
-      run:        
-        pnpm install --frozen-lockfile
+      run: pnpm install --frozen-lockfile
       env:
         NODE_AUTH_TOKEN: ${{ inputs.AUTH_TOKEN }}

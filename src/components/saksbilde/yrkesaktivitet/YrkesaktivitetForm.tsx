@@ -1,4 +1,5 @@
-import React, { Fragment, ReactElement, useState } from 'react'
+import React, { Fragment, ReactElement, useState } from 'react';
+
 import {
     Button,
     Checkbox,
@@ -11,52 +12,52 @@ import {
     Select,
     TextField,
     VStack,
-} from '@navikt/ds-react'
-import { ErrorSummaryItem } from '@navikt/ds-react/ErrorSummary'
+} from '@navikt/ds-react';
+import { ErrorSummaryItem } from '@navikt/ds-react/ErrorSummary';
 
-import { yrkesaktivitetKodeverk } from '@components/saksbilde/yrkesaktivitet/YrkesaktivitetKodeverk'
-import { useOpprettYrkesaktivitet } from '@hooks/mutations/useOpprettYrkesaktivitet'
-import { useYrkesaktivitet } from '@hooks/queries/useYrkesaktivitet'
-import { useKanSaksbehandles } from '@hooks/queries/useKanSaksbehandles'
-import { YrkesaktivitetKategorisering } from '@/schemas/yrkesaktivitetKategorisering'
-import { fromMap, toMap } from '@/utils/yrkesaktivitetKategoriseringMapper'
+import { YrkesaktivitetKategorisering } from '@/schemas/yrkesaktivitetKategorisering';
+import { fromMap, toMap } from '@/utils/yrkesaktivitetKategoriseringMapper';
+import { yrkesaktivitetKodeverk } from '@components/saksbilde/yrkesaktivitet/YrkesaktivitetKodeverk';
+import { useOpprettYrkesaktivitet } from '@hooks/mutations/useOpprettYrkesaktivitet';
+import { useKanSaksbehandles } from '@hooks/queries/useKanSaksbehandles';
+import { useYrkesaktivitet } from '@hooks/queries/useYrkesaktivitet';
 
 interface KodeverkAlternativ {
-    kode: string
-    navn: string
-    underspørsmål?: KodeverkSpørsmål[]
+    kode: string;
+    navn: string;
+    underspørsmål?: KodeverkSpørsmål[];
 }
 
 interface KodeverkSpørsmål {
-    kode: string
-    navn: string
-    variant: 'CHECKBOX' | 'RADIO' | 'TEXTFIELD'
-    alternativer: KodeverkAlternativ[]
+    kode: string;
+    navn: string;
+    variant: 'CHECKBOX' | 'RADIO' | 'TEXTFIELD';
+    alternativer: KodeverkAlternativ[];
 }
 
 interface RåKodeverkAlternativ {
-    kode: string
-    navn: string
-    underspørsmål?: RåKodeverkSpørsmål[]
+    kode: string;
+    navn: string;
+    underspørsmål?: RåKodeverkSpørsmål[];
 }
 
 interface RåKodeverkSpørsmål {
-    kode: string
-    navn: string
-    variant: string
-    alternativer?: RåKodeverkAlternativ[]
-    underspørsmål?: RåKodeverkSpørsmål[]
+    kode: string;
+    navn: string;
+    variant: string;
+    alternativer?: RåKodeverkAlternativ[];
+    underspørsmål?: RåKodeverkSpørsmål[];
 }
 
 interface InntektsforholdFormProps {
-    closeForm: () => void
-    disabled?: boolean
-    initialValues?: YrkesaktivitetKategorisering
-    title?: string
-    onSubmit?: (kategorisering: YrkesaktivitetKategorisering) => void
-    isLoading?: boolean
-    avbrytLabel?: string
-    lagreLabel?: string
+    closeForm: () => void;
+    disabled?: boolean;
+    initialValues?: YrkesaktivitetKategorisering;
+    title?: string;
+    onSubmit?: (kategorisering: YrkesaktivitetKategorisering) => void;
+    isLoading?: boolean;
+    avbrytLabel?: string;
+    lagreLabel?: string;
 }
 
 export default function YrkesaktivitetForm({
@@ -70,11 +71,11 @@ export default function YrkesaktivitetForm({
     lagreLabel = 'Opprett',
 }: InntektsforholdFormProps): ReactElement {
     // Konverter initialValues til Record-format for bruk i form
-    const initialRecordValues = initialValues ? toMap(initialValues) : {}
-    const [selectedValues, setSelectedValues] = useState<Record<string, string | string[]>>(initialRecordValues)
-    const mutation = useOpprettYrkesaktivitet()
-    const { data: existingInntektsforhold = [] } = useYrkesaktivitet()
-    const kansaksbehandles = useKanSaksbehandles()
+    const initialRecordValues = initialValues ? toMap(initialValues) : {};
+    const [selectedValues, setSelectedValues] = useState<Record<string, string | string[]>>(initialRecordValues);
+    const mutation = useOpprettYrkesaktivitet();
+    const { data: existingInntektsforhold = [] } = useYrkesaktivitet();
+    const kansaksbehandles = useKanSaksbehandles();
 
     // Sjekk om det allerede finnes et yrkesaktivitet med SELVSTENDIG_NÆRINGSDRIVENDE
     const hasExistingSelvstendigNæringsdrivende = existingInntektsforhold.some((forhold) => {
@@ -83,23 +84,23 @@ export default function YrkesaktivitetForm({
             initialValues?.inntektskategori === 'SELVSTENDIG_NÆRINGSDRIVENDE' &&
             forhold.kategorisering.inntektskategori === 'SELVSTENDIG_NÆRINGSDRIVENDE'
         ) {
-            return false
+            return false;
         }
-        return forhold.kategorisering.inntektskategori === 'SELVSTENDIG_NÆRINGSDRIVENDE'
-    })
+        return forhold.kategorisering.inntektskategori === 'SELVSTENDIG_NÆRINGSDRIVENDE';
+    });
 
     // Filtrer bort SELVSTENDIG_NÆRINGSDRIVENDE hvis det allerede finnes
     const availableAlternatives = yrkesaktivitetKodeverk.alternativer.filter(
         (alt) => !(alt.kode === 'SELVSTENDIG_NÆRINGSDRIVENDE' && hasExistingSelvstendigNæringsdrivende),
-    )
+    );
 
     const handleSelectChange = (kode: string, value: string) => {
-        if (disabled) return
+        if (disabled) return;
 
         let newValues = {
             ...selectedValues,
             [kode]: value,
-        }
+        };
 
         // Hvis INNTEKTSKATEGORI endres til INAKTIV, sett ER_SYKMELDT automatisk til JA
         if (kode === 'INNTEKTSKATEGORI') {
@@ -107,100 +108,100 @@ export default function YrkesaktivitetForm({
                 newValues = {
                     ...newValues,
                     ER_SYKMELDT: 'ER_SYKMELDT_JA',
-                }
+                };
             } else {
                 // Fjern ER_SYKMELDT hvis det ikke er INAKTIV
                 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-                const { ER_SYKMELDT, ...valuesWithoutSykmeldt } = newValues
-                newValues = valuesWithoutSykmeldt
+                const { ER_SYKMELDT, ...valuesWithoutSykmeldt } = newValues;
+                newValues = valuesWithoutSykmeldt;
             }
         }
 
-        setSelectedValues(newValues)
-    }
+        setSelectedValues(newValues);
+    };
 
     // Rydder opp i kategorisering ved å følge kodeverket og fjerne felter som ikke eksisterer
     const ryddOppKategorisering = (values: Record<string, string | string[]>): Record<string, string | string[]> => {
-        const oppryddetValues: Record<string, string | string[]> = {}
+        const oppryddetValues: Record<string, string | string[]> = {};
 
         // Start med INNTEKTSKATEGORI
         if (values['INNTEKTSKATEGORI']) {
-            oppryddetValues['INNTEKTSKATEGORI'] = values['INNTEKTSKATEGORI']
+            oppryddetValues['INNTEKTSKATEGORI'] = values['INNTEKTSKATEGORI'];
         }
 
         // Finn den valgte kategorien i kodeverket
-        const inntektskategori = values['INNTEKTSKATEGORI'] as string
-        const kategoriAlternativ = yrkesaktivitetKodeverk.alternativer.find((alt) => alt.kode === inntektskategori)
+        const inntektskategori = values['INNTEKTSKATEGORI'] as string;
+        const kategoriAlternativ = yrkesaktivitetKodeverk.alternativer.find((alt) => alt.kode === inntektskategori);
 
         if (!kategoriAlternativ?.underspørsmål) {
-            return oppryddetValues
+            return oppryddetValues;
         }
 
         // Gå gjennom alle underspørsmål og sjekk hvilke felter som faktisk eksisterer
-        const gyldigeFelter = new Set<string>()
-        gyldigeFelter.add('INNTEKTSKATEGORI')
+        const gyldigeFelter = new Set<string>();
+        gyldigeFelter.add('INNTEKTSKATEGORI');
 
         const samleGyldigeFelter = (spørsmål: RåKodeverkSpørsmål[]) => {
             spørsmål.forEach((spm) => {
-                gyldigeFelter.add(spm.kode)
+                gyldigeFelter.add(spm.kode);
                 if (spm.underspørsmål) {
-                    samleGyldigeFelter(spm.underspørsmål)
+                    samleGyldigeFelter(spm.underspørsmål);
                 }
                 // Sjekk også alternativer for underspørsmål
                 if (spm.alternativer) {
                     spm.alternativer.forEach((alt) => {
                         if (alt.underspørsmål) {
-                            samleGyldigeFelter(alt.underspørsmål)
+                            samleGyldigeFelter(alt.underspørsmål);
                         }
-                    })
+                    });
                 }
-            })
-        }
+            });
+        };
 
-        samleGyldigeFelter(kategoriAlternativ.underspørsmål as KodeverkSpørsmål[])
+        samleGyldigeFelter(kategoriAlternativ.underspørsmål as KodeverkSpørsmål[]);
 
         // Behold kun felter som eksisterer i kodeverket
         Object.entries(values).forEach(([key, value]) => {
             if (gyldigeFelter.has(key) && value !== undefined && value !== '') {
-                oppryddetValues[key] = value
+                oppryddetValues[key] = value;
             }
-        })
+        });
 
-        return oppryddetValues
-    }
+        return oppryddetValues;
+    };
 
     const handleRadioChange = (kode: string, value: string) => {
-        if (disabled) return
+        if (disabled) return;
         setSelectedValues((prev) => ({
             ...prev,
             [kode]: value,
-        }))
-    }
+        }));
+    };
 
     const handleTextFieldChange = (kode: string, value: string) => {
-        if (disabled) return
+        if (disabled) return;
         setSelectedValues((prev) => ({
             ...prev,
             [kode]: value,
-        }))
-    }
+        }));
+    };
 
     function handleSubmit() {
-        if (disabled) return
+        if (disabled) return;
 
         // Rydd opp i kategorisering før sending
-        const oppryddetKategorisering = ryddOppKategorisering(selectedValues)
+        const oppryddetKategorisering = ryddOppKategorisering(selectedValues);
 
         // Legg til ER_SYKMELDT_JA for inaktiv yrkesaktivitet hvis det mangler
         if (oppryddetKategorisering['INNTEKTSKATEGORI'] === 'INAKTIV' && !oppryddetKategorisering['ER_SYKMELDT']) {
-            oppryddetKategorisering['ER_SYKMELDT'] = 'ER_SYKMELDT_JA'
+            oppryddetKategorisering['ER_SYKMELDT'] = 'ER_SYKMELDT_JA';
         }
 
         // Konverter fra Record til strukturert objekt
-        const strukturertKategorisering = fromMap(oppryddetKategorisering)
+        const strukturertKategorisering = fromMap(oppryddetKategorisering);
 
         if (onSubmit) {
-            onSubmit(strukturertKategorisering)
+            onSubmit(strukturertKategorisering);
         } else {
             mutation.mutate(
                 {
@@ -208,10 +209,10 @@ export default function YrkesaktivitetForm({
                 },
                 {
                     onSuccess: () => {
-                        closeForm()
+                        closeForm();
                     },
                 },
-            )
+            );
         }
     }
 
@@ -223,8 +224,8 @@ export default function YrkesaktivitetForm({
                         legend={spørsmål.navn}
                         value={(selectedValues[spørsmål.kode] as string[]) || []}
                         onChange={(values) => {
-                            if (disabled) return
-                            setSelectedValues((prev) => ({ ...prev, [spørsmål.kode]: values }))
+                            if (disabled) return;
+                            setSelectedValues((prev) => ({ ...prev, [spørsmål.kode]: values }));
                         }}
                         size="small"
                         disabled={disabled}
@@ -233,7 +234,7 @@ export default function YrkesaktivitetForm({
                             {spørsmål.alternativer.map((alt) => {
                                 const isSelected = ((selectedValues[spørsmål.kode] as string[]) || []).includes(
                                     alt.kode,
-                                )
+                                );
                                 return (
                                     <div key={alt.kode}>
                                         <Checkbox value={alt.kode} size="small" disabled={disabled}>
@@ -246,11 +247,11 @@ export default function YrkesaktivitetForm({
                                                 </div>
                                             ))}
                                     </div>
-                                )
+                                );
                             })}
                         </VStack>
                     </CheckboxGroup>
-                )
+                );
             case 'RADIO':
                 return (
                     <RadioGroup
@@ -262,7 +263,7 @@ export default function YrkesaktivitetForm({
                     >
                         <VStack gap="space-12">
                             {spørsmål.alternativer.map((alt) => {
-                                const isSelected = selectedValues[spørsmål.kode] === alt.kode
+                                const isSelected = selectedValues[spørsmål.kode] === alt.kode;
                                 return (
                                     <div key={alt.kode}>
                                         <Radio value={alt.kode} size="small" disabled={disabled}>
@@ -275,11 +276,11 @@ export default function YrkesaktivitetForm({
                                                 </div>
                                             ))}
                                     </div>
-                                )
+                                );
                             })}
                         </VStack>
                     </RadioGroup>
-                )
+                );
             case 'TEXTFIELD':
                 // Standard textfield for andre felt
                 return (
@@ -291,13 +292,13 @@ export default function YrkesaktivitetForm({
                         size="small"
                         disabled={disabled}
                     />
-                )
+                );
         }
-    }
+    };
 
     const selectedAlternativ = yrkesaktivitetKodeverk.alternativer.find(
         (alt) => alt.kode === (selectedValues[yrkesaktivitetKodeverk.kode] as string),
-    )
+    );
 
     // Helper to ensure variant is typed correctly
     const toKodeverkSpørsmål = (spm: RåKodeverkSpørsmål): KodeverkSpørsmål => ({
@@ -305,13 +306,13 @@ export default function YrkesaktivitetForm({
         navn: spm.navn,
         variant: spm.variant as 'CHECKBOX' | 'RADIO' | 'TEXTFIELD',
         alternativer: spm.alternativer?.map(toKodeverkAlternativ) ?? [],
-    })
+    });
 
     const toKodeverkAlternativ = (alt: RåKodeverkAlternativ): KodeverkAlternativ => ({
         kode: alt.kode,
         navn: alt.navn,
         underspørsmål: alt.underspørsmål?.map(toKodeverkSpørsmål),
-    })
+    });
 
     return (
         <VStack gap="space-32">
@@ -369,5 +370,5 @@ export default function YrkesaktivitetForm({
                 </HStack>
             )}
         </VStack>
-    )
+    );
 }

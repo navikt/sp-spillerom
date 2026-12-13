@@ -1,8 +1,9 @@
-import React, { ReactElement } from 'react'
-import { Heading } from '@navikt/ds-react'
+import React, { ReactElement } from 'react';
 
-import { SaksbildePanel } from '@components/saksbilde/SaksbildePanel'
-import { Refusjon } from '@components/saksbilde/refusjon/Refusjon'
+import { Heading } from '@navikt/ds-react';
+
+import { SaksbildePanel } from '@components/saksbilde/SaksbildePanel';
+import { Refusjon } from '@components/saksbilde/refusjon/Refusjon';
 
 export function RefusjonTab({ value }: { value: string }): ReactElement {
     return (
@@ -12,5 +13,5 @@ export function RefusjonTab({ value }: { value: string }): ReactElement {
             </Heading>
             <Refusjon />
         </SaksbildePanel>
-    )
+    );
 }

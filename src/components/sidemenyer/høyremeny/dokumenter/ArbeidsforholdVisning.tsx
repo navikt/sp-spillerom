@@ -1,54 +1,55 @@
-import { Fragment, ReactElement, useState } from 'react'
-import { BodyShort, Button, Detail, HStack, Table, Tag, VStack } from '@navikt/ds-react'
-import { ChevronDownIcon, ChevronUpIcon } from '@navikt/aksel-icons'
+import { Fragment, ReactElement, useState } from 'react';
 
-import { Arbeidsforhold } from '@schemas/aareg'
-import { getFormattedDateString } from '@utils/date-format'
-import { Organisasjonsnavn } from '@/components/organisasjon/Organisasjonsnavn'
+import { ChevronDownIcon, ChevronUpIcon } from '@navikt/aksel-icons';
+import { BodyShort, Button, Detail, HStack, Table, Tag, VStack } from '@navikt/ds-react';
+
+import { Organisasjonsnavn } from '@/components/organisasjon/Organisasjonsnavn';
+import { Arbeidsforhold } from '@schemas/aareg';
+import { getFormattedDateString } from '@utils/date-format';
 
 interface ArbeidsforholdVisningProps {
-    arbeidsforhold: Arbeidsforhold[]
+    arbeidsforhold: Arbeidsforhold[];
 }
 
 export function ArbeidsforholdVisning({ arbeidsforhold }: ArbeidsforholdVisningProps): ReactElement {
-    const [expandedForhold, setExpandedForhold] = useState<Set<string>>(new Set())
+    const [expandedForhold, setExpandedForhold] = useState<Set<string>>(new Set());
 
     const toggleForhold = (id: string) => {
         setExpandedForhold((prev) => {
-            const newSet = new Set(prev)
+            const newSet = new Set(prev);
             if (newSet.has(id)) {
-                newSet.delete(id)
+                newSet.delete(id);
             } else {
-                newSet.add(id)
+                newSet.add(id);
             }
-            return newSet
-        })
-    }
+            return newSet;
+        });
+    };
 
     const formatDate = (dateString: string) => {
         try {
-            return getFormattedDateString(dateString)
+            return getFormattedDateString(dateString);
         } catch {
-            return dateString
+            return dateString;
         }
-    }
+    };
 
     const getOrganisasjonsnummer = (arbeidssted: { type: string; identer: Array<{ type: string; ident: string }> }) => {
-        const orgNr = arbeidssted.identer.find((ident) => ident.type === 'ORGANISASJONSNUMMER')
-        return orgNr?.ident || 'Ukjent'
-    }
+        const orgNr = arbeidssted.identer.find((ident) => ident.type === 'ORGANISASJONSNUMMER');
+        return orgNr?.ident || 'Ukjent';
+    };
 
     const getAktivStatus = (periode: { startdato: string; sluttdato?: string | null }) => {
         if (!periode.sluttdato) {
-            return { status: 'Aktiv', variant: 'success' as const }
+            return { status: 'Aktiv', variant: 'success' as const };
         }
-        const sluttDato = new Date(periode.sluttdato)
-        const idag = new Date()
+        const sluttDato = new Date(periode.sluttdato);
+        const idag = new Date();
         if (sluttDato > idag) {
-            return { status: 'Aktiv', variant: 'success' as const }
+            return { status: 'Aktiv', variant: 'success' as const };
         }
-        return { status: 'Avsluttet', variant: 'neutral' as const }
-    }
+        return { status: 'Avsluttet', variant: 'neutral' as const };
+    };
 
     return (
         <VStack gap="space-8" className="mt-2">
@@ -64,8 +65,8 @@ export function ArbeidsforholdVisning({ arbeidsforhold }: ArbeidsforholdVisningP
                 </Table.Header>
                 <Table.Body>
                     {arbeidsforhold.map((forhold) => {
-                        const isExpanded = expandedForhold.has(forhold.id)
-                        const aktivStatus = getAktivStatus(forhold.ansettelsesperiode)
+                        const isExpanded = expandedForhold.has(forhold.id);
+                        const aktivStatus = getAktivStatus(forhold.ansettelsesperiode);
 
                         return (
                             <Fragment key={forhold.id}>
@@ -255,10 +256,10 @@ export function ArbeidsforholdVisning({ arbeidsforhold }: ArbeidsforholdVisningP
                                     </Table.Row>
                                 )}
                             </Fragment>
-                        )
+                        );
                     })}
                 </Table.Body>
             </Table>
         </VStack>
-    )
+    );
 }

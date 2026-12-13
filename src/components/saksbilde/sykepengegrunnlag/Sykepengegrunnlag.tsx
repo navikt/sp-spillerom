@@ -1,4 +1,6 @@
-import React, { ReactElement, useState } from 'react'
+import React, { ReactElement, useState } from 'react';
+
+import { BriefcaseIcon, PersonPencilIcon, XMarkIcon } from '@navikt/aksel-icons';
 import {
     Alert,
     Bleed,
@@ -11,33 +13,32 @@ import {
     InlineMessage,
     Table,
     VStack,
-} from '@navikt/ds-react'
-import { TableBody, TableDataCell, TableHeader, TableHeaderCell, TableRow } from '@navikt/ds-react/Table'
-import { BriefcaseIcon, PersonPencilIcon, XMarkIcon } from '@navikt/aksel-icons'
+} from '@navikt/ds-react';
+import { TableBody, TableDataCell, TableHeader, TableHeaderCell, TableRow } from '@navikt/ds-react/Table';
 
-import { SaksbildePanel } from '@components/saksbilde/SaksbildePanel'
-import { useKanSaksbehandles } from '@hooks/queries/useKanSaksbehandles'
-import { SykepengegrunnlagSkeleton } from '@components/saksbilde/sykepengegrunnlag/SykepengegrunnlagSkeleton'
-import { FetchError } from '@components/saksbilde/FetchError'
-import { formaterBeløpKroner } from '@schemas/pengerUtils'
-import { getFormattedNorwegianLongDate } from '@utils/date-format'
-import { cn } from '@utils/tw'
-import { Yrkesaktivitet } from '@schemas/yrkesaktivitet'
-import { SykepengegrunnlagForm } from '@components/saksbilde/sykepengegrunnlag/form/SykepengegrunnlagForm'
-import { Inntektskategori } from '@schemas/inntektRequest'
-import { InntektRequestFor } from '@components/saksbilde/sykepengegrunnlag/form/defaultValues'
-import { useSykepengegrunnlag } from '@hooks/queries/useSykepengegrunnlag'
-import { ArbeidstakerInntektView } from '@components/saksbilde/sykepengegrunnlag/form/arbeidstaker/ArbeidstakerInntektView'
-import { SelvstendigNæringsdrivendeInntektView } from '@components/saksbilde/sykepengegrunnlag/form/pensjonsgivende/SelvstendigNæringsdrivendeInntektView'
-import { InaktivInntektView } from '@components/saksbilde/sykepengegrunnlag/form/pensjonsgivende/InaktivInntektView'
-import { FrilanserInntektView } from '@components/saksbilde/sykepengegrunnlag/form/frilanser/FrilanserInntektView'
-import { ArbeidsledigInntektView } from '@components/saksbilde/sykepengegrunnlag/form/arbeidsledig/ArbeidsledigInntektView'
-import { NavnOgIkon } from '@components/saksbilde/sykepengegrunnlag/NavnOgIkon'
-import { notNull } from '@utils/tsUtils'
-import { useYrkesaktivitetForSykepengegrunnlag } from '@hooks/queries/useYrkesaktivitetForSykepengegrunnlag'
-import { useDokumentVisningContext } from '@/app/person/[pseudoId]/dokumentVisningContext'
-import { useAktivBehandling } from '@hooks/queries/useAktivBehandling'
-import { NæringsdelView } from '@components/saksbilde/sykepengegrunnlag/form/pensjonsgivende/NæringsdelView'
+import { useDokumentVisningContext } from '@/app/person/[pseudoId]/dokumentVisningContext';
+import { FetchError } from '@components/saksbilde/FetchError';
+import { SaksbildePanel } from '@components/saksbilde/SaksbildePanel';
+import { NavnOgIkon } from '@components/saksbilde/sykepengegrunnlag/NavnOgIkon';
+import { SykepengegrunnlagSkeleton } from '@components/saksbilde/sykepengegrunnlag/SykepengegrunnlagSkeleton';
+import { SykepengegrunnlagForm } from '@components/saksbilde/sykepengegrunnlag/form/SykepengegrunnlagForm';
+import { ArbeidsledigInntektView } from '@components/saksbilde/sykepengegrunnlag/form/arbeidsledig/ArbeidsledigInntektView';
+import { ArbeidstakerInntektView } from '@components/saksbilde/sykepengegrunnlag/form/arbeidstaker/ArbeidstakerInntektView';
+import { InntektRequestFor } from '@components/saksbilde/sykepengegrunnlag/form/defaultValues';
+import { FrilanserInntektView } from '@components/saksbilde/sykepengegrunnlag/form/frilanser/FrilanserInntektView';
+import { InaktivInntektView } from '@components/saksbilde/sykepengegrunnlag/form/pensjonsgivende/InaktivInntektView';
+import { NæringsdelView } from '@components/saksbilde/sykepengegrunnlag/form/pensjonsgivende/NæringsdelView';
+import { SelvstendigNæringsdrivendeInntektView } from '@components/saksbilde/sykepengegrunnlag/form/pensjonsgivende/SelvstendigNæringsdrivendeInntektView';
+import { useAktivBehandling } from '@hooks/queries/useAktivBehandling';
+import { useKanSaksbehandles } from '@hooks/queries/useKanSaksbehandles';
+import { useSykepengegrunnlag } from '@hooks/queries/useSykepengegrunnlag';
+import { useYrkesaktivitetForSykepengegrunnlag } from '@hooks/queries/useYrkesaktivitetForSykepengegrunnlag';
+import { Inntektskategori } from '@schemas/inntektRequest';
+import { formaterBeløpKroner } from '@schemas/pengerUtils';
+import { Yrkesaktivitet } from '@schemas/yrkesaktivitet';
+import { getFormattedNorwegianLongDate } from '@utils/date-format';
+import { notNull } from '@utils/tsUtils';
+import { cn } from '@utils/tw';
 
 export function Sykepengegrunnlag({ value }: { value: string }): ReactElement {
     const {
@@ -46,44 +47,44 @@ export function Sykepengegrunnlag({ value }: { value: string }): ReactElement {
         isError: yrkesaktivitetError,
         isSuccess: yrkesaktivitetSuccess,
         refetch: yrkesaktivitetRefetch,
-    } = useYrkesaktivitetForSykepengegrunnlag()
+    } = useYrkesaktivitetForSykepengegrunnlag();
     const {
         data: sykepengegrunnlagResponse,
         isLoading: sykepengegrunnlagLoading,
         isError: sykepengegrunnlagError,
         refetch,
-    } = useSykepengegrunnlag()
-    const { hideSelectButtonForAll } = useDokumentVisningContext()
-    const aktivSaksbehandlingsperiode = useAktivBehandling()
+    } = useSykepengegrunnlag();
+    const { hideSelectButtonForAll } = useDokumentVisningContext();
+    const aktivSaksbehandlingsperiode = useAktivBehandling();
 
-    const sykepengegrunnlag = sykepengegrunnlagResponse?.sykepengegrunnlag
-    const sammenlikningsgrunnlag = sykepengegrunnlagResponse?.sammenlikningsgrunnlag
-    const [manuellRedigeringsmodus, setManuellRedigeringsmodus] = useState(false)
-    const [selectedYrkesaktivitet, setSelectedYrkesaktivitet] = useState<Yrkesaktivitet | undefined>(undefined)
-    const [visNaringsdel, setVisNaringsdel] = useState(false)
+    const sykepengegrunnlag = sykepengegrunnlagResponse?.sykepengegrunnlag;
+    const sammenlikningsgrunnlag = sykepengegrunnlagResponse?.sammenlikningsgrunnlag;
+    const [manuellRedigeringsmodus, setManuellRedigeringsmodus] = useState(false);
+    const [selectedYrkesaktivitet, setSelectedYrkesaktivitet] = useState<Yrkesaktivitet | undefined>(undefined);
+    const [visNaringsdel, setVisNaringsdel] = useState(false);
 
-    const kanSaksbehandles = useKanSaksbehandles()
+    const kanSaksbehandles = useKanSaksbehandles();
 
     const aktivYrkesaktivitet =
         yrkesaktiviteter?.find((y) => y.id === selectedYrkesaktivitet?.id) ||
         selectedYrkesaktivitet ||
-        yrkesaktiviteter?.[0]
+        yrkesaktiviteter?.[0];
 
-    const inntektData = aktivYrkesaktivitet?.inntektData
-    const harIkkeInntektData = !inntektData
+    const inntektData = aktivYrkesaktivitet?.inntektData;
+    const harIkkeInntektData = !inntektData;
 
-    const skalAutomatiskÅpne = yrkesaktivitetSuccess && harIkkeInntektData && kanSaksbehandles
-    const erIRedigeringsmodus = skalAutomatiskÅpne || manuellRedigeringsmodus
+    const skalAutomatiskÅpne = yrkesaktivitetSuccess && harIkkeInntektData && kanSaksbehandles;
+    const erIRedigeringsmodus = skalAutomatiskÅpne || manuellRedigeringsmodus;
     const grunnlagetEiesAvPerioden =
         notNull(sykepengegrunnlagResponse) &&
-        sykepengegrunnlagResponse.opprettetForBehandling == aktivSaksbehandlingsperiode?.id
+        sykepengegrunnlagResponse.opprettetForBehandling == aktivSaksbehandlingsperiode?.id;
 
     if (sykepengegrunnlagLoading || yrkesaktivitetLoading || !yrkesaktiviteter) {
         return (
             <SaksbildePanel value={value}>
                 <SykepengegrunnlagSkeleton />
             </SaksbildePanel>
-        )
+        );
     }
     if (yrkesaktivitetError || sykepengegrunnlagError) {
         return (
@@ -93,7 +94,7 @@ export function Sykepengegrunnlag({ value }: { value: string }): ReactElement {
                     message="Kunne ikke laste sykepengegrunnlag."
                 />
             </SaksbildePanel>
-        )
+        );
     }
     if (yrkesaktiviteter.length === 0) {
         return (
@@ -102,11 +103,11 @@ export function Sykepengegrunnlag({ value }: { value: string }): ReactElement {
                     <BodyShort>Du kan ikke sette sykepengegrunnlag før yrkesaktiviteter er satt.</BodyShort>
                 </Alert>
             </SaksbildePanel>
-        )
+        );
     }
 
-    const kategori = aktivYrkesaktivitet?.kategorisering.inntektskategori as Inntektskategori
-    const inntektRequest = aktivYrkesaktivitet?.inntektRequest as InntektRequestFor<typeof kategori>
+    const kategori = aktivYrkesaktivitet?.kategorisering.inntektskategori as Inntektskategori;
+    const inntektRequest = aktivYrkesaktivitet?.inntektRequest as InntektRequestFor<typeof kategori>;
 
     return (
         <SaksbildePanel value={value} className="mb-8 p-0">
@@ -137,10 +138,10 @@ export function Sykepengegrunnlag({ value }: { value: string }): ReactElement {
                                                 aktivYrkesaktivitet?.id === yrkesaktivitet.id && !visNaringsdel,
                                         })}
                                         onClick={() => {
-                                            setSelectedYrkesaktivitet(yrkesaktivitet)
-                                            setManuellRedigeringsmodus(false)
-                                            hideSelectButtonForAll()
-                                            setVisNaringsdel(false)
+                                            setSelectedYrkesaktivitet(yrkesaktivitet);
+                                            setManuellRedigeringsmodus(false);
+                                            hideSelectButtonForAll();
+                                            setVisNaringsdel(false);
                                         }}
                                     >
                                         <TableDataCell className="pl-8 whitespace-nowrap">
@@ -154,7 +155,7 @@ export function Sykepengegrunnlag({ value }: { value: string }): ReactElement {
                                         </TableDataCell>
                                         <TableDataCell>{resolveRefusjonSpørsmål(yrkesaktivitet)}</TableDataCell>
                                     </TableRow>
-                                )
+                                );
                             })}
                             {sykepengegrunnlag?.type == 'SYKEPENGEGRUNNLAG' && sykepengegrunnlag.næringsdel && (
                                 <TableRow
@@ -166,9 +167,9 @@ export function Sykepengegrunnlag({ value }: { value: string }): ReactElement {
                                         },
                                     )}
                                     onClick={() => {
-                                        setVisNaringsdel(true)
-                                        setManuellRedigeringsmodus(false)
-                                        hideSelectButtonForAll()
+                                        setVisNaringsdel(true);
+                                        setManuellRedigeringsmodus(false);
+                                        hideSelectButtonForAll();
                                     }}
                                 >
                                     <TableDataCell className="pl-8 whitespace-nowrap">
@@ -255,8 +256,8 @@ export function Sykepengegrunnlag({ value }: { value: string }): ReactElement {
                                         )
                                     }
                                     onClick={() => {
-                                        if (erIRedigeringsmodus) hideSelectButtonForAll()
-                                        setManuellRedigeringsmodus(!manuellRedigeringsmodus)
+                                        if (erIRedigeringsmodus) hideSelectButtonForAll();
+                                        setManuellRedigeringsmodus(!manuellRedigeringsmodus);
                                     }}
                                 >
                                     {erIRedigeringsmodus ? 'Avbryt' : 'Endre'}
@@ -311,8 +312,8 @@ export function Sykepengegrunnlag({ value }: { value: string }): ReactElement {
                                 inntektRequest={inntektRequest}
                                 yrkesaktivitetId={aktivYrkesaktivitet.id}
                                 lukkForm={() => {
-                                    setManuellRedigeringsmodus(false)
-                                    hideSelectButtonForAll()
+                                    setManuellRedigeringsmodus(false);
+                                    hideSelectButtonForAll();
                                 }}
                                 erFørstegangsRedigering={harIkkeInntektData}
                             />
@@ -329,16 +330,16 @@ export function Sykepengegrunnlag({ value }: { value: string }): ReactElement {
                 )}
             </HStack>
         </SaksbildePanel>
-    )
+    );
 }
 
 function resolveRefusjonSpørsmål(yrkesaktivitet: Yrkesaktivitet): string {
-    if (yrkesaktivitet.kategorisering?.inntektskategori !== 'ARBEIDSTAKER') return 'Ikke aktuelt'
+    if (yrkesaktivitet.kategorisering?.inntektskategori !== 'ARBEIDSTAKER') return 'Ikke aktuelt';
 
-    const inntektRequest = yrkesaktivitet.inntektRequest as InntektRequestFor<'ARBEIDSTAKER'>
-    if (!inntektRequest) return '-'
-    if (notNull(inntektRequest.data.refusjon) && inntektRequest.data.refusjon.length > 0) return 'Ja'
-    return 'Nei'
+    const inntektRequest = yrkesaktivitet.inntektRequest as InntektRequestFor<'ARBEIDSTAKER'>;
+    if (!inntektRequest) return '-';
+    if (notNull(inntektRequest.data.refusjon) && inntektRequest.data.refusjon.length > 0) return 'Ja';
+    return 'Nei';
 }
 
 function Høyrepanel({ children }: { children: React.ReactNode }): ReactElement {
@@ -349,5 +350,5 @@ function Høyrepanel({ children }: { children: React.ReactNode }): ReactElement 
         >
             {children}
         </VStack>
-    )
+    );
 }

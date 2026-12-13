@@ -1,39 +1,40 @@
-import z from 'zod/v4'
-import { Dispatch, SetStateAction, useRef } from 'react'
-import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { BodyShort, Button, Dialog, Textarea, VStack } from '@navikt/ds-react'
+import { Dispatch, SetStateAction, useRef } from 'react';
+import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form';
+import z from 'zod/v4';
 
-import { useSendTilbake } from '@hooks/mutations/useSendTilbake'
-import { useToast } from '@components/ToastProvider'
+import { BodyShort, Button, Dialog, Textarea, VStack } from '@navikt/ds-react';
+
+import { useToast } from '@components/ToastProvider';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useSendTilbake } from '@hooks/mutations/useSendTilbake';
 
 interface SendTilbakeModalProps {
-    open: boolean
-    setOpen: Dispatch<SetStateAction<boolean>>
-    aktivBehandlingId: string
+    open: boolean;
+    setOpen: Dispatch<SetStateAction<boolean>>;
+    aktivBehandlingId: string;
 }
 
 export function SendTilbakeModal({ open, setOpen, aktivBehandlingId }: SendTilbakeModalProps) {
-    const textareaRef = useRef<HTMLTextAreaElement>(null)
-    const { visToast } = useToast()
-    const mutation = useSendTilbake()
+    const textareaRef = useRef<HTMLTextAreaElement>(null);
+    const { visToast } = useToast();
+    const mutation = useSendTilbake();
     const form = useForm<SendIReturSchema>({
         resolver: zodResolver(sendIReturSchema),
         defaultValues: {
             behandlingId: aktivBehandlingId,
             kommentar: '',
         },
-    })
+    });
 
-    const kommentar = useWatch({ control: form.control, name: 'kommentar' })
+    const kommentar = useWatch({ control: form.control, name: 'kommentar' });
 
     async function onSubmit(values: SendIReturSchema) {
         await mutation.mutateAsync(values, {
             onSuccess: () => {
-                visToast('Saken er sendt tilbake til saksbehandler', 'success')
-                setOpen(false)
+                visToast('Saken er sendt tilbake til saksbehandler', 'success');
+                setOpen(false);
             },
-        })
+        });
     }
 
     return (
@@ -91,11 +92,11 @@ export function SendTilbakeModal({ open, setOpen, aktivBehandlingId }: SendTilba
                 </Dialog.Footer>
             </Dialog.Popup>
         </Dialog>
-    )
+    );
 }
 
 const sendIReturSchema = z.object({
     behandlingId: z.string(),
     kommentar: z.string(),
-})
-type SendIReturSchema = z.infer<typeof sendIReturSchema>
+});
+type SendIReturSchema = z.infer<typeof sendIReturSchema>;

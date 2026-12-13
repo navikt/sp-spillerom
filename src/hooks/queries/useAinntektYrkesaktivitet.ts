@@ -1,48 +1,48 @@
-import { useQuery } from '@tanstack/react-query'
-import { z } from 'zod'
+import { z } from 'zod';
 
-import { arbeidstakerAinntektSchema, frilanserAinntektSchema } from '@schemas/inntektData'
-import { queryKeys } from '@utils/queryKeys'
-import { useRouteParams } from '@hooks/useRouteParams'
+import { useRouteParams } from '@hooks/useRouteParams';
+import { arbeidstakerAinntektSchema, frilanserAinntektSchema } from '@schemas/inntektData';
+import { useQuery } from '@tanstack/react-query';
+import { queryKeys } from '@utils/queryKeys';
 
 const ainntektSuccessResponseSchema = z.object({
     success: z.literal(true),
     data: z.discriminatedUnion('inntektstype', [arbeidstakerAinntektSchema, frilanserAinntektSchema]),
-})
+});
 
 const ainntektErrorResponseSchema = z.object({
     success: z.literal(false),
     feilmelding: z.string(),
-})
+});
 
 const ainntektResponseSchema = z.discriminatedUnion('success', [
     ainntektSuccessResponseSchema,
     ainntektErrorResponseSchema,
-])
+]);
 
-export type AinntektResponse = z.infer<typeof ainntektResponseSchema>
+export type AinntektResponse = z.infer<typeof ainntektResponseSchema>;
 
 export function useAinntektYrkesaktivitet(yrkesaktivitetId: string, enabled: boolean = true) {
-    const { pseudoId, behandlingId } = useRouteParams()
+    const { pseudoId, behandlingId } = useRouteParams();
 
     return useQuery({
         queryKey: queryKeys.ainntektYrkesaktivitet(pseudoId, behandlingId, yrkesaktivitetId),
         queryFn: async (): Promise<AinntektResponse> => {
             if (!pseudoId || !behandlingId || !yrkesaktivitetId) {
-                throw new Error('PersonId, behandlingId og yrkesaktivitetId må være tilstede')
+                throw new Error('PersonId, behandlingId og yrkesaktivitetId må være tilstede');
             }
 
             const response = await fetch(
                 `/api/bakrommet/v1/${pseudoId}/behandlinger/${behandlingId}/yrkesaktivitet/${yrkesaktivitetId}/ainntekt`,
-            )
+            );
 
             if (!response.ok) {
-                throw new Error('Kunne ikke hente a-inntekt')
+                throw new Error('Kunne ikke hente a-inntekt');
             }
 
-            const data = await response.json()
-            return ainntektResponseSchema.parse(data)
+            const data = await response.json();
+            return ainntektResponseSchema.parse(data);
         },
         enabled: enabled && !!pseudoId && !!behandlingId && !!yrkesaktivitetId,
-    })
+    });
 }

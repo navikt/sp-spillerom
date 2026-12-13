@@ -1,27 +1,28 @@
-'use client'
+'use client';
 
-import React, { ReactElement } from 'react'
-import { Dialog, Table, Tooltip } from '@navikt/ds-react'
-import { InboxUpIcon, ParagraphIcon, WalletIcon } from '@navikt/aksel-icons'
-import { InternalHeaderButton } from '@navikt/ds-react/InternalHeader'
+import React, { ReactElement } from 'react';
 
-import { useRouteParams } from '@hooks/useRouteParams'
-import { erDevLokalEllerDemo, erProd } from '@/env'
-import { VilkårsvurderingInnsikt } from '@/components/saksbilde/vilkårsvurdering/VilkårsvurderingInnsikt'
-import { TestdataMeny } from '@components/header/utvikling/TestdataMeny'
-import { BrukerVelgerMeny } from '@components/header/utvikling/BrukerVelgerMeny'
-import { RetroTemaToggle } from '@components/header/utvikling/RetroTemaToggle'
+import { InboxUpIcon, ParagraphIcon, WalletIcon } from '@navikt/aksel-icons';
+import { Dialog, Table, Tooltip } from '@navikt/ds-react';
+import { InternalHeaderButton } from '@navikt/ds-react/InternalHeader';
 
-import { BergingssporingInnsikt } from '../../saksbilde/vilkårsvurdering/BergingssporingInnsikt'
-import { OppdragDebug } from '../../saksbilde/utbetalingsberegning/OppdragDebug'
-import { KafkaOutboxTabell } from '../../saksbilde/kafka/KafkaOutboxTabell'
+import { VilkårsvurderingInnsikt } from '@/components/saksbilde/vilkårsvurdering/VilkårsvurderingInnsikt';
+import { erDevLokalEllerDemo, erProd } from '@/env';
+import { BrukerVelgerMeny } from '@components/header/utvikling/BrukerVelgerMeny';
+import { RetroTemaToggle } from '@components/header/utvikling/RetroTemaToggle';
+import { TestdataMeny } from '@components/header/utvikling/TestdataMeny';
+import { useRouteParams } from '@hooks/useRouteParams';
 
-const DIALOG_POPUP_CLASS = 'left-auto m-10 max-h-[calc(100vh-5rem)] max-w-[1200px] min-w-[900px] rounded-none p-0'
+import { KafkaOutboxTabell } from '../../saksbilde/kafka/KafkaOutboxTabell';
+import { OppdragDebug } from '../../saksbilde/utbetalingsberegning/OppdragDebug';
+import { BergingssporingInnsikt } from '../../saksbilde/vilkårsvurdering/BergingssporingInnsikt';
+
+const DIALOG_POPUP_CLASS = 'left-auto m-10 max-h-[calc(100vh-5rem)] max-w-[1200px] min-w-[900px] rounded-none p-0';
 
 export function UtviklingMeny(): ReactElement | null {
-    const { behandlingId } = useRouteParams()
+    const { behandlingId } = useRouteParams();
 
-    if (!erDevLokalEllerDemo) return null
+    if (!erDevLokalEllerDemo) return null;
 
     return (
         <>
@@ -92,5 +93,5 @@ export function UtviklingMeny(): ReactElement | null {
                 </>
             )}
         </>
-    )
+    );
 }

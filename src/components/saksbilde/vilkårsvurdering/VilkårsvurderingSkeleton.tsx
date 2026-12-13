@@ -1,6 +1,7 @@
-import { ReactElement } from 'react'
-import { Accordion, HStack, Skeleton, Table } from '@navikt/ds-react'
-import { AccordionContent, AccordionHeader, AccordionItem } from '@navikt/ds-react/Accordion'
+import { ReactElement } from 'react';
+
+import { Accordion, HStack, Skeleton, Table } from '@navikt/ds-react';
+import { AccordionContent, AccordionHeader, AccordionItem } from '@navikt/ds-react/Accordion';
 import {
     TableBody,
     TableDataCell,
@@ -8,7 +9,7 @@ import {
     TableHeader,
     TableHeaderCell,
     TableRow,
-} from '@navikt/ds-react/Table'
+} from '@navikt/ds-react/Table';
 
 export function VilkårsvurderingSkeleton(): ReactElement {
     return (
@@ -47,7 +48,7 @@ export function VilkårsvurderingSkeleton(): ReactElement {
                 </AccordionContent>
             </AccordionItem>
         </Accordion>
-    )
+    );
 }
 
 function TableRowSkeleton(): ReactElement {
@@ -63,5 +64,5 @@ function TableRowSkeleton(): ReactElement {
                 <Skeleton width={124} />
             </TableDataCell>
         </TableExpandableRow>
-    )
+    );
 }

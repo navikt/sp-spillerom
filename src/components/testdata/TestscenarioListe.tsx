@@ -1,17 +1,18 @@
-'use client'
+'use client';
 
-import { ReactElement } from 'react'
-import { useRouter } from 'next/navigation'
-import { LinkCard, Heading } from '@navikt/ds-react'
+import { useRouter } from 'next/navigation';
+import { ReactElement } from 'react';
 
-import { Testscenario } from '@/schemas/testscenario'
+import { LinkCard, Heading } from '@navikt/ds-react';
+
+import { Testscenario } from '@/schemas/testscenario';
 
 interface TestscenarioListeProps {
-    scenarioer: Testscenario[]
+    scenarioer: Testscenario[];
 }
 
 export function TestscenarioListe({ scenarioer }: TestscenarioListeProps): ReactElement {
-    const router = useRouter()
+    const router = useRouter();
 
     return (
         <>
@@ -26,8 +27,8 @@ export function TestscenarioListe({ scenarioer }: TestscenarioListeProps): React
                                 <LinkCard.Anchor
                                     href={`/testscenarioer/${scenario.testperson.spilleromId}`}
                                     onClick={(e) => {
-                                        e.preventDefault()
-                                        router.push(`/testscenarioer/${scenario.testperson.spilleromId}`)
+                                        e.preventDefault();
+                                        router.push(`/testscenarioer/${scenario.testperson.spilleromId}`);
                                     }}
                                 >
                                     {scenario.tittel}
@@ -41,5 +42,5 @@ export function TestscenarioListe({ scenarioer }: TestscenarioListeProps): React
                 ))}
             </ul>
         </>
-    )
+    );
 }

@@ -1,16 +1,17 @@
-import dayjs from 'dayjs'
-import React, { ReactElement } from 'react'
-import { VStack } from '@navikt/ds-react'
+import dayjs from 'dayjs';
+import React, { ReactElement } from 'react';
 
-import { getFormattedDatetimeString, NORSK_DATOFORMAT, NORSK_DATOFORMAT_MED_KLOKKESLETT } from '@utils/date-format'
-import { Søknad } from '@/schemas/søknad'
-import { Details } from '@components/sidemenyer/høyremeny/dokumenter/InntektsmeldingInnhold'
+import { VStack } from '@navikt/ds-react';
 
-import { Spørsmål } from './Sporsmal'
+import { Søknad } from '@/schemas/søknad';
+import { Details } from '@components/sidemenyer/høyremeny/dokumenter/InntektsmeldingInnhold';
+import { getFormattedDatetimeString, NORSK_DATOFORMAT, NORSK_DATOFORMAT_MED_KLOKKESLETT } from '@utils/date-format';
+
+import { Spørsmål } from './Sporsmal';
 
 type SøknadsinnholdProps = {
-    søknad: Søknad
-}
+    søknad: Søknad;
+};
 
 export function SøknadsInnhold({ søknad }: SøknadsinnholdProps): ReactElement {
     const formatEgenmeldingsdager = () =>
@@ -18,7 +19,7 @@ export function SøknadsInnhold({ søknad }: SøknadsinnholdProps): ReactElement
             ?.map((it) => dayjs(it).format(NORSK_DATOFORMAT))
             .sort((a, b) => (dayjs(a, NORSK_DATOFORMAT).isAfter(dayjs(b, NORSK_DATOFORMAT)) ? 1 : -1))
             .join(', ')
-            .replace(/,(?=[^,]*$)/, ' og')
+            .replace(/,(?=[^,]*$)/, ' og');
 
     return (
         <VStack
@@ -54,5 +55,5 @@ export function SøknadsInnhold({ søknad }: SøknadsinnholdProps): ReactElement
             </Details>
             {søknad.sporsmal && <Spørsmål spørsmål={søknad.sporsmal} />}
         </VStack>
-    )
+    );
 }

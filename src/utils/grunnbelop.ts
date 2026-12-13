@@ -2,10 +2,10 @@
 // Basert på Grunnbelop.kt fra bakrommet
 
 interface HistoriskGrunnbeløp {
-    beløp: number // Årlig beløp i kroner
-    gyldigFra: string // ISO 8601 date string
-    virkningsdato: string // ISO 8601 date string
-    gyldigMinsteinntektKrav: string // ISO 8601 date string
+    beløp: number; // Årlig beløp i kroner
+    gyldigFra: string; // ISO 8601 date string
+    virkningsdato: string; // ISO 8601 date string
+    gyldigMinsteinntektKrav: string; // ISO 8601 date string
 }
 
 // Grunnbeløp for alle årene, matcher bakrommet sin liste
@@ -82,34 +82,34 @@ const GRUNNBELØP_HISTORIKK: HistoriskGrunnbeløp[] = [
     { beløp: 6400, gyldigFra: '1969-01-01', virkningsdato: '1969-01-01', gyldigMinsteinntektKrav: '1969-01-01' },
     { beløp: 5900, gyldigFra: '1968-01-01', virkningsdato: '1968-01-01', gyldigMinsteinntektKrav: '1968-01-01' },
     { beløp: 5400, gyldigFra: '1967-01-01', virkningsdato: '1967-01-01', gyldigMinsteinntektKrav: '1967-01-01' },
-]
+];
 
 // Sortert etter virkningsdato (nyeste først)
 const SORTERT_GRUNNBELØP = [...GRUNNBELØP_HISTORIKK].sort(
     (a, b) => new Date(b.virkningsdato).getTime() - new Date(a.virkningsdato).getTime(),
-)
+);
 
 /**
  * Finner gjeldende grunnbeløp basert på dato og virkningstidspunkt
  * Matcher bakrommet sin gjeldendeGrunnbeløp-logikk
  */
 function finnGjeldendeGrunnbeløp(dato: string, virkningFra: string): HistoriskGrunnbeløp {
-    const virkningsdato = new Date(Math.max(new Date(dato).getTime(), new Date(virkningFra).getTime()))
-    const datoDate = new Date(dato)
+    const virkningsdato = new Date(Math.max(new Date(dato).getTime(), new Date(virkningFra).getTime()));
+    const datoDate = new Date(dato);
 
     const gyldigeGrunnbeløp = SORTERT_GRUNNBELØP.filter((grunnbeløp) => {
-        const virkningsdatoGrunnbeløp = new Date(grunnbeløp.virkningsdato)
-        const gyldigFra = new Date(grunnbeløp.gyldigFra)
+        const virkningsdatoGrunnbeløp = new Date(grunnbeløp.virkningsdato);
+        const gyldigFra = new Date(grunnbeløp.gyldigFra);
         // Matcher bakrommet: virkningsdato >= it.virkningsdato && dato >= it.gyldigFra
-        return virkningsdato >= virkningsdatoGrunnbeløp && datoDate >= gyldigFra
-    })
+        return virkningsdato >= virkningsdatoGrunnbeløp && datoDate >= gyldigFra;
+    });
 
     if (gyldigeGrunnbeløp.length === 0) {
-        throw new Error(`Finner ingen grunnbeløp etter ${dato}`)
+        throw new Error(`Finner ingen grunnbeløp etter ${dato}`);
     }
 
     // Returner det nyeste (første i sortert liste) - matcher bakrommet sin maxByOrNull { it.virkningsdato }
-    return gyldigeGrunnbeløp[0]
+    return gyldigeGrunnbeløp[0];
 }
 
 /**
@@ -117,11 +117,11 @@ function finnGjeldendeGrunnbeløp(dato: string, virkningFra: string): HistoriskG
  * Matcher bakrommet sin virkningstidspunktFor-logikk
  */
 export function finnVirkningstidspunktFor(beløp: number): string {
-    const grunnbeløp = SORTERT_GRUNNBELØP.find((gb) => gb.beløp === beløp)
+    const grunnbeløp = SORTERT_GRUNNBELØP.find((gb) => gb.beløp === beløp);
     if (!grunnbeløp) {
-        throw new Error(`${beløp} er ikke et Grunnbeløp`)
+        throw new Error(`${beløp} er ikke et Grunnbeløp`);
     }
-    return grunnbeløp.virkningsdato
+    return grunnbeløp.virkningsdato;
 }
 
 /**
@@ -129,8 +129,8 @@ export function finnVirkningstidspunktFor(beløp: number): string {
  * Matcher bakrommet sin Grunnbeløp.beløp-logikk
  */
 export function beregnGrunnbeløp(dato: string, multiplikator: number = 1.0): number {
-    const gjeldende = finnGjeldendeGrunnbeløp(dato, dato)
-    return gjeldende.beløp * multiplikator
+    const gjeldende = finnGjeldendeGrunnbeløp(dato, dato);
+    return gjeldende.beløp * multiplikator;
 }
 
 /**
@@ -138,21 +138,21 @@ export function beregnGrunnbeløp(dato: string, multiplikator: number = 1.0): nu
  * Matcher bakrommet sin Grunnbeløp.6G.beløp-logikk
  */
 export function beregn6G(dato: string): number {
-    return beregnGrunnbeløp(dato, 6.0)
+    return beregnGrunnbeløp(dato, 6.0);
 }
 
 /**
  * Beregner 6G i øre for en gitt dato
  */
 export function beregn6GØre(dato: string): number {
-    return Math.round(beregn6G(dato) * 100)
+    return Math.round(beregn6G(dato) * 100);
 }
 
 /**
  * Beregner 1G i øre for en gitt dato
  */
 export function beregn1GØre(dato: string): number {
-    return Math.round(beregnGrunnbeløp(dato, 1.0) * 100)
+    return Math.round(beregnGrunnbeløp(dato, 1.0) * 100);
 }
 
 /**
@@ -160,7 +160,7 @@ export function beregn1GØre(dato: string): number {
  * Matcher bakrommet sin logikk for å finne grunnbeløpVirkningstidspunkt
  */
 export function finnGrunnbeløpVirkningstidspunkt(dato: string): string {
-    const seksG = beregn6G(dato)
-    const grunnbeløpsBeløp = seksG / 6.0 // Konverterer 6G til 1G
-    return finnVirkningstidspunktFor(grunnbeløpsBeløp)
+    const seksG = beregn6G(dato);
+    const grunnbeløpsBeløp = seksG / 6.0; // Konverterer 6G til 1G
+    return finnVirkningstidspunktFor(grunnbeløpsBeløp);
 }

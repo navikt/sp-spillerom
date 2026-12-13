@@ -1,31 +1,32 @@
-'use client'
+'use client';
 
-import { ReactElement, useEffect } from 'react'
-import { useRouter } from 'next/navigation'
-import { Heading, Button } from '@navikt/ds-react'
+import { useRouter } from 'next/navigation';
+import { ReactElement, useEffect } from 'react';
 
-import { erDevLokalEllerDemo } from '@/env'
-import { useScenarioer } from '@/hooks/queries/useScenarioer'
-import { TestscenarioListe } from '@/components/testdata/TestscenarioListe'
-import { useNullstillSession } from '@/hooks/mutations/useNullstillSession'
+import { Heading, Button } from '@navikt/ds-react';
+
+import { TestscenarioListe } from '@/components/testdata/TestscenarioListe';
+import { erDevLokalEllerDemo } from '@/env';
+import { useNullstillSession } from '@/hooks/mutations/useNullstillSession';
+import { useScenarioer } from '@/hooks/queries/useScenarioer';
 
 export default function TestscenarioerPage(): ReactElement {
-    const router = useRouter()
-    const { data: scenarioer, isLoading, isError } = useScenarioer()
-    const nullstillSession = useNullstillSession()
+    const router = useRouter();
+    const { data: scenarioer, isLoading, isError } = useScenarioer();
+    const nullstillSession = useNullstillSession();
 
     useEffect(() => {
         if (!erDevLokalEllerDemo) {
-            router.push('/404')
+            router.push('/404');
         }
-    }, [router])
+    }, [router]);
 
     if (!erDevLokalEllerDemo) {
         return (
             <section className="flex-auto p-8">
                 <div>Side ikke tilgjengelig</div>
             </section>
-        )
+        );
     }
 
     if (isLoading) {
@@ -36,7 +37,7 @@ export default function TestscenarioerPage(): ReactElement {
                 </Heading>
                 <div>Laster...</div>
             </section>
-        )
+        );
     }
 
     if (isError || !scenarioer) {
@@ -47,7 +48,7 @@ export default function TestscenarioerPage(): ReactElement {
                 </Heading>
                 <div>Kunne ikke laste scenarier</div>
             </section>
-        )
+        );
     }
 
     return (
@@ -63,5 +64,5 @@ export default function TestscenarioerPage(): ReactElement {
             </div>
             <TestscenarioListe scenarioer={scenarioer} />
         </section>
-    )
+    );
 }

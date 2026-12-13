@@ -1,6 +1,6 @@
-import { useBrukerRoller } from '@hooks/queries/useBrukerRoller'
+import { useBrukerRoller } from '@hooks/queries/useBrukerRoller';
 
 export function useErBeslutter() {
-    const { data: brukerRoller } = useBrukerRoller()
-    return brukerRoller.beslutter
+    const { data: brukerRoller } = useBrukerRoller();
+    return brukerRoller.beslutter;
 }

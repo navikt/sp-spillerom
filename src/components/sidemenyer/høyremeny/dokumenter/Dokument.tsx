@@ -1,34 +1,35 @@
-import { PropsWithChildren, ReactElement, useState } from 'react'
-import { BodyShort, Box, HStack, Skeleton, VStack } from '@navikt/ds-react'
-import { ChevronDownIcon, ChevronUpIcon } from '@navikt/aksel-icons'
-import { motion } from 'motion/react'
+import { motion } from 'motion/react';
+import { PropsWithChildren, ReactElement, useState } from 'react';
 
-import { Dokument as _Dokument, Dokumenttype } from '@schemas/dokument'
-import { getFormattedDatetimeString } from '@utils/date-format'
-import { SøknadsInnhold } from '@components/søknad/SøknadsInnhold'
-import { Søknad } from '@schemas/søknad'
-import { AnimatePresenceWrapper } from '@components/AnimatePresenceWrapper'
-import { getTestSafeTransition } from '@utils/tsUtils'
-import { AinntektVisning } from '@components/sidemenyer/høyremeny/dokumenter/AinntektVisning'
-import { ArbeidsforholdVisning } from '@components/sidemenyer/høyremeny/dokumenter/ArbeidsforholdVisning'
-import { PensjonsgivendeInntektVisning } from '@components/sidemenyer/høyremeny/dokumenter/PensjonsgivendeInntektVisning'
-import { Ainntekt } from '@schemas/ainntekt'
-import { Arbeidsforhold } from '@schemas/aareg'
-import { PensjonsgivendeInntekt } from '@schemas/pensjonsgivende'
-import { InntektsmeldingInnhold } from '@components/sidemenyer/høyremeny/dokumenter/InntektsmeldingInnhold'
-import { Inntektsmelding } from '@schemas/inntektsmelding'
-import { DokumentTag } from '@components/ikoner/kilde/kildeTags'
-import { OpenDocumentInSidebarButton } from '@components/sidemenyer/høyremeny/dokumenter/OpenDocumentInSidebarButton'
-import { DokumentSomKanVisesISidebar } from '@/app/person/[pseudoId]/dokumentVisningContext'
+import { ChevronDownIcon, ChevronUpIcon } from '@navikt/aksel-icons';
+import { BodyShort, Box, HStack, Skeleton, VStack } from '@navikt/ds-react';
+
+import { DokumentSomKanVisesISidebar } from '@/app/person/[pseudoId]/dokumentVisningContext';
+import { AnimatePresenceWrapper } from '@components/AnimatePresenceWrapper';
+import { DokumentTag } from '@components/ikoner/kilde/kildeTags';
+import { AinntektVisning } from '@components/sidemenyer/høyremeny/dokumenter/AinntektVisning';
+import { ArbeidsforholdVisning } from '@components/sidemenyer/høyremeny/dokumenter/ArbeidsforholdVisning';
+import { InntektsmeldingInnhold } from '@components/sidemenyer/høyremeny/dokumenter/InntektsmeldingInnhold';
+import { OpenDocumentInSidebarButton } from '@components/sidemenyer/høyremeny/dokumenter/OpenDocumentInSidebarButton';
+import { PensjonsgivendeInntektVisning } from '@components/sidemenyer/høyremeny/dokumenter/PensjonsgivendeInntektVisning';
+import { SøknadsInnhold } from '@components/søknad/SøknadsInnhold';
+import { Arbeidsforhold } from '@schemas/aareg';
+import { Ainntekt } from '@schemas/ainntekt';
+import { Dokument as _Dokument, Dokumenttype } from '@schemas/dokument';
+import { Inntektsmelding } from '@schemas/inntektsmelding';
+import { PensjonsgivendeInntekt } from '@schemas/pensjonsgivende';
+import { Søknad } from '@schemas/søknad';
+import { getFormattedDatetimeString } from '@utils/date-format';
+import { getTestSafeTransition } from '@utils/tsUtils';
 
 interface DokumentProps {
-    dokument: _Dokument
+    dokument: _Dokument;
 }
 
 export function Dokument({ dokument }: DokumentProps): ReactElement {
-    const [open, setOpen] = useState(false)
+    const [open, setOpen] = useState(false);
 
-    const toggleOpen = () => setOpen((prev) => !prev)
+    const toggleOpen = () => setOpen((prev) => !prev);
 
     return (
         <li className="border-b border-ax-border-neutral-subtle py-2">
@@ -109,7 +110,7 @@ export function Dokument({ dokument }: DokumentProps): ReactElement {
                 )}
             </AnimatePresenceWrapper>
         </li>
-    )
+    );
 }
 
 const dokumentVisningstekst: Record<Dokumenttype, string> = {
@@ -122,7 +123,7 @@ const dokumentVisningstekst: Record<Dokumenttype, string> = {
     ainntekt830: 'A-inntekt 8-30',
     arbeidsforhold: 'Arbeidsforhold',
     pensjonsgivendeinntekt: 'Pensjonsgivende inntekt',
-}
+};
 
 export function DokumentSkeleton(): ReactElement {
     return (
@@ -133,7 +134,7 @@ export function DokumentSkeleton(): ReactElement {
                 <Skeleton width={130} className="text-ax-medium" />
             </VStack>
         </DokumentContainer>
-    )
+    );
 }
 
 function DokumentContainer({ children }: PropsWithChildren): ReactElement {
@@ -141,5 +142,5 @@ function DokumentContainer({ children }: PropsWithChildren): ReactElement {
         <HStack as="li" className="border-b border-ax-border-neutral-subtle py-2" gap="space-8">
             {children}
         </HStack>
-    )
+    );
 }

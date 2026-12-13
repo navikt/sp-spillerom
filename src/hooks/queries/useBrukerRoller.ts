@@ -1,7 +1,7 @@
-import { useBrukerinfo } from '@hooks/queries/useBrukerinfo'
+import { useBrukerinfo } from '@hooks/queries/useBrukerinfo';
 
 export function useBrukerRoller() {
-    const { data: brukerinfo } = useBrukerinfo()
+    const { data: brukerinfo } = useBrukerinfo();
 
     return {
         data: {
@@ -9,5 +9,5 @@ export function useBrukerRoller() {
             saksbehandler: brukerinfo?.roller?.includes('SAKSBEHANDLER') ?? false,
             beslutter: brukerinfo?.roller?.includes('BESLUTTER') ?? false,
         },
-    }
+    };
 }

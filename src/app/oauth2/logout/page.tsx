@@ -1,6 +1,7 @@
-import React, { ReactElement } from 'react'
-import { BodyLong, Heading } from '@navikt/ds-react'
-import { PageBlock } from '@navikt/ds-react/Page'
+import React, { ReactElement } from 'react';
+
+import { BodyLong, Heading } from '@navikt/ds-react';
+import { PageBlock } from '@navikt/ds-react/Page';
 
 export default async function Page(): Promise<ReactElement> {
     return (
@@ -10,5 +11,5 @@ export default async function Page(): Promise<ReactElement> {
             </Heading>
             <BodyLong>Denne siden ser du kun i demo.</BodyLong>
         </PageBlock>
-    )
+    );
 }

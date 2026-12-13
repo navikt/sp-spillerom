@@ -1,7 +1,7 @@
-import { z } from 'zod'
+import { z } from 'zod';
 
 // Basert på Maybe<T> = T | null | undefined
-const maybeString = z.string().nullable().optional()
+const maybeString = z.string().nullable().optional();
 
 export const kategoriEnum = z.enum([
     'generelle_bestemmelser',
@@ -13,7 +13,7 @@ export const kategoriEnum = z.enum([
     'medlemmer_med_rett_til_andre_ytelser',
     'opphold_i_institusjon',
     'yrkesskade',
-])
+]);
 
 export const vilkårshjemmelSchema = z.object({
     lovverk: z.string().min(2),
@@ -23,7 +23,7 @@ export const vilkårshjemmelSchema = z.object({
     ledd: maybeString,
     setning: maybeString,
     bokstav: maybeString,
-})
+});
 
 export const årsakSchema = z.object({
     kode: z
@@ -32,7 +32,7 @@ export const årsakSchema = z.object({
         .regex(/^[A-Z0-9_]+$/, 'Kode må kun inneholde store bokstaver A-Z, tall og underscore'),
     beskrivelse: z.string().min(2),
     vilkårshjemmel: vilkårshjemmelSchema.optional(), // noen Årsak-er har dette
-})
+});
 
 export const vilkårSchema = z.object({
     vilkårshjemmel: vilkårshjemmelSchema,
@@ -42,18 +42,18 @@ export const vilkårSchema = z.object({
     ikkeOppfylt: z.array(årsakSchema),
     sistEndretAv: maybeString,
     sistEndretDato: z.string().datetime().optional(),
-})
+});
 
 // Hele kodeverket
-export const kodeverkSchema = z.array(vilkårSchema)
+export const kodeverkSchema = z.array(vilkårSchema);
 
 export const kodeverkFormSchema = z.object({
     vilkar: kodeverkSchema,
-})
+});
 
 // Type exports
-export type Årsak = z.infer<typeof årsakSchema>
-export type Vilkår = z.infer<typeof vilkårSchema>
-export type Vilkårshjemmel = z.infer<typeof vilkårshjemmelSchema>
-export type Kodeverk = z.infer<typeof kodeverkSchema>
-export type KodeverkForm = z.infer<typeof kodeverkFormSchema>
+export type Årsak = z.infer<typeof årsakSchema>;
+export type Vilkår = z.infer<typeof vilkårSchema>;
+export type Vilkårshjemmel = z.infer<typeof vilkårshjemmelSchema>;
+export type Kodeverk = z.infer<typeof kodeverkSchema>;
+export type KodeverkForm = z.infer<typeof kodeverkFormSchema>;

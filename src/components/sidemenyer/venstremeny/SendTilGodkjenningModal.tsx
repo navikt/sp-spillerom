@@ -1,19 +1,20 @@
-'use client'
+'use client';
 
-import { Dispatch, ReactElement, SetStateAction } from 'react'
-import { BodyShort, Button, Dialog, VStack } from '@navikt/ds-react'
-import { useRouter } from 'next/navigation'
+import { useRouter } from 'next/navigation';
+import { Dispatch, ReactElement, SetStateAction } from 'react';
 
-import { Valideringer } from '@components/valideringer/Valideringer'
-import { useSendTilBeslutning } from '@hooks/mutations/useSendTilBeslutning'
-import { useToast } from '@components/ToastProvider'
+import { BodyShort, Button, Dialog, VStack } from '@navikt/ds-react';
 
-import { BeløpForPerioden } from './BeløpForPerioden'
+import { useToast } from '@components/ToastProvider';
+import { Valideringer } from '@components/valideringer/Valideringer';
+import { useSendTilBeslutning } from '@hooks/mutations/useSendTilBeslutning';
+
+import { BeløpForPerioden } from './BeløpForPerioden';
 
 interface SendTilGodkjenningModalProps {
-    open: boolean
-    setOpen: Dispatch<SetStateAction<boolean>>
-    aktivBehandlingId: string
+    open: boolean;
+    setOpen: Dispatch<SetStateAction<boolean>>;
+    aktivBehandlingId: string;
 }
 
 export function SendTilGodkjenningModal({
@@ -21,12 +22,12 @@ export function SendTilGodkjenningModal({
     setOpen,
     aktivBehandlingId,
 }: SendTilGodkjenningModalProps): ReactElement {
-    const router = useRouter()
-    const { visToast } = useToast()
-    const mutation = useSendTilBeslutning()
+    const router = useRouter();
+    const { visToast } = useToast();
+    const mutation = useSendTilBeslutning();
 
     async function håndterSendTilGodkjenning() {
-        const storageValue = sessionStorage.getItem(`${aktivBehandlingId}-individuell-begrunnelse`)
+        const storageValue = sessionStorage.getItem(`${aktivBehandlingId}-individuell-begrunnelse`);
         await mutation.mutateAsync(
             {
                 behandlingId: aktivBehandlingId,
@@ -35,12 +36,12 @@ export function SendTilGodkjenningModal({
             {
                 onSuccess: () => {
                     // Vis success toast og naviger etter at cache invalidation er ferdig
-                    sessionStorage.removeItem(`${aktivBehandlingId}-individuell-begrunnelse`)
-                    visToast('Saken er sendt til beslutter', 'success')
-                    router.push('/')
+                    sessionStorage.removeItem(`${aktivBehandlingId}-individuell-begrunnelse`);
+                    visToast('Saken er sendt til beslutter', 'success');
+                    router.push('/');
                 },
             },
-        )
+        );
     }
 
     return (
@@ -75,5 +76,5 @@ export function SendTilGodkjenningModal({
                 </Dialog.Footer>
             </Dialog.Popup>
         </Dialog>
-    )
+    );
 }

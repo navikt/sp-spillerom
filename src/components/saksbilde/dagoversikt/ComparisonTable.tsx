@@ -1,10 +1,9 @@
-import React, { ReactElement } from 'react'
-import { BodyShort, HStack, Table, VStack } from '@navikt/ds-react'
-import { TableBody, TableDataCell, TableHeader, TableHeaderCell, TableRow } from '@navikt/ds-react/Table'
+import React, { ReactElement } from 'react';
 
-import { YrkesaktivitetMedDagoversikt } from '@components/saksbilde/dagoversikt/Dagoversikt'
-import { erHelg } from '@utils/erHelg'
-import { cn } from '@utils/tw'
+import { BodyShort, HStack, Table, VStack } from '@navikt/ds-react';
+import { TableBody, TableDataCell, TableHeader, TableHeaderCell, TableRow } from '@navikt/ds-react/Table';
+
+import { YrkesaktivitetMedDagoversikt } from '@components/saksbilde/dagoversikt/Dagoversikt';
 import {
     erDagIPeriode,
     finnUtbetalingsdata,
@@ -13,23 +12,25 @@ import {
     getDagtypeText,
     sumArbeidsgiverbeløpForYrkesaktivitet,
     sumPersonbeløpForYrkesaktivitet,
-} from '@components/saksbilde/dagoversikt/dagoversiktUtils'
-import { BeregningResponse } from '@schemas/utbetalingsberegning'
-import { getFormattedDateString } from '@utils/date-format'
-import { formaterBeløpKroner } from '@schemas/pengerUtils'
-import { NavnOgIkon } from '@components/saksbilde/sykepengegrunnlag/NavnOgIkon'
+} from '@components/saksbilde/dagoversikt/dagoversiktUtils';
+import { NavnOgIkon } from '@components/saksbilde/sykepengegrunnlag/NavnOgIkon';
 import {
     countUtbetalingsdagerForYrkesaktivitet,
     formaterDager,
-} from '@components/sidemenyer/venstremeny/Utbetalingsdager'
+} from '@components/sidemenyer/venstremeny/Utbetalingsdager';
+import { formaterBeløpKroner } from '@schemas/pengerUtils';
+import { BeregningResponse } from '@schemas/utbetalingsberegning';
+import { getFormattedDateString } from '@utils/date-format';
+import { erHelg } from '@utils/erHelg';
+import { cn } from '@utils/tw';
 
 interface ComparisonTableProps {
-    yrkesaktiviteter: YrkesaktivitetMedDagoversikt[]
-    utbetalingsberegning: BeregningResponse | null | undefined
+    yrkesaktiviteter: YrkesaktivitetMedDagoversikt[];
+    utbetalingsberegning: BeregningResponse | null | undefined;
 }
 
 export function ComparisonTable({ yrkesaktiviteter, utbetalingsberegning }: ComparisonTableProps): ReactElement {
-    const yrkesaktivitetMedFlestGråDager = finnYrkesaktivitetMedFlestGråDager(yrkesaktiviteter)
+    const yrkesaktivitetMedFlestGråDager = finnYrkesaktivitetMedFlestGråDager(yrkesaktiviteter);
 
     return (
         <HStack wrap={false}>
@@ -65,13 +66,17 @@ export function ComparisonTable({ yrkesaktiviteter, utbetalingsberegning }: Comp
                         {yrkesaktivitetMedFlestGråDager.dagoversikt.map((dag, i) => {
                             const utbetalingsdata = utbetalingsberegning
                                 ? finnUtbetalingsdata(utbetalingsberegning, yrkesaktivitetMedFlestGråDager.id, dag.dato)
-                                : null
+                                : null;
 
-                            const erHelgedag = erHelg(new Date(dag.dato))
-                            const erAGP = erDagIPeriode(dag.dato, 'ARBEIDSGIVERPERIODE', yrkesaktivitetMedFlestGråDager)
+                            const erHelgedag = erHelg(new Date(dag.dato));
+                            const erAGP = erDagIPeriode(
+                                dag.dato,
+                                'ARBEIDSGIVERPERIODE',
+                                yrkesaktivitetMedFlestGråDager,
+                            );
                             const erVentetid =
                                 erDagIPeriode(dag.dato, 'VENTETID', yrkesaktivitetMedFlestGråDager) ||
-                                erDagIPeriode(dag.dato, 'VENTETID_INAKTIV', yrkesaktivitetMedFlestGråDager)
+                                erDagIPeriode(dag.dato, 'VENTETID_INAKTIV', yrkesaktivitetMedFlestGråDager);
 
                             return (
                                 <TableRow
@@ -93,7 +98,7 @@ export function ComparisonTable({ yrkesaktiviteter, utbetalingsberegning }: Comp
                                         -
                                     </TableDataCell>
                                 </TableRow>
-                            )
+                            );
                         })}
                     </TableBody>
                 </Table>
@@ -160,13 +165,13 @@ export function ComparisonTable({ yrkesaktiviteter, utbetalingsberegning }: Comp
                             {yrkesaktivitet.dagoversikt.map((dag, i) => {
                                 const utbetalingsdata = utbetalingsberegning
                                     ? finnUtbetalingsdata(utbetalingsberegning, yrkesaktivitet.id, dag.dato)
-                                    : null
+                                    : null;
 
-                                const erHelgedag = erHelg(new Date(dag.dato))
-                                const erAGP = erDagIPeriode(dag.dato, 'ARBEIDSGIVERPERIODE', yrkesaktivitet)
+                                const erHelgedag = erHelg(new Date(dag.dato));
+                                const erAGP = erDagIPeriode(dag.dato, 'ARBEIDSGIVERPERIODE', yrkesaktivitet);
                                 const erVentetid =
                                     erDagIPeriode(dag.dato, 'VENTETID', yrkesaktivitet) ||
-                                    erDagIPeriode(dag.dato, 'VENTETID_INAKTIV', yrkesaktivitet)
+                                    erDagIPeriode(dag.dato, 'VENTETID_INAKTIV', yrkesaktivitet);
                                 return (
                                     <TableRow
                                         key={i}
@@ -217,14 +222,14 @@ export function ComparisonTable({ yrkesaktiviteter, utbetalingsberegning }: Comp
                                             )}
                                         </TableDataCell>
                                     </TableRow>
-                                )
+                                );
                             })}
                         </TableBody>
                     </Table>
                 </VStack>
             ))}
         </HStack>
-    )
+    );
 }
 
 function finnYrkesaktivitetMedFlestGråDager(yrkesaktiviteter: YrkesaktivitetMedDagoversikt[]) {
@@ -235,8 +240,8 @@ function finnYrkesaktivitetMedFlestGråDager(yrkesaktiviteter: YrkesaktivitetMed
                     erDagIPeriode(dag.dato, 'ARBEIDSGIVERPERIODE', ya) ||
                     erDagIPeriode(dag.dato, 'VENTETID', ya) ||
                     erDagIPeriode(dag.dato, 'VENTETID_INAKTIV', ya),
-            ).length
+            ).length;
 
-        return countAgpVentetidDays(current) > countAgpVentetidDays(max) ? current : max
-    }, yrkesaktiviteter[0])
+        return countAgpVentetidDays(current) > countAgpVentetidDays(max) ? current : max;
+    }, yrkesaktiviteter[0]);
 }

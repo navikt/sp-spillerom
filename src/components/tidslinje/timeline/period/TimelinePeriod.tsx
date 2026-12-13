@@ -1,14 +1,15 @@
-import React, { PropsWithChildren, ReactElement, RefObject, useEffect, useRef, useState } from 'react'
-import { Dayjs } from 'dayjs'
-import { Popover } from '@navikt/ds-react'
-import { PopoverContent } from '@navikt/ds-react/Popover'
+import { Dayjs } from 'dayjs';
+import React, { PropsWithChildren, ReactElement, RefObject, useEffect, useRef, useState } from 'react';
 
-import { useTimelineContext } from '@components/tidslinje/timeline/context'
-import { cn } from '@utils/tw'
-import { ComponentWithType, getNumberOfDays } from '@components/tidslinje/timeline'
-import { useRowContext } from '@components/tidslinje/timeline/row/context'
-import { usePeriodContext } from '@components/tidslinje/timeline/period/context'
-import { usePopoverAnchor } from '@components/tidslinje/timeline/period/usePopoverAnchor'
+import { Popover } from '@navikt/ds-react';
+import { PopoverContent } from '@navikt/ds-react/Popover';
+
+import { ComponentWithType, getNumberOfDays } from '@components/tidslinje/timeline';
+import { useTimelineContext } from '@components/tidslinje/timeline/context';
+import { usePeriodContext } from '@components/tidslinje/timeline/period/context';
+import { usePopoverAnchor } from '@components/tidslinje/timeline/period/usePopoverAnchor';
+import { useRowContext } from '@components/tidslinje/timeline/row/context';
+import { cn } from '@utils/tw';
 
 export type TimelineVariant =
     | 'behandles'
@@ -16,37 +17,37 @@ export type TimelineVariant =
     | 'ingen_utbetaling'
     | 'revurdert'
     | 'ghost'
-    | 'tilkommen_inntekt'
+    | 'tilkommen_inntekt';
 
 export interface TimelinePeriodProps extends PropsWithChildren {
-    startDate: Dayjs
-    endDate: Dayjs
-    skjæringstidspunkt?: Dayjs
-    activePeriod?: boolean
-    onSelectPeriod?: () => void
-    icon?: ReactElement
-    variant: TimelineVariant
-    generasjonIndex?: number
+    startDate: Dayjs;
+    endDate: Dayjs;
+    skjæringstidspunkt?: Dayjs;
+    activePeriod?: boolean;
+    onSelectPeriod?: () => void;
+    icon?: ReactElement;
+    variant: TimelineVariant;
+    generasjonIndex?: number;
 }
 
 export const TimelinePeriod: ComponentWithType<TimelinePeriodProps> = (): ReactElement => {
-    const buttonRef = useRef<HTMLButtonElement>(null)
-    const { onMouseOver, onMouseOut, anchorEl, open, onClose } = usePopoverAnchor()
-    const { dayLength, endDate: timelineEnd } = useTimelineContext()
-    const { allPeriods } = useRowContext()
-    const { periodId } = usePeriodContext()
-    const showIcon = useIsWiderThan(buttonRef, 32)
+    const buttonRef = useRef<HTMLButtonElement>(null);
+    const { onMouseOver, onMouseOut, anchorEl, open, onClose } = usePopoverAnchor();
+    const { dayLength, endDate: timelineEnd } = useTimelineContext();
+    const { allPeriods } = useRowContext();
+    const { periodId } = usePeriodContext();
+    const showIcon = useIsWiderThan(buttonRef, 32);
 
-    const period = allPeriods.find((p) => p.id === periodId)
+    const period = allPeriods.find((p) => p.id === periodId);
 
-    if (!period) return <></>
+    if (!period) return <></>;
 
-    const { startDate, endDate, cropLeft, cropRight, isActive, onSelectPeriod, icon, variant, children } = period
+    const { startDate, endDate, cropLeft, cropRight, isActive, onSelectPeriod, icon, variant, children } = period;
 
     // TODO ordne bredde og plassering et annet sted
-    const width = getNumberOfDays(startDate, endDate) * dayLength
-    const daysFromEnd = timelineEnd.diff(endDate, 'day')
-    const placement = daysFromEnd * dayLength
+    const width = getNumberOfDays(startDate, endDate) * dayLength;
+    const daysFromEnd = timelineEnd.diff(endDate, 'day');
+    const placement = daysFromEnd * dayLength;
 
     return (
         <>
@@ -72,24 +73,24 @@ export const TimelinePeriod: ComponentWithType<TimelinePeriodProps> = (): ReactE
                 <PopoverContent>{children}</PopoverContent>
             </Popover>
         </>
-    )
-}
+    );
+};
 
-TimelinePeriod.componentType = 'TimelinePeriod'
+TimelinePeriod.componentType = 'TimelinePeriod';
 
 const useIsWiderThan = (ref: RefObject<HTMLElement | null>, targetWidth: number) => {
-    const [isWider, setIsWider] = useState(false)
+    const [isWider, setIsWider] = useState(false);
 
     useEffect(() => {
-        if (!ref.current) return
+        if (!ref.current) return;
 
         const observer = new ResizeObserver(([entry]) => {
-            setIsWider(entry.contentRect.width >= targetWidth)
-        })
+            setIsWider(entry.contentRect.width >= targetWidth);
+        });
 
-        observer.observe(ref.current)
-        return () => observer.disconnect()
-    }, [ref, targetWidth])
+        observer.observe(ref.current);
+        return () => observer.disconnect();
+    }, [ref, targetWidth]);
 
-    return isWider
-}
+    return isWider;
+};

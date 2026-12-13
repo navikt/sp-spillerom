@@ -1,14 +1,14 @@
-import { useQuery } from '@tanstack/react-query'
-import { z } from 'zod/v4'
+import { z } from 'zod/v4';
 
-import { fetchAndParse } from '@utils/fetch'
-import { ProblemDetailsError } from '@utils/ProblemDetailsError'
-import { BehandlingEndring, behandlingEndringSchema } from '@schemas/behandling'
-import { queryKeys } from '@utils/queryKeys'
-import { useRouteParams } from '@hooks/useRouteParams'
+import { useRouteParams } from '@hooks/useRouteParams';
+import { BehandlingEndring, behandlingEndringSchema } from '@schemas/behandling';
+import { useQuery } from '@tanstack/react-query';
+import { ProblemDetailsError } from '@utils/ProblemDetailsError';
+import { fetchAndParse } from '@utils/fetch';
+import { queryKeys } from '@utils/queryKeys';
 
 export function useBehandlingHistorikk() {
-    const { pseudoId, behandlingId } = useRouteParams()
+    const { pseudoId, behandlingId } = useRouteParams();
 
     return useQuery<BehandlingEndring[], ProblemDetailsError>({
         queryKey: queryKeys.behandlingHistorikk(pseudoId, behandlingId),
@@ -18,5 +18,5 @@ export function useBehandlingHistorikk() {
                 z.array(behandlingEndringSchema),
             ),
         enabled: Boolean(pseudoId && behandlingId),
-    })
+    });
 }

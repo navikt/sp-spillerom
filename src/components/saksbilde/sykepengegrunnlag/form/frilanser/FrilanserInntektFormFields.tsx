@@ -1,20 +1,21 @@
-import React, { Fragment, ReactElement } from 'react'
-import { Controller, useFormContext, useWatch } from 'react-hook-form'
-import { Radio, RadioGroup } from '@navikt/ds-react'
+import React, { Fragment, ReactElement } from 'react';
+import { Controller, useFormContext, useWatch } from 'react-hook-form';
 
+import { Radio, RadioGroup } from '@navikt/ds-react';
+
+import { PengerField } from '@components/saksbilde/sykepengegrunnlag/form/PengerField';
+import { VisAinntekt } from '@components/saksbilde/sykepengegrunnlag/form/VisAinntekt';
+import { InntektRequestFor } from '@components/saksbilde/sykepengegrunnlag/form/defaultValues';
 import {
     FrilanserInntektType,
     frilanserInntektTypeSchema,
     FrilanserSkjønnsfastsettelseÅrsak,
     frilanserSkjønnsfastsettelseÅrsakSchema,
-} from '@schemas/inntektRequest'
-import { PengerField } from '@components/saksbilde/sykepengegrunnlag/form/PengerField'
-import { InntektRequestFor } from '@components/saksbilde/sykepengegrunnlag/form/defaultValues'
-import { VisAinntekt } from '@components/saksbilde/sykepengegrunnlag/form/VisAinntekt'
+} from '@schemas/inntektRequest';
 
 export function FrilanserInntektFormFields({ yrkesaktivitetId }: { yrkesaktivitetId: string }): ReactElement {
-    const { control, setValue } = useFormContext<InntektRequestFor<'FRILANSER'>>()
-    const valgtType = useWatch({ control, name: 'data.type' })
+    const { control, setValue } = useFormContext<InntektRequestFor<'FRILANSER'>>();
+    const valgtType = useWatch({ control, name: 'data.type' });
 
     return (
         <>
@@ -27,10 +28,10 @@ export function FrilanserInntektFormFields({ yrkesaktivitetId }: { yrkesaktivite
                         legend="Velg kilde for inntektsdata"
                         size="small"
                         onChange={(value) => {
-                            field.onChange(value)
+                            field.onChange(value);
                             if (value === 'SKJONNSFASTSETTELSE') {
-                                setValue('data.årsak', frilanserSkjønnsfastsettelseÅrsakSchema.options[0])
-                                setValue('data.årsinntekt', 0)
+                                setValue('data.årsak', frilanserSkjønnsfastsettelseÅrsakSchema.options[0]);
+                                setValue('data.årsinntekt', 0);
                             }
                         }}
                     >
@@ -67,15 +68,15 @@ export function FrilanserInntektFormFields({ yrkesaktivitetId }: { yrkesaktivite
                 </>
             )}
         </>
-    )
+    );
 }
 
 const typeLabels: Record<FrilanserInntektType, string> = {
     AINNTEKT: 'Hent fra A-inntekt',
     SKJONNSFASTSETTELSE: 'Skjønnsfastsatt',
-}
+};
 
 export const frilanserSkjønnsfastsettelseÅrsakLabels: Record<FrilanserSkjønnsfastsettelseÅrsak, string> = {
     AVVIK_25_PROSENT: 'Skjønnsfastsettelse ved mer enn 25 % avvik (§ 8-30 andre ledd)',
     MANGELFULL_RAPPORTERING: 'Skjønnsfastsettelse ved mangelfull eller uriktig rapportering (§ 8-30 tredje ledd)',
-}
+};

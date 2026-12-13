@@ -1,6 +1,6 @@
-import { z } from 'zod/v4'
+import { z } from 'zod/v4';
 
-import { behandlingStatusSchema } from './behandling'
+import { behandlingStatusSchema } from './behandling';
 
 const yrkesaktivitetTypeSchema = z.enum([
     'ARBEIDSTAKER',
@@ -8,9 +8,9 @@ const yrkesaktivitetTypeSchema = z.enum([
     'SELVSTENDIG_NÆRINGSDRIVENDE',
     'INAKTIV',
     'ARBEIDSLEDIG',
-])
+]);
 
-const tilkommenInntektYrkesaktivitetTypeSchema = z.enum(['VIRKSOMHET', 'PRIVATPERSON', 'NÆRINGSDRIVENDE'])
+const tilkommenInntektYrkesaktivitetTypeSchema = z.enum(['VIRKSOMHET', 'PRIVATPERSON', 'NÆRINGSDRIVENDE']);
 
 const tidslinjeYrkesaktivitetSchema = z.object({
     id: z.string(),
@@ -18,7 +18,7 @@ const tidslinjeYrkesaktivitetSchema = z.object({
     orgnummer: z.string().nullable(),
     orgnavn: z.string().nullable(),
     yrkesaktivitetType: yrkesaktivitetTypeSchema,
-})
+});
 
 const tidslinjeTilkommenInntektSchema = z.object({
     id: z.string(),
@@ -27,7 +27,7 @@ const tidslinjeTilkommenInntektSchema = z.object({
     yrkesaktivitetType: tilkommenInntektYrkesaktivitetTypeSchema,
     fom: z.iso.date(),
     tom: z.iso.date(),
-})
+});
 
 export const tidslinjeBehandlingSchema = z.object({
     id: z.string(),
@@ -39,10 +39,10 @@ export const tidslinjeBehandlingSchema = z.object({
     revurdererBehandlingId: z.string().nullable(),
     yrkesaktiviteter: z.array(tidslinjeYrkesaktivitetSchema),
     tilkommenInntekt: z.array(tidslinjeTilkommenInntektSchema),
-})
+});
 
-export const tidslinjeBehandlingerSchema = z.array(tidslinjeBehandlingSchema)
+export const tidslinjeBehandlingerSchema = z.array(tidslinjeBehandlingSchema);
 
-export type TidslinjeBehandling = z.infer<typeof tidslinjeBehandlingSchema>
-export type TidslinjeYrkesaktivitet = z.infer<typeof tidslinjeYrkesaktivitetSchema>
-export type TidslinjeTilkommenInntekt = z.infer<typeof tidslinjeTilkommenInntektSchema>
+export type TidslinjeBehandling = z.infer<typeof tidslinjeBehandlingSchema>;
+export type TidslinjeYrkesaktivitet = z.infer<typeof tidslinjeYrkesaktivitetSchema>;
+export type TidslinjeTilkommenInntekt = z.infer<typeof tidslinjeTilkommenInntektSchema>;

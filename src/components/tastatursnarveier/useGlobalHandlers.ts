@@ -1,23 +1,23 @@
-import { useTheme } from 'next-themes'
+import { useTheme } from 'next-themes';
 
-import { ShortcutId } from '@components/tastatursnarveier/shortcutMetadata'
-import { ShortcutHandler } from '@components/tastatursnarveier/context'
-import { usePersoninfo } from '@hooks/queries/usePersoninfo'
+import { ShortcutHandler } from '@components/tastatursnarveier/context';
+import { ShortcutId } from '@components/tastatursnarveier/shortcutMetadata';
+import { usePersoninfo } from '@hooks/queries/usePersoninfo';
 
 type GlobalHandlersResponse = {
-    allGlobalHandlers: Partial<Record<ShortcutId, ShortcutHandler>>
-    externalLinks: Partial<Record<ShortcutId, ShortcutHandler>>
-}
+    allGlobalHandlers: Partial<Record<ShortcutId, ShortcutHandler>>;
+    externalLinks: Partial<Record<ShortcutId, ShortcutHandler>>;
+};
 
 export function useGlobalHandlers(): GlobalHandlersResponse {
-    const { data: personinfo } = usePersoninfo()
-    const { theme, setTheme } = useTheme()
-    const fødselsnummer = personinfo?.fødselsnummer
-    const aktørId = personinfo?.aktørId
+    const { data: personinfo } = usePersoninfo();
+    const { theme, setTheme } = useTheme();
+    const fødselsnummer = personinfo?.fødselsnummer;
+    const aktørId = personinfo?.aktørId;
 
     const toggleDarkMode = () => {
-        setTheme(theme === 'dark' ? 'light' : 'dark')
-    }
+        setTheme(theme === 'dark' ? 'light' : 'dark');
+    };
 
     const externalLinks: Partial<Record<ShortcutId, ShortcutHandler>> = {
         open_aa_reg: () =>
@@ -60,18 +60,18 @@ export function useGlobalHandlers(): GlobalHandlersResponse {
             ),
         open_modia_sykefraværsoppfølging: () =>
             hoppTilModia('https://syfomodiaperson.intern.nav.no/sykefravaer/', fødselsnummer),
-    }
+    };
 
     return {
         allGlobalHandlers: { ...externalLinks, toggle_dark_mode: toggleDarkMode },
         externalLinks: externalLinks,
-    }
+    };
 }
 
 async function redirigerTilArbeidOgInntektUrl(url: string, fødselsnummer?: string) {
     if (!fødselsnummer) {
-        window.open('https://arbeid-og-inntekt.nais.adeo.no')
-        return
+        window.open('https://arbeid-og-inntekt.nais.adeo.no');
+        return;
     }
     try {
         const response = await fetch(url, {
@@ -81,26 +81,26 @@ async function redirigerTilArbeidOgInntektUrl(url: string, fødselsnummer?: stri
                 'Nav-Enhet': '4488',
                 'Nav-A-inntekt-Filter': '8-28Sykepenger',
             },
-        })
-        const data = await response.text()
-        window.open(data)
+        });
+        const data = await response.text();
+        window.open(data);
     } catch {
-        window.open('https://arbeid-og-inntekt.nais.adeo.no/api/v2/redirect/error')
+        window.open('https://arbeid-og-inntekt.nais.adeo.no/api/v2/redirect/error');
     }
 }
 
 async function hoppTilModia(url: string, fødselsnummer?: string) {
-    const forbered = () => (fødselsnummer ? settModiaContext(fødselsnummer) : nullstillModiaContext())
+    const forbered = () => (fødselsnummer ? settModiaContext(fødselsnummer) : nullstillModiaContext());
     try {
-        await forbered()
+        await forbered();
     } catch {
         const tekst = fødselsnummer
             ? 'Søk av person i Modia feilet, du må søke den opp manuelt når du kommer til Modia.'
-            : 'Forrige person kan fortsatt være valgt når du kommer til Modia.'
-        const fortsett = confirm(`${tekst}\n\nTrykk på OK for fortsette til Modia.`)
-        if (!fortsett) return
+            : 'Forrige person kan fortsatt være valgt når du kommer til Modia.';
+        const fortsett = confirm(`${tekst}\n\nTrykk på OK for fortsette til Modia.`);
+        if (!fortsett) return;
     }
-    window.open(url)
+    window.open(url);
 }
 
 async function settModiaContext(fødselsnummer: string) {
@@ -113,11 +113,11 @@ async function settModiaContext(fødselsnummer: string) {
             verdi: fødselsnummer,
             eventType: 'NY_AKTIV_BRUKER',
         }),
-    })
-    if (!response.ok) throw Error('Setting av context feilet')
+    });
+    if (!response.ok) throw Error('Setting av context feilet');
 }
 
 async function nullstillModiaContext() {
-    const response = await fetch(`/api/modia/aktiv-bruker`, { method: 'DELETE' })
-    if (!response.ok) throw Error('Nullstilling av context feilet')
+    const response = await fetch(`/api/modia/aktiv-bruker`, { method: 'DELETE' });
+    if (!response.ok) throw Error('Nullstilling av context feilet');
 }

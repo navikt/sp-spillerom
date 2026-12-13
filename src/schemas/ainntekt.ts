@@ -1,4 +1,4 @@
-import { z } from 'zod/v4'
+import { z } from 'zod/v4';
 
 const inntektSchema = z.object({
     type: z.string(),
@@ -7,7 +7,7 @@ const inntektSchema = z.object({
     beskrivelse: z.string(),
     inngaarIGrunnlagForTrekk: z.boolean(),
     utloeserArbeidsgiveravgift: z.boolean(),
-})
+});
 
 const maanedSchema = z.object({
     maaned: z.string(),
@@ -18,10 +18,10 @@ const maanedSchema = z.object({
     inntektListe: z.array(inntektSchema),
     forskuddstrekkListe: z.array(z.unknown()),
     avvikListe: z.array(z.unknown()),
-})
+});
 
 export const ainntektSchema = z.object({
     data: z.array(maanedSchema),
-})
+});
 
-export type Ainntekt = z.infer<typeof ainntektSchema>
+export type Ainntekt = z.infer<typeof ainntektSchema>;

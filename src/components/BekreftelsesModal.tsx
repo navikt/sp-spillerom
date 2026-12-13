@@ -1,4 +1,6 @@
-import { Alert, Button, Dialog } from '@navikt/ds-react'
+import { Dispatch, ReactElement, SetStateAction } from 'react';
+
+import { Alert, Button, Dialog } from '@navikt/ds-react';
 import {
     DialogBody,
     DialogCloseTrigger,
@@ -6,15 +8,14 @@ import {
     DialogHeader,
     DialogPopup,
     DialogTitle,
-} from '@navikt/ds-react/Dialog'
-import { Dispatch, ReactElement, SetStateAction } from 'react'
+} from '@navikt/ds-react/Dialog';
 
 interface BekreftelsesModalProps {
-    open: boolean
-    setOpen: Dispatch<SetStateAction<boolean>>
-    tittel: string
-    melding: string
-    onBekreft: () => void
+    open: boolean;
+    setOpen: Dispatch<SetStateAction<boolean>>;
+    tittel: string;
+    melding: string;
+    onBekreft: () => void;
 }
 
 export function BekreftelsesModal({ open, tittel, melding, onBekreft, setOpen }: BekreftelsesModalProps): ReactElement {
@@ -39,5 +40,5 @@ export function BekreftelsesModal({ open, tittel, melding, onBekreft, setOpen }:
                 </DialogFooter>
             </DialogPopup>
         </Dialog>
-    )
+    );
 }

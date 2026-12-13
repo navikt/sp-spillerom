@@ -1,4 +1,4 @@
-import { erDevLokalEllerDemo } from '@/env'
+import { erDevLokalEllerDemo } from '@/env';
 
 export type KeyCode =
     | 'F1'
@@ -14,9 +14,9 @@ export type KeyCode =
     | 'KeyO'
     | 'KeyR'
     | 'KeyS'
-    | 'KeyT'
+    | 'KeyT';
 
-export type ModifierKey = 'Alt' | 'Shift' | 'Meta'
+export type ModifierKey = 'Alt' | 'Shift' | 'Meta';
 
 export type ShortcutId =
     | 'open_tastatursnarveier'
@@ -34,17 +34,17 @@ export type ShortcutId =
     | 'open_rutiner'
     | 'open_modia_sykefraværsoppfølging'
     | 'open_testdata'
-    | 'toggle_dark_mode'
+    | 'toggle_dark_mode';
 
 export type ShortcutMetadata = {
-    id: ShortcutId
-    key: KeyCode
-    modifier?: ModifierKey
-    visningstekst?: string
-    externalLinkTekst?: string
-    ignoreIfModifiers?: boolean
-    utviklerOnly?: boolean
-}
+    id: ShortcutId;
+    key: KeyCode;
+    modifier?: ModifierKey;
+    visningstekst?: string;
+    externalLinkTekst?: string;
+    ignoreIfModifiers?: boolean;
+    utviklerOnly?: boolean;
+};
 
 export const shortcutMetadata: ShortcutMetadata[] = [
     {
@@ -174,34 +174,34 @@ export const shortcutMetadata: ShortcutMetadata[] = [
               },
           ] satisfies ShortcutMetadata[])
         : []),
-]
+];
 
 export const modifierLabels: Record<ModifierKey, string> = {
     Alt: isMacOS() ? '⌥' : 'ALT',
     Shift: '⇧',
     Meta: isMacOS() ? '⌘' : 'CTRL',
-}
+};
 
 export function keyCodeLabel(code: KeyCode): string {
     if (code.includes('Key')) {
-        return code.replace('Key', '')
+        return code.replace('Key', '');
     } else if (['F1'].includes(code)) {
-        return code
+        return code;
     } else {
-        return 'Du må oppdatere keyCodeLabel for å støtte denne KeyCode-en'
+        return 'Du må oppdatere keyCodeLabel for å støtte denne KeyCode-en';
     }
 }
 
 interface NavigatorUAData {
-    platform: string
+    platform: string;
 }
 
 interface NavigatorWithUAData extends Navigator {
-    userAgentData?: NavigatorUAData
+    userAgentData?: NavigatorUAData;
 }
 
 function isMacOS(): boolean {
-    const nav = navigator as NavigatorWithUAData
-    const platform = nav.userAgentData?.platform ?? navigator.userAgent
-    return platform.toLowerCase().includes('mac')
+    const nav = navigator as NavigatorWithUAData;
+    const platform = nav.userAgentData?.platform ?? navigator.userAgent;
+    return platform.toLowerCase().includes('mac');
 }

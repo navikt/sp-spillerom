@@ -1,17 +1,21 @@
-import { ReactElement } from 'react'
-import { BodyShort, VStack } from '@navikt/ds-react'
+import { ReactElement } from 'react';
 
-import { Historikkinnslag, HistorikkinnslagSkeleton } from '@components/sidemenyer/høyremeny/historikk/Historikkinnslag'
-import { useBehandlingHistorikk } from '@hooks/queries/useBehandlingHistorikk'
+import { BodyShort, VStack } from '@navikt/ds-react';
+
+import {
+    Historikkinnslag,
+    HistorikkinnslagSkeleton,
+} from '@components/sidemenyer/høyremeny/historikk/Historikkinnslag';
+import { useBehandlingHistorikk } from '@hooks/queries/useBehandlingHistorikk';
 
 export function Historikk(): ReactElement {
-    const { data: historikk, isLoading, isError } = useBehandlingHistorikk()
+    const { data: historikk, isLoading, isError } = useBehandlingHistorikk();
 
-    if (isLoading) return <HistorikkSkeleton />
-    if (isError || !historikk) return <></> // vis noe fornuftig
-    if (historikk.length === 0) return <BodyShort>Ingen historikk</BodyShort>
+    if (isLoading) return <HistorikkSkeleton />;
+    if (isError || !historikk) return <></>; // vis noe fornuftig
+    if (historikk.length === 0) return <BodyShort>Ingen historikk</BodyShort>;
 
-    const sorterteHistorikkinnslag = [...historikk].sort((a, b) => b.endretTidspunkt.localeCompare(a.endretTidspunkt))
+    const sorterteHistorikkinnslag = [...historikk].sort((a, b) => b.endretTidspunkt.localeCompare(a.endretTidspunkt));
 
     return (
         <VStack as="ul" role="list" aria-label="Historikk over endringer">
@@ -22,7 +26,7 @@ export function Historikk(): ReactElement {
                 />
             ))}
         </VStack>
-    )
+    );
 }
 
 function HistorikkSkeleton(): ReactElement {
@@ -32,5 +36,5 @@ function HistorikkSkeleton(): ReactElement {
             <HistorikkinnslagSkeleton />
             <HistorikkinnslagSkeleton />
         </VStack>
-    )
+    );
 }

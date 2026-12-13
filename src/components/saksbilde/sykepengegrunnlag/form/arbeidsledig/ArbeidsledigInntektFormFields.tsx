@@ -1,14 +1,15 @@
-import React, { ReactElement } from 'react'
-import { Controller, useFormContext, useWatch } from 'react-hook-form'
-import { Radio, RadioGroup } from '@navikt/ds-react'
+import React, { ReactElement } from 'react';
+import { Controller, useFormContext, useWatch } from 'react-hook-form';
 
-import { InntektRequestFor } from '@components/saksbilde/sykepengegrunnlag/form/defaultValues'
-import { ArbeidsledigInntektType, arbeidsledigInntektTypeSchema } from '@schemas/inntektRequest'
-import { PengerField } from '@components/saksbilde/sykepengegrunnlag/form/PengerField'
+import { Radio, RadioGroup } from '@navikt/ds-react';
+
+import { PengerField } from '@components/saksbilde/sykepengegrunnlag/form/PengerField';
+import { InntektRequestFor } from '@components/saksbilde/sykepengegrunnlag/form/defaultValues';
+import { ArbeidsledigInntektType, arbeidsledigInntektTypeSchema } from '@schemas/inntektRequest';
 
 export function ArbeidsledigInntektFormFields(): ReactElement {
-    const { control } = useFormContext<InntektRequestFor<'ARBEIDSLEDIG'>>()
-    const valgtType = useWatch({ control, name: 'data.type' })
+    const { control } = useFormContext<InntektRequestFor<'ARBEIDSLEDIG'>>();
+    const valgtType = useWatch({ control, name: 'data.type' });
 
     return (
         <>
@@ -31,11 +32,11 @@ export function ArbeidsledigInntektFormFields(): ReactElement {
                 <PengerField className="w-[212px]" name="data.årsinntekt" label="Årsinntekt" />
             )}
         </>
-    )
+    );
 }
 
 const typeLabels: Record<ArbeidsledigInntektType, string> = {
     DAGPENGER: 'Dagpenger',
     VARTPENGER: 'Vartpenger',
     VENTELONN: 'Ventelønn',
-}
+};

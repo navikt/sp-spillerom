@@ -1,9 +1,10 @@
-import { ReactElement } from 'react'
-import { Alert, BodyShort, Button, HStack } from '@navikt/ds-react'
+import { ReactElement } from 'react';
+
+import { Alert, BodyShort, Button, HStack } from '@navikt/ds-react';
 
 interface FetchErrorProps {
-    refetch: () => void
-    message: string
+    refetch: () => void;
+    message: string;
 }
 
 export function FetchError({ refetch, message }: FetchErrorProps): ReactElement {
@@ -16,5 +17,5 @@ export function FetchError({ refetch, message }: FetchErrorProps): ReactElement 
                 </Button>
             </HStack>
         </Alert>
-    )
+    );
 }

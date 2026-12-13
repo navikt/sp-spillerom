@@ -1,47 +1,48 @@
-import { ReactElement } from 'react'
-import { BodyShort, HStack } from '@navikt/ds-react'
-import { BriefcaseIcon } from '@navikt/aksel-icons'
+import { ReactElement } from 'react';
 
-import { maybeOrgnummer, YrkesaktivitetKategorisering } from '@schemas/yrkesaktivitetKategorisering'
-import { OrgMedCopyButton } from '@components/organisasjon/OrgMedCopyButton'
+import { BriefcaseIcon } from '@navikt/aksel-icons';
+import { BodyShort, HStack } from '@navikt/ds-react';
+
+import { OrgMedCopyButton } from '@components/organisasjon/OrgMedCopyButton';
+import { maybeOrgnummer, YrkesaktivitetKategorisering } from '@schemas/yrkesaktivitetKategorisering';
 
 function getKategoriseringTekst(
     kategorisering: YrkesaktivitetKategorisering,
     maybeOrgnavn: string | null,
     medOrgnummer: boolean,
 ): ReactElement {
-    const orgnummer = maybeOrgnummer(kategorisering)
-    const orgnavn = maybeOrgnavn ?? 'ukjent organisasjon'
+    const orgnummer = maybeOrgnummer(kategorisering);
+    const orgnavn = maybeOrgnavn ?? 'ukjent organisasjon';
 
     switch (kategorisering.inntektskategori) {
         case 'ARBEIDSTAKER':
-            if (!orgnummer) return <>Arbeidstaker</>
-            if (medOrgnummer) return <OrgMedCopyButton orgnummer={orgnummer} orgnavn={orgnavn} />
-            return <span data-sensitive>{orgnavn}</span>
+            if (!orgnummer) return <>Arbeidstaker</>;
+            if (medOrgnummer) return <OrgMedCopyButton orgnummer={orgnummer} orgnavn={orgnavn} />;
+            return <span data-sensitive>{orgnavn}</span>;
         case 'FRILANSER':
-            if (!orgnummer) return <>Frilanser</>
-            if (medOrgnummer) return <OrgMedCopyButton orgnummer={orgnummer} orgnavn={`Frilanser hos ${orgnavn}`} />
+            if (!orgnummer) return <>Frilanser</>;
+            if (medOrgnummer) return <OrgMedCopyButton orgnummer={orgnummer} orgnavn={`Frilanser hos ${orgnavn}`} />;
             return (
                 <>
                     Frilanser hos <span data-sensitive>{orgnavn}</span>
                 </>
-            )
+            );
         case 'SELVSTENDIG_NÆRINGSDRIVENDE':
-            return <>Selvstendig næringsdrivende</>
+            return <>Selvstendig næringsdrivende</>;
         case 'ARBEIDSLEDIG':
-            return <>Arbeidsledig</>
+            return <>Arbeidsledig</>;
         case 'INAKTIV':
-            return <>Inaktiv</>
+            return <>Inaktiv</>;
         default:
-            return <>Ukjent</>
+            return <>Ukjent</>;
     }
 }
 
 interface NavnOgIkonProps {
-    kategorisering: YrkesaktivitetKategorisering
-    orgnavn: string | null
-    className?: string
-    medOrgnummer?: boolean
+    kategorisering: YrkesaktivitetKategorisering;
+    orgnavn: string | null;
+    className?: string;
+    medOrgnummer?: boolean;
 }
 
 export function NavnOgIkon({
@@ -57,5 +58,5 @@ export function NavnOgIkon({
                 {getKategoriseringTekst(kategorisering, orgnavn, medOrgnummer)}
             </BodyShort>
         </HStack>
-    )
+    );
 }

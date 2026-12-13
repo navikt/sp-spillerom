@@ -1,24 +1,25 @@
-import React, { ReactElement } from 'react'
-import { Controller, FormProvider, useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { Button, HStack, Textarea, VStack } from '@navikt/ds-react'
+import React, { ReactElement } from 'react';
+import { Controller, FormProvider, useForm } from 'react-hook-form';
 
-import { useOppdaterInntekt } from '@hooks/mutations/useOppdaterInntekt'
-import { InntektRequest, inntektRequestSchema, Inntektskategori } from '@schemas/inntektRequest'
-import { ArbeidstakerInntektFormFields } from '@components/saksbilde/sykepengegrunnlag/form/arbeidstaker/ArbeidstakerInntektFormFields'
-import { PensjonsgivendeInntektFormFields } from '@components/saksbilde/sykepengegrunnlag/form/pensjonsgivende/PensjonsgivendeInntektFormFields'
-import { FrilanserInntektFormFields } from '@components/saksbilde/sykepengegrunnlag/form/frilanser/FrilanserInntektFormFields'
-import { getDefaultValues, InntektRequestFor } from '@components/saksbilde/sykepengegrunnlag/form/defaultValues'
-import { ArbeidsledigInntektFormFields } from '@components/saksbilde/sykepengegrunnlag/form/arbeidsledig/ArbeidsledigInntektFormFields'
-import { Feiloppsummering } from '@components/saksbilde/sykepengegrunnlag/form/Feiloppsummering'
+import { Button, HStack, Textarea, VStack } from '@navikt/ds-react';
+
+import { Feiloppsummering } from '@components/saksbilde/sykepengegrunnlag/form/Feiloppsummering';
+import { ArbeidsledigInntektFormFields } from '@components/saksbilde/sykepengegrunnlag/form/arbeidsledig/ArbeidsledigInntektFormFields';
+import { ArbeidstakerInntektFormFields } from '@components/saksbilde/sykepengegrunnlag/form/arbeidstaker/ArbeidstakerInntektFormFields';
+import { getDefaultValues, InntektRequestFor } from '@components/saksbilde/sykepengegrunnlag/form/defaultValues';
+import { FrilanserInntektFormFields } from '@components/saksbilde/sykepengegrunnlag/form/frilanser/FrilanserInntektFormFields';
+import { PensjonsgivendeInntektFormFields } from '@components/saksbilde/sykepengegrunnlag/form/pensjonsgivende/PensjonsgivendeInntektFormFields';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useOppdaterInntekt } from '@hooks/mutations/useOppdaterInntekt';
+import { InntektRequest, inntektRequestSchema, Inntektskategori } from '@schemas/inntektRequest';
 
 type SykepengegrunnlagFormProps = {
-    kategori: Inntektskategori
-    inntektRequest: InntektRequest
-    yrkesaktivitetId: string
-    lukkForm: () => void
-    erFørstegangsRedigering?: boolean
-}
+    kategori: Inntektskategori;
+    inntektRequest: InntektRequest;
+    yrkesaktivitetId: string;
+    lukkForm: () => void;
+    erFørstegangsRedigering?: boolean;
+};
 
 export function SykepengegrunnlagForm({
     kategori,
@@ -27,19 +28,19 @@ export function SykepengegrunnlagForm({
     lukkForm,
     erFørstegangsRedigering = false,
 }: SykepengegrunnlagFormProps): ReactElement {
-    const mutation = useOppdaterInntekt()
-    const defaultValues = getDefaultValues(kategori, inntektRequest as InntektRequestFor<typeof kategori>)
+    const mutation = useOppdaterInntekt();
+    const defaultValues = getDefaultValues(kategori, inntektRequest as InntektRequestFor<typeof kategori>);
     const form = useForm<InntektRequestFor<typeof kategori>>({
         resolver: zodResolver(inntektRequestSchema),
         defaultValues,
         shouldFocusError: false,
-    })
+    });
 
     async function onSubmit(inntektRequest: InntektRequestFor<typeof kategori>) {
-        await mutation.mutateAsync({ yrkesaktivitetId, inntektRequest }, { onSuccess: () => lukkForm() })
+        await mutation.mutateAsync({ yrkesaktivitetId, inntektRequest }, { onSuccess: () => lukkForm() });
     }
 
-    const FormFields = FormFieldsFor[kategori]
+    const FormFields = FormFieldsFor[kategori];
 
     return (
         <FormProvider {...form}>
@@ -80,7 +81,7 @@ export function SykepengegrunnlagForm({
                 </HStack>
             </VStack>
         </FormProvider>
-    )
+    );
 }
 
 const FormFieldsFor: Record<
@@ -92,4 +93,4 @@ const FormFieldsFor: Record<
     INAKTIV: PensjonsgivendeInntektFormFields,
     FRILANSER: FrilanserInntektFormFields,
     ARBEIDSLEDIG: ArbeidsledigInntektFormFields,
-}
+};

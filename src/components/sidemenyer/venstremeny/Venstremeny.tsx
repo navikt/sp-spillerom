@@ -1,55 +1,56 @@
-'use client'
+'use client';
 
-import { ReactElement, useState } from 'react'
-import { useRouter } from 'next/navigation'
-import { Bleed, BodyShort, Box, Button, HStack, Tooltip, VStack } from '@navikt/ds-react'
-import { CalendarIcon } from '@navikt/aksel-icons'
-import { useQueryClient } from '@tanstack/react-query'
+import { useRouter } from 'next/navigation';
+import { ReactElement, useState } from 'react';
 
-import { Sidemeny } from '@components/sidemenyer/Sidemeny'
-import { useAktivBehandlingMedLoading } from '@hooks/queries/useAktivBehandling'
-import { useKanSaksbehandles } from '@hooks/queries/useKanSaksbehandles'
-import { useErBeslutter } from '@hooks/queries/useErBeslutter'
-import { useBrukerRoller } from '@hooks/queries/useBrukerRoller'
-import { useBrukerinfo } from '@hooks/queries/useBrukerinfo'
-import { useBehandlinger } from '@hooks/queries/useBehandlinger'
-import { useTaTilBeslutning } from '@hooks/mutations/useTaTilBeslutning'
-import { useGodkjenn } from '@hooks/mutations/useGodkjenn'
-import { useRevurder } from '@hooks/mutations/useRevurder'
-import { getFormattedDateString } from '@utils/date-format'
-import { useToast } from '@components/ToastProvider'
-import { Skjæringstidspunkt } from '@components/sidemenyer/venstremeny/skjæringstidspunkt/Skjæringstidspunkt'
-import { VenstremenySkeleton } from '@components/sidemenyer/venstremeny/VenstremenySkeleton'
-import { StatusTag } from '@components/statustag/StatusTag'
-import { invaliderValideringer } from '@utils/queryInvalidation'
-import { useRouteParams } from '@hooks/useRouteParams'
+import { CalendarIcon } from '@navikt/aksel-icons';
+import { Bleed, BodyShort, Box, Button, HStack, Tooltip, VStack } from '@navikt/ds-react';
 
-import { SendTilGodkjenningModal } from './SendTilGodkjenningModal'
-import { KategoriTag } from './KategoriTag'
-import { SendTilbakeModal } from './SendTilbakeModal'
-import { BeløpForPerioden } from './BeløpForPerioden'
-import { SykepengegrunnlagVisning } from './SykepengegrunnlagVisning'
-import { Utbetalingsdager } from './Utbetalingsdager'
-import { DekningsgradVisning } from './DekningsgradVisning'
-import { IndividuellBegrunnelse } from './IndividuellBegrunnelse'
+import { useToast } from '@components/ToastProvider';
+import { Sidemeny } from '@components/sidemenyer/Sidemeny';
+import { VenstremenySkeleton } from '@components/sidemenyer/venstremeny/VenstremenySkeleton';
+import { Skjæringstidspunkt } from '@components/sidemenyer/venstremeny/skjæringstidspunkt/Skjæringstidspunkt';
+import { StatusTag } from '@components/statustag/StatusTag';
+import { useGodkjenn } from '@hooks/mutations/useGodkjenn';
+import { useRevurder } from '@hooks/mutations/useRevurder';
+import { useTaTilBeslutning } from '@hooks/mutations/useTaTilBeslutning';
+import { useAktivBehandlingMedLoading } from '@hooks/queries/useAktivBehandling';
+import { useBehandlinger } from '@hooks/queries/useBehandlinger';
+import { useBrukerRoller } from '@hooks/queries/useBrukerRoller';
+import { useBrukerinfo } from '@hooks/queries/useBrukerinfo';
+import { useErBeslutter } from '@hooks/queries/useErBeslutter';
+import { useKanSaksbehandles } from '@hooks/queries/useKanSaksbehandles';
+import { useRouteParams } from '@hooks/useRouteParams';
+import { useQueryClient } from '@tanstack/react-query';
+import { getFormattedDateString } from '@utils/date-format';
+import { invaliderValideringer } from '@utils/queryInvalidation';
+
+import { BeløpForPerioden } from './BeløpForPerioden';
+import { DekningsgradVisning } from './DekningsgradVisning';
+import { IndividuellBegrunnelse } from './IndividuellBegrunnelse';
+import { KategoriTag } from './KategoriTag';
+import { SendTilGodkjenningModal } from './SendTilGodkjenningModal';
+import { SendTilbakeModal } from './SendTilbakeModal';
+import { SykepengegrunnlagVisning } from './SykepengegrunnlagVisning';
+import { Utbetalingsdager } from './Utbetalingsdager';
 
 export function Venstremeny(): ReactElement {
-    const router = useRouter()
-    const { visToast } = useToast()
-    const { aktivBehandling, isLoading } = useAktivBehandlingMedLoading()
-    const kanSaksbehandles = useKanSaksbehandles()
-    const erBeslutter = useErBeslutter()
-    const { data: brukerRoller } = useBrukerRoller()
-    const { data: brukerinfo } = useBrukerinfo()
-    const { data: behandlinger } = useBehandlinger()
-    const [visGodkjenningModal, setVisGodkjenningModal] = useState(false)
-    const [visSendTilbakeModal, setVisSendTilbakeModal] = useState(false)
-    const { pseudoId, behandlingId } = useRouteParams()
-    const queryClient = useQueryClient()
+    const router = useRouter();
+    const { visToast } = useToast();
+    const { aktivBehandling, isLoading } = useAktivBehandlingMedLoading();
+    const kanSaksbehandles = useKanSaksbehandles();
+    const erBeslutter = useErBeslutter();
+    const { data: brukerRoller } = useBrukerRoller();
+    const { data: brukerinfo } = useBrukerinfo();
+    const { data: behandlinger } = useBehandlinger();
+    const [visGodkjenningModal, setVisGodkjenningModal] = useState(false);
+    const [visSendTilbakeModal, setVisSendTilbakeModal] = useState(false);
+    const { pseudoId, behandlingId } = useRouteParams();
+    const queryClient = useQueryClient();
 
-    const taTilBeslutning = useTaTilBeslutning()
-    const godkjenn = useGodkjenn()
-    const revurder = useRevurder()
+    const taTilBeslutning = useTaTilBeslutning();
+    const godkjenn = useGodkjenn();
+    const revurder = useRevurder();
 
     const kanRevurderes =
         aktivBehandling?.status === 'GODKJENT' &&
@@ -57,45 +58,45 @@ export function Venstremeny(): ReactElement {
         !behandlinger.some(
             (periode) =>
                 periode.id !== aktivBehandling.id && periode.revurdererSaksbehandlingsperiodeId === aktivBehandling.id,
-        )
+        );
 
-    if (isLoading) return <VenstremenySkeleton />
+    if (isLoading) return <VenstremenySkeleton />;
 
     const håndterTaTilBeslutning = () => {
-        if (!aktivBehandling) return
+        if (!aktivBehandling) return;
         taTilBeslutning.mutate(
             {
                 behandlingId: aktivBehandling.id,
             },
             {
                 onSuccess: () => {
-                    visToast('Saken er tatt til beslutning', 'success')
+                    visToast('Saken er tatt til beslutning', 'success');
                 },
             },
-        )
-    }
+        );
+    };
 
     const håndterGodkjenn = () => {
-        if (!aktivBehandling) return
+        if (!aktivBehandling) return;
         godkjenn.mutate(
             {
                 behandlingId: aktivBehandling.id,
             },
             {
                 onSuccess: () => {
-                    visToast('Saken er godkjent', 'success')
-                    router.push('/')
+                    visToast('Saken er godkjent', 'success');
+                    router.push('/');
                 },
             },
-        )
-    }
+        );
+    };
 
     const håndterRevurder = () => {
-        if (!aktivBehandling) return
+        if (!aktivBehandling) return;
         revurder.mutate({
             behandlingId: aktivBehandling.id,
-        })
-    }
+        });
+    };
 
     return (
         <Sidemeny side="left">
@@ -141,8 +142,8 @@ export function Venstremeny(): ReactElement {
                                     size="small"
                                     className="w-fit"
                                     onClick={() => {
-                                        invaliderValideringer(queryClient, pseudoId, behandlingId, true)
-                                        setVisGodkjenningModal(true)
+                                        invaliderValideringer(queryClient, pseudoId, behandlingId, true);
+                                        setVisGodkjenningModal(true);
                                     }}
                                 >
                                     Send til godkjenning
@@ -240,5 +241,5 @@ export function Venstremeny(): ReactElement {
                 </>
             )}
         </Sidemeny>
-    )
+    );
 }

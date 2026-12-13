@@ -1,40 +1,40 @@
-import { useRouter } from 'next/navigation'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useRouter } from 'next/navigation';
 
-import { postAndParse } from '@utils/fetch'
-import { ProblemDetailsError } from '@utils/ProblemDetailsError'
-import { Behandling, behandlingSchema } from '@schemas/behandling'
+import { useRouteParams } from '@hooks/useRouteParams';
+import { Behandling, behandlingSchema } from '@schemas/behandling';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { ProblemDetailsError } from '@utils/ProblemDetailsError';
+import { postAndParse } from '@utils/fetch';
 import {
     invaliderAlleBehandlinger,
     invaliderBehandlinger,
     invaliderBehandlingHistorikk,
     invaliderTidslinje,
-} from '@utils/queryInvalidation'
-import { useRouteParams } from '@hooks/useRouteParams'
+} from '@utils/queryInvalidation';
 
 interface MutationProps {
-    behandlingId: string
+    behandlingId: string;
 }
 
 export function useRevurder() {
-    const { pseudoId, behandlingId: gammelSaksbehandlingsperiodeId } = useRouteParams()
-    const router = useRouter()
-    const queryClient = useQueryClient()
+    const { pseudoId, behandlingId: gammelSaksbehandlingsperiodeId } = useRouteParams();
+    const router = useRouter();
+    const queryClient = useQueryClient();
 
     return useMutation<Behandling, ProblemDetailsError, MutationProps>({
         mutationFn: async ({ behandlingId }) =>
             postAndParse(`/api/bakrommet/v1/${pseudoId}/behandlinger/${behandlingId}/revurder`, behandlingSchema, {}),
         onSuccess: async (nyPeriode) => {
             // Invalidate all saksbehandlingsperioder caches
-            await invaliderAlleBehandlinger(queryClient)
-            await invaliderBehandlinger(queryClient, pseudoId)
+            await invaliderAlleBehandlinger(queryClient);
+            await invaliderBehandlinger(queryClient, pseudoId);
             // Invalider historikk for både gammel og ny periode
-            await invaliderBehandlingHistorikk(queryClient, pseudoId, gammelSaksbehandlingsperiodeId)
-            await invaliderBehandlingHistorikk(queryClient, pseudoId, nyPeriode.id)
-            await invaliderTidslinje(queryClient, pseudoId)
+            await invaliderBehandlingHistorikk(queryClient, pseudoId, gammelSaksbehandlingsperiodeId);
+            await invaliderBehandlingHistorikk(queryClient, pseudoId, nyPeriode.id);
+            await invaliderTidslinje(queryClient, pseudoId);
 
             // Naviger til den nye perioden
-            router.push(`/person/${pseudoId}/${nyPeriode.id}`)
+            router.push(`/person/${pseudoId}/${nyPeriode.id}`);
         },
-    })
+    });
 }

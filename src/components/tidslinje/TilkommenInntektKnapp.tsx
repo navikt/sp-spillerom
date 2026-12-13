@@ -1,37 +1,38 @@
-'use client'
+'use client';
 
-import { useParams, usePathname, useRouter } from 'next/navigation'
-import { ReactElement } from 'react'
-import { Button } from '@navikt/ds-react'
-import { PlusIcon, XMarkIcon } from '@navikt/aksel-icons'
+import { useParams, usePathname, useRouter } from 'next/navigation';
+import { ReactElement } from 'react';
 
-import { usePersonRouteParams } from '@hooks/useRouteParams'
-import { useAktivBehandling } from '@hooks/queries/useAktivBehandling'
-import { useKanSaksbehandles } from '@hooks/queries/useKanSaksbehandles'
+import { PlusIcon, XMarkIcon } from '@navikt/aksel-icons';
+import { Button } from '@navikt/ds-react';
+
+import { useAktivBehandling } from '@hooks/queries/useAktivBehandling';
+import { useKanSaksbehandles } from '@hooks/queries/useKanSaksbehandles';
+import { usePersonRouteParams } from '@hooks/useRouteParams';
 
 export function TilkommenInntektKnapp(): ReactElement {
-    const kanSaksbehandles = useKanSaksbehandles()
-    const aktivSaksbehandlingsperiode = useAktivBehandling()
-    const router = useRouter()
-    const { pseudoId } = usePersonRouteParams()
-    const params = useParams() // Brukes kun for behandlingId som kan være undefined
-    const pathname = usePathname()
+    const kanSaksbehandles = useKanSaksbehandles();
+    const aktivSaksbehandlingsperiode = useAktivBehandling();
+    const router = useRouter();
+    const { pseudoId } = usePersonRouteParams();
+    const params = useParams(); // Brukes kun for behandlingId som kan være undefined
+    const pathname = usePathname();
 
-    const isOnOpprettPage = pathname.includes('/tilkommen-inntekt/opprett')
+    const isOnOpprettPage = pathname.includes('/tilkommen-inntekt/opprett');
 
     if (!kanSaksbehandles || !aktivSaksbehandlingsperiode) {
-        return <></>
+        return <></>;
     }
 
     const handleClick = () => {
         if (isOnOpprettPage) {
-            router.back()
-            return
+            router.back();
+            return;
         }
         if (pseudoId && params.behandlingId) {
-            router.push(`/person/${pseudoId}/${params.behandlingId}/tilkommen-inntekt/opprett`)
+            router.push(`/person/${pseudoId}/${params.behandlingId}/tilkommen-inntekt/opprett`);
         }
-    }
+    };
 
     return (
         <Button
@@ -43,5 +44,5 @@ export function TilkommenInntektKnapp(): ReactElement {
         >
             {isOnOpprettPage ? 'Avbryt oppretting av tilkommen inntekt' : 'Legg til tilkommen inntekt'}
         </Button>
-    )
+    );
 }

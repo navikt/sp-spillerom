@@ -1,14 +1,15 @@
-'use client'
+'use client';
 
-import React, { ReactElement } from 'react'
-import { useTheme } from 'next-themes'
-import { MoonIcon, SunIcon } from '@navikt/aksel-icons'
-import { ActionMenuItem } from '@navikt/ds-react/ActionMenu'
+import { useTheme } from 'next-themes';
+import React, { ReactElement } from 'react';
+
+import { MoonIcon, SunIcon } from '@navikt/aksel-icons';
+import { ActionMenuItem } from '@navikt/ds-react/ActionMenu';
 
 export function DarkModeToggle(): ReactElement {
-    const { theme, setTheme } = useTheme()
+    const { theme, setTheme } = useTheme();
 
-    const isDark = theme === 'dark'
+    const isDark = theme === 'dark';
 
     return (
         <ActionMenuItem
@@ -17,5 +18,5 @@ export function DarkModeToggle(): ReactElement {
         >
             {isDark ? 'Lys modus' : 'Mørk modus'}
         </ActionMenuItem>
-    )
+    );
 }

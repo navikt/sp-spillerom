@@ -1,17 +1,17 @@
-import { useRouter } from 'next/navigation'
-import { useQuery } from '@tanstack/react-query'
-import { useEffect } from 'react'
-import { z } from 'zod/v4'
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import { z } from 'zod/v4';
 
-import { fetchAndParse } from '@utils/fetch'
-import { ProblemDetailsError } from '@utils/ProblemDetailsError'
-import { BeregningResponse, beregningResponseSchema } from '@schemas/utbetalingsberegning'
-import { queryKeys } from '@utils/queryKeys'
-import { useRouteParams } from '@hooks/useRouteParams'
+import { useRouteParams } from '@hooks/useRouteParams';
+import { BeregningResponse, beregningResponseSchema } from '@schemas/utbetalingsberegning';
+import { useQuery } from '@tanstack/react-query';
+import { ProblemDetailsError } from '@utils/ProblemDetailsError';
+import { fetchAndParse } from '@utils/fetch';
+import { queryKeys } from '@utils/queryKeys';
 
 export function useUtbetalingsberegning() {
-    const { pseudoId, behandlingId } = useRouteParams()
-    const router = useRouter()
+    const { pseudoId, behandlingId } = useRouteParams();
+    const router = useRouter();
 
     const query = useQuery<BeregningResponse | null, ProblemDetailsError>({
         queryKey: queryKeys.utbetalingsberegning(pseudoId, behandlingId),
@@ -21,14 +21,14 @@ export function useUtbetalingsberegning() {
                 z.union([beregningResponseSchema, z.null()]),
             ),
         enabled: !!pseudoId && !!behandlingId,
-    })
+    });
 
     useEffect(() => {
         if (query.error && query.error.problem?.status === 404) {
             // Naviger til rot-nivået hvis API-et returnerer 404
-            router.push('/')
+            router.push('/');
         }
-    }, [query.error, router])
+    }, [query.error, router]);
 
-    return query
+    return query;
 }

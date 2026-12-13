@@ -1,5 +1,6 @@
-import dsTailwind from '@navikt/ds-tailwind'
-import type { Config } from 'tailwindcss'
+import type { Config } from 'tailwindcss';
+
+import dsTailwind from '@navikt/ds-tailwind';
 
 export default {
     presets: [dsTailwind],
@@ -12,4 +13,4 @@ export default {
             },
         },
     },
-} satisfies Config
+} satisfies Config;

@@ -1,17 +1,18 @@
-import { BodyShort, CopyButton, HStack, Tooltip } from '@navikt/ds-react'
-import { ReactElement } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter } from 'next/navigation';
+import { ReactElement } from 'react';
 
-import { usePersonRouteParams } from '@hooks/useRouteParams'
+import { BodyShort, CopyButton, HStack, Tooltip } from '@navikt/ds-react';
+
+import { usePersonRouteParams } from '@hooks/useRouteParams';
 
 interface NavnOgAlderProps {
-    navn: string
-    alder: number
+    navn: string;
+    alder: number;
 }
 
 export function NavnOgAlder({ navn, alder }: NavnOgAlderProps): ReactElement {
-    const router = useRouter()
-    const { pseudoId } = usePersonRouteParams()
+    const router = useRouter();
+    const { pseudoId } = usePersonRouteParams();
 
     return (
         <HStack gap="space-4" align="center">
@@ -27,5 +28,5 @@ export function NavnOgAlder({ navn, alder }: NavnOgAlderProps): ReactElement {
                 <CopyButton copyText={navn} size="xsmall" />
             </Tooltip>
         </HStack>
-    )
+    );
 }

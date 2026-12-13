@@ -1,71 +1,72 @@
-import React, { ReactElement } from 'react'
-import { BodyShort } from '@navikt/ds-react'
+import React, { ReactElement } from 'react';
 
-import { YrkesaktivitetKategorisering } from '@schemas/yrkesaktivitetKategorisering'
+import { BodyShort } from '@navikt/ds-react';
+
+import { YrkesaktivitetKategorisering } from '@schemas/yrkesaktivitetKategorisering';
 
 export function getInntektsforholdDisplayText(
     kategorisering: YrkesaktivitetKategorisering,
     orgnavn: string | null,
 ): ReactElement {
-    let typeText: string
-    let orgnummer: string | undefined
+    let typeText: string;
+    let orgnummer: string | undefined;
 
     switch (kategorisering.inntektskategori) {
         case 'ARBEIDSTAKER': {
-            const type = kategorisering.typeArbeidstaker
-            orgnummer = 'orgnummer' in type ? type.orgnummer : undefined
+            const type = kategorisering.typeArbeidstaker;
+            orgnummer = 'orgnummer' in type ? type.orgnummer : undefined;
             switch (type.type) {
                 case 'ORDINÆR':
-                    typeText = 'Ordinært arbeidsforhold'
-                    break
+                    typeText = 'Ordinært arbeidsforhold';
+                    break;
                 case 'MARITIM':
-                    typeText = 'Maritimt arbeidsforhold'
-                    break
+                    typeText = 'Maritimt arbeidsforhold';
+                    break;
                 case 'FISKER':
-                    typeText = 'Fisker (arbeidstaker)'
-                    break
+                    typeText = 'Fisker (arbeidstaker)';
+                    break;
                 case 'DIMMITERT_VERNEPLIKTIG':
-                    typeText = 'Vernepliktig'
-                    break
+                    typeText = 'Vernepliktig';
+                    break;
                 case 'PRIVAT_ARBEIDSGIVER':
-                    typeText = 'Privat arbeidsgiver'
-                    break
+                    typeText = 'Privat arbeidsgiver';
+                    break;
                 default:
-                    typeText = 'Arbeidstaker'
+                    typeText = 'Arbeidstaker';
             }
-            break
+            break;
         }
         case 'FRILANSER':
-            orgnummer = kategorisering.orgnummer
-            typeText = 'Frilanser'
-            break
+            orgnummer = kategorisering.orgnummer;
+            typeText = 'Frilanser';
+            break;
         case 'SELVSTENDIG_NÆRINGSDRIVENDE': {
             switch (kategorisering.typeSelvstendigNæringsdrivende.type) {
                 case 'FISKER':
-                    typeText = 'Fisker (selvstendig)'
-                    break
+                    typeText = 'Fisker (selvstendig)';
+                    break;
                 case 'JORDBRUKER':
-                    typeText = 'Jordbruker'
-                    break
+                    typeText = 'Jordbruker';
+                    break;
                 case 'REINDRIFT':
-                    typeText = 'Reindrift'
-                    break
+                    typeText = 'Reindrift';
+                    break;
                 case 'BARNEPASSER_EGET_HJEM':
-                    typeText = 'Barnepasser i eget hjem'
-                    break
+                    typeText = 'Barnepasser i eget hjem';
+                    break;
                 default:
-                    typeText = 'Selvstendig næringsdrivende'
+                    typeText = 'Selvstendig næringsdrivende';
             }
-            break
+            break;
         }
         case 'INAKTIV':
-            typeText = 'Inaktiv'
-            break
+            typeText = 'Inaktiv';
+            break;
         case 'ARBEIDSLEDIG':
-            typeText = 'Arbeidsledig'
-            break
+            typeText = 'Arbeidsledig';
+            break;
         default:
-            typeText = 'Ukjent'
+            typeText = 'Ukjent';
     }
 
     // Hvis det finnes orgnummer, vis organisasjonsnavn
@@ -77,8 +78,8 @@ export function getInntektsforholdDisplayText(
                 </BodyShort>
                 <div className="text-xs text-ax-neutral-700">{typeText}</div>
             </div>
-        )
+        );
     }
 
-    return <span>{typeText}</span>
+    return <span>{typeText}</span>;
 }

@@ -1,29 +1,30 @@
-import React, { ReactElement, useState } from 'react'
-import { BodyShort, Button, Dialog, Heading, HStack } from '@navikt/ds-react'
+import React, { ReactElement, useState } from 'react';
 
-import { SaksbildePanel } from '@components/saksbilde/SaksbildePanel'
-import { useSykepengegrunnlag } from '@hooks/queries/useSykepengegrunnlag'
-import { useSlettSykepengegrunnlag } from '@hooks/mutations/useSlettSykepengegrunnlag'
-import { notNull } from '@utils/tsUtils'
+import { BodyShort, Button, Dialog, Heading, HStack } from '@navikt/ds-react';
 
-import { FrihåndSykepengegrunnlagForm } from './FrihåndSykepengegrunnlagForm'
-import { FrihåndSykepengegrunnlagVisning } from './FrihåndSykepengegrunnlagVisning'
+import { SaksbildePanel } from '@components/saksbilde/SaksbildePanel';
+import { useSlettSykepengegrunnlag } from '@hooks/mutations/useSlettSykepengegrunnlag';
+import { useSykepengegrunnlag } from '@hooks/queries/useSykepengegrunnlag';
+import { notNull } from '@utils/tsUtils';
+
+import { FrihåndSykepengegrunnlagForm } from './FrihåndSykepengegrunnlagForm';
+import { FrihåndSykepengegrunnlagVisning } from './FrihåndSykepengegrunnlagVisning';
 
 export function FrihåndSykepengegrunnlagTab({ value }: { value: string }): ReactElement {
-    const { data: sykepengegrunnlagResponse, isLoading } = useSykepengegrunnlag()
-    const sykepengegrunnlag = sykepengegrunnlagResponse?.sykepengegrunnlag
-    const harSykepengegrunnlag = notNull(sykepengegrunnlag)
-    const erFrihåndSykepengegrunnlag = sykepengegrunnlag?.type === 'FRIHÅND_SYKEPENGEGRUNNLAG'
-    const slettMutation = useSlettSykepengegrunnlag()
-    const [slettModalOpen, setSlettModalOpen] = useState(false)
+    const { data: sykepengegrunnlagResponse, isLoading } = useSykepengegrunnlag();
+    const sykepengegrunnlag = sykepengegrunnlagResponse?.sykepengegrunnlag;
+    const harSykepengegrunnlag = notNull(sykepengegrunnlag);
+    const erFrihåndSykepengegrunnlag = sykepengegrunnlag?.type === 'FRIHÅND_SYKEPENGEGRUNNLAG';
+    const slettMutation = useSlettSykepengegrunnlag();
+    const [slettModalOpen, setSlettModalOpen] = useState(false);
 
     const handleBekreftSlett = () => {
         slettMutation.mutate(undefined, {
             onSuccess: () => {
-                setSlettModalOpen(false)
+                setSlettModalOpen(false);
             },
-        })
-    }
+        });
+    };
 
     return (
         <>
@@ -97,5 +98,5 @@ export function FrihåndSykepengegrunnlagTab({ value }: { value: string }): Reac
                 </Dialog.Popup>
             </Dialog>
         </>
-    )
+    );
 }

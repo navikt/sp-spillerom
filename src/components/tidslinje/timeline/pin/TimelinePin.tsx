@@ -1,14 +1,15 @@
-import { PropsWithChildren, ReactElement } from 'react'
-import { Dayjs } from 'dayjs'
-import { Popover } from '@navikt/ds-react'
-import { PopoverContent } from '@navikt/ds-react/Popover'
+import { Dayjs } from 'dayjs';
+import { PropsWithChildren, ReactElement } from 'react';
 
-import { ComponentWithType } from '@components/tidslinje/timeline'
-import { useTimelineContext } from '@components/tidslinje/timeline/context'
-import { usePopoverAnchor } from '@components/tidslinje/timeline/period/usePopoverAnchor'
+import { Popover } from '@navikt/ds-react';
+import { PopoverContent } from '@navikt/ds-react/Popover';
+
+import { ComponentWithType } from '@components/tidslinje/timeline';
+import { useTimelineContext } from '@components/tidslinje/timeline/context';
+import { usePopoverAnchor } from '@components/tidslinje/timeline/period/usePopoverAnchor';
 
 export interface TimelinePinProps extends PropsWithChildren {
-    date: Dayjs
+    date: Dayjs;
 }
 
 export const TimelinePin: ComponentWithType<TimelinePinProps> = ({
@@ -16,12 +17,12 @@ export const TimelinePin: ComponentWithType<TimelinePinProps> = ({
     children,
     ...restProps
 }): ReactElement | null => {
-    const { dayLength, startDate, endDate } = useTimelineContext()
-    const { onMouseOver, onMouseOut, toggle, hide, anchorEl, open, onClose } = usePopoverAnchor()
+    const { dayLength, startDate, endDate } = useTimelineContext();
+    const { onMouseOver, onMouseOut, toggle, hide, anchorEl, open, onClose } = usePopoverAnchor();
 
-    if (date.isBefore(startDate) || date.isAfter(endDate)) return null
-    const daysFromEnd = endDate.diff(date, 'day')
-    const placement = daysFromEnd * dayLength
+    if (date.isBefore(startDate) || date.isAfter(endDate)) return null;
+    const daysFromEnd = endDate.diff(date, 'day');
+    const placement = daysFromEnd * dayLength;
 
     return (
         <div className="aksel-timeline__pin-wrapper" style={{ left: placement }}>
@@ -34,9 +35,9 @@ export const TimelinePin: ComponentWithType<TimelinePinProps> = ({
                 onFocus={(e) => toggle(e.currentTarget)}
                 onKeyDown={(e) => {
                     if (e.key === 'Enter') {
-                        toggle(e.currentTarget)
+                        toggle(e.currentTarget);
                     } else if (e.key === ' ') {
-                        hide()
+                        hide();
                     }
                 }}
             />
@@ -44,7 +45,7 @@ export const TimelinePin: ComponentWithType<TimelinePinProps> = ({
                 <PopoverContent>{children}</PopoverContent>
             </Popover>
         </div>
-    )
-}
+    );
+};
 
-TimelinePin.componentType = 'TimelinePin'
+TimelinePin.componentType = 'TimelinePin';

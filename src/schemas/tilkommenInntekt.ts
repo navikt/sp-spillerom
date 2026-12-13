@@ -1,9 +1,9 @@
-import { z } from 'zod/v4'
-import dayjs from 'dayjs'
+import dayjs from 'dayjs';
+import { z } from 'zod/v4';
 
-export const tilkommenInntektYrkesaktivitetTypeSchema = z.enum(['VIRKSOMHET', 'PRIVATPERSON', 'NÆRINGSDRIVENDE'])
+export const tilkommenInntektYrkesaktivitetTypeSchema = z.enum(['VIRKSOMHET', 'PRIVATPERSON', 'NÆRINGSDRIVENDE']);
 
-export type TilkommenInntektYrkesaktivitetType = z.infer<typeof tilkommenInntektYrkesaktivitetTypeSchema>
+export type TilkommenInntektYrkesaktivitetType = z.infer<typeof tilkommenInntektYrkesaktivitetTypeSchema>;
 
 export const opprettTilkommenInntektRequestSchema = z
     .object({
@@ -16,19 +16,19 @@ export const opprettTilkommenInntektRequestSchema = z
         ekskluderteDager: z.array(z.iso.date()).default([]),
     })
     .superRefine(({ fom, tom }, ctx) => {
-        const fomDate = dayjs(fom)
-        const tomDate = dayjs(tom)
+        const fomDate = dayjs(fom);
+        const tomDate = dayjs(tom);
 
         if (fomDate.isValid() && tomDate.isValid() && tomDate.isSameOrBefore(fomDate)) {
             ctx.addIssue({
                 code: 'custom',
                 path: ['tom'],
                 message: 'Til-dato må være etter fra-dato',
-            })
+            });
         }
-    })
+    });
 
-export type OpprettTilkommenInntektRequest = z.infer<typeof opprettTilkommenInntektRequestSchema>
+export type OpprettTilkommenInntektRequest = z.infer<typeof opprettTilkommenInntektRequestSchema>;
 
 export const tilkommenInntektResponseSchema = z.object({
     id: z.string().uuid(),
@@ -41,6 +41,6 @@ export const tilkommenInntektResponseSchema = z.object({
     ekskluderteDager: z.array(z.iso.date()),
     opprettet: z.string(), // OffsetDateTime som string
     opprettetAvNavIdent: z.string(),
-})
+});
 
-export type TilkommenInntektResponse = z.infer<typeof tilkommenInntektResponseSchema>
+export type TilkommenInntektResponse = z.infer<typeof tilkommenInntektResponseSchema>;

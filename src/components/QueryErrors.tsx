@@ -1,47 +1,49 @@
-'use client'
+'use client';
 
-import { ReactElement, useEffect, useState } from 'react'
-import { Alert, BodyShort, Button, ReadMore, VStack } from '@navikt/ds-react'
-import { Query, useQueryClient } from '@tanstack/react-query'
+import { ReactElement, useEffect, useState } from 'react';
+
+import { Alert, BodyShort, Button, ReadMore, VStack } from '@navikt/ds-react';
+
+import { Query, useQueryClient } from '@tanstack/react-query';
 
 export function QueryErrors(): ReactElement | null {
-    const queryClient = useQueryClient()
-    const [failedQueries, setFailedQueries] = useState<Query[]>([])
+    const queryClient = useQueryClient();
+    const [failedQueries, setFailedQueries] = useState<Query[]>([]);
 
     useEffect(() => {
         const updateFailedQueries = () => {
             // Hent alle queries fra query client
-            const queries = queryClient.getQueryCache().getAll()
+            const queries = queryClient.getQueryCache().getAll();
             // Filtrer ut kun feilede queries
-            const failed = queries.filter((query) => query.state.status === 'error')
-            setFailedQueries(failed)
-        }
+            const failed = queries.filter((query) => query.state.status === 'error');
+            setFailedQueries(failed);
+        };
 
         // Oppdater umiddelbart
-        updateFailedQueries()
+        updateFailedQueries();
 
         // Sett opp polling hvert 5. sekund
-        const interval = setInterval(updateFailedQueries, 5000)
+        const interval = setInterval(updateFailedQueries, 5000);
 
-        return () => clearInterval(interval)
-    }, [queryClient])
+        return () => clearInterval(interval);
+    }, [queryClient]);
 
     if (failedQueries.length === 0) {
-        return null
+        return null;
     }
 
     const handleRetryAll = () => {
         failedQueries.forEach((query) => {
-            queryClient.invalidateQueries({ queryKey: query.queryKey })
-        })
-    }
+            queryClient.invalidateQueries({ queryKey: query.queryKey });
+        });
+    };
 
     return (
         <div className="m-4">
             <VStack gap="space-8">
                 {failedQueries.map((query, index) => {
-                    const error = query.state.error as Error
-                    const queryKey = query.queryKey
+                    const error = query.state.error as Error;
+                    const queryKey = query.queryKey;
 
                     return (
                         <Alert key={`${JSON.stringify(queryKey)}-${index}`} variant="error">
@@ -54,7 +56,7 @@ export function QueryErrors(): ReactElement | null {
                                 </ReadMore>
                             </VStack>
                         </Alert>
-                    )
+                    );
                 })}
 
                 {failedQueries.length > 1 && (
@@ -71,5 +73,5 @@ export function QueryErrors(): ReactElement | null {
                 )}
             </VStack>
         </div>
-    )
+    );
 }

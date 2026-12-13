@@ -1,24 +1,25 @@
-import React, { ReactElement } from 'react'
-import { BodyShort, HStack, Tag, VStack } from '@navikt/ds-react'
+import React, { ReactElement } from 'react';
 
-import { InntektRequestFor } from '@components/saksbilde/sykepengegrunnlag/form/defaultValues'
-import { notNull } from '@utils/tsUtils'
-import { InntektData } from '@schemas/inntektData'
-import { formaterBeløpKroner } from '@schemas/pengerUtils'
-import { pensjonsgivendeSkjønnsfastsettelseÅrsakLabels } from '@components/saksbilde/sykepengegrunnlag/form/pensjonsgivende/PensjonsgivendeInntektFormFields'
+import { BodyShort, HStack, Tag, VStack } from '@navikt/ds-react';
 
-import { PensjonsgivendeInntektView } from './PensjonsgivendeInntektView'
+import { InntektRequestFor } from '@components/saksbilde/sykepengegrunnlag/form/defaultValues';
+import { pensjonsgivendeSkjønnsfastsettelseÅrsakLabels } from '@components/saksbilde/sykepengegrunnlag/form/pensjonsgivende/PensjonsgivendeInntektFormFields';
+import { InntektData } from '@schemas/inntektData';
+import { formaterBeløpKroner } from '@schemas/pengerUtils';
+import { notNull } from '@utils/tsUtils';
+
+import { PensjonsgivendeInntektView } from './PensjonsgivendeInntektView';
 
 type SelvstendigNæringsdrivendeInntektViewProps = {
-    inntektRequest?: InntektRequestFor<'SELVSTENDIG_NÆRINGSDRIVENDE'>
-    inntektData?: InntektData | null
-}
+    inntektRequest?: InntektRequestFor<'SELVSTENDIG_NÆRINGSDRIVENDE'>;
+    inntektData?: InntektData | null;
+};
 
 export function SelvstendigNæringsdrivendeInntektView({
     inntektRequest,
     inntektData,
 }: SelvstendigNæringsdrivendeInntektViewProps): ReactElement {
-    const inntektRequestData = inntektRequest?.data
+    const inntektRequestData = inntektRequest?.data;
 
     if (!inntektRequestData) {
         return (
@@ -26,14 +27,14 @@ export function SelvstendigNæringsdrivendeInntektView({
                 <BodyShort weight="semibold">Årsinntekt</BodyShort>
                 <BodyShort className="text-right">-</BodyShort>
             </VStack>
-        )
+        );
     }
 
     if (inntektData?.inntektstype === 'SELVSTENDIG_NÆRINGSDRIVENDE_PENSJONSGIVENDE') {
-        return <PensjonsgivendeInntektView inntektData={inntektData} />
+        return <PensjonsgivendeInntektView inntektData={inntektData} />;
     }
     if (inntektRequestData.type === 'SKJONNSFASTSETTELSE') {
-        const { årsinntekt, årsak, begrunnelse } = inntektRequestData
+        const { årsinntekt, årsak, begrunnelse } = inntektRequestData;
 
         return (
             <>
@@ -61,7 +62,7 @@ export function SelvstendigNæringsdrivendeInntektView({
                     </VStack>
                 )}
             </>
-        )
+        );
     }
-    return <></>
+    return <></>;
 }

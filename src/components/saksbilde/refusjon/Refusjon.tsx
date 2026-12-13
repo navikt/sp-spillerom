@@ -1,89 +1,90 @@
-import React, { ReactElement, useEffect, useState } from 'react'
-import { FormProvider, useFieldArray, useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod/v4'
-import { Box, Button, HStack, Skeleton, Table, VStack } from '@navikt/ds-react'
-import dayjs from 'dayjs'
+import dayjs from 'dayjs';
+import React, { ReactElement, useEffect, useState } from 'react';
+import { FormProvider, useFieldArray, useForm } from 'react-hook-form';
+import { z } from 'zod/v4';
 
-import { useYrkesaktivitet } from '@hooks/queries/useYrkesaktivitet'
-import { getInntektsforholdDisplayText } from '@components/saksbilde/yrkesaktivitet/yrkesaktivitetVisningTekst'
-import { Yrkesaktivitet } from '@schemas/yrkesaktivitet'
-import { useOppdaterRefusjon } from '@hooks/mutations/useOppdaterRefusjon'
-import { refusjonInfoSchema } from '@schemas/inntektRequest'
-import { DateField } from '@components/saksbilde/sykepengegrunnlag/form/DateField'
-import { PengerField } from '@components/saksbilde/sykepengegrunnlag/form/PengerField'
-import { cn } from '@utils/tw'
-import { getFormattedDateString } from '@utils/date-format'
-import { useAktivBehandling } from '@hooks/queries/useAktivBehandling'
+import { Box, Button, HStack, Skeleton, Table, VStack } from '@navikt/ds-react';
+
+import { DateField } from '@components/saksbilde/sykepengegrunnlag/form/DateField';
+import { PengerField } from '@components/saksbilde/sykepengegrunnlag/form/PengerField';
+import { getInntektsforholdDisplayText } from '@components/saksbilde/yrkesaktivitet/yrkesaktivitetVisningTekst';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useOppdaterRefusjon } from '@hooks/mutations/useOppdaterRefusjon';
+import { useAktivBehandling } from '@hooks/queries/useAktivBehandling';
+import { useYrkesaktivitet } from '@hooks/queries/useYrkesaktivitet';
+import { refusjonInfoSchema } from '@schemas/inntektRequest';
+import { Yrkesaktivitet } from '@schemas/yrkesaktivitet';
+import { getFormattedDateString } from '@utils/date-format';
+import { cn } from '@utils/tw';
 
 const refusjonFormSchema = z.object({
     refusjon: z.array(refusjonInfoSchema),
-})
+});
 
-type RefusjonFormData = z.infer<typeof refusjonFormSchema>
+type RefusjonFormData = z.infer<typeof refusjonFormSchema>;
 
 function RefusjonRad({ ya }: { ya: Yrkesaktivitet }) {
-    const [edit, setEdit] = useState(false)
-    const { mutate: oppdaterRefusjon, isPending: oppdaterIsPending } = useOppdaterRefusjon()
-    const aktivSaksbehandlingsperiode = useAktivBehandling()
+    const [edit, setEdit] = useState(false);
+    const { mutate: oppdaterRefusjon, isPending: oppdaterIsPending } = useOppdaterRefusjon();
+    const aktivSaksbehandlingsperiode = useAktivBehandling();
 
-    const erArbeidstaker = ya.kategorisering.inntektskategori === 'ARBEIDSTAKER'
+    const erArbeidstaker = ya.kategorisering.inntektskategori === 'ARBEIDSTAKER';
 
-    const defaultFom = aktivSaksbehandlingsperiode?.fom ? dayjs(aktivSaksbehandlingsperiode.fom).toDate() : undefined
+    const defaultFom = aktivSaksbehandlingsperiode?.fom ? dayjs(aktivSaksbehandlingsperiode.fom).toDate() : undefined;
 
     const methods = useForm<RefusjonFormData>({
         resolver: zodResolver(refusjonFormSchema),
         defaultValues: {
             refusjon: ya.refusjon || [],
         },
-    })
+    });
 
-    const { control, handleSubmit, reset } = methods
+    const { control, handleSubmit, reset } = methods;
 
     // Oppdater form når yrkesaktivitet data endres
     useEffect(() => {
         if (!edit) {
-            reset({ refusjon: ya.refusjon || [] })
+            reset({ refusjon: ya.refusjon || [] });
         }
-    }, [ya.refusjon, edit, reset])
+    }, [ya.refusjon, edit, reset]);
 
     const refusjonFieldArray = useFieldArray<RefusjonFormData>({
         control,
         name: 'refusjon',
-    })
+    });
 
     const onSubmit = (data: RefusjonFormData) => {
         // Filtrer bort tomme perioder og konverter til null hvis arrayet er tomt
-        const filtrertRefusjon = data.refusjon.filter((ref) => ref.fom && ref.beløp > 0)
-        const refusjonData = filtrertRefusjon.length > 0 ? filtrertRefusjon : null
+        const filtrertRefusjon = data.refusjon.filter((ref) => ref.fom && ref.beløp > 0);
+        const refusjonData = filtrertRefusjon.length > 0 ? filtrertRefusjon : null;
         oppdaterRefusjon(
             { yrkesaktivitetId: ya.id, refusjon: refusjonData },
             {
                 onSuccess: () => {
-                    setEdit(false)
+                    setEdit(false);
                 },
             },
-        )
-    }
+        );
+    };
 
     const handleAvbryt = () => {
-        reset({ refusjon: ya.refusjon || [] })
-        setEdit(false)
-    }
+        reset({ refusjon: ya.refusjon || [] });
+        setEdit(false);
+    };
 
     const handleFjernRefusjon = () => {
         oppdaterRefusjon(
             { yrkesaktivitetId: ya.id, refusjon: null },
             {
                 onSuccess: () => {
-                    setEdit(false)
+                    setEdit(false);
                 },
             },
-        )
-    }
+        );
+    };
 
     if (!erArbeidstaker) {
-        return null
+        return null;
     }
 
     return (
@@ -196,28 +197,28 @@ function RefusjonRad({ ya }: { ya: Yrkesaktivitet }) {
                 )}
             </Table.DataCell>
         </Table.Row>
-    )
+    );
 }
 
 export function Refusjon(): ReactElement {
-    const { data, isLoading } = useYrkesaktivitet()
+    const { data, isLoading } = useYrkesaktivitet();
 
     if (!data || isLoading) {
         return (
             <Box padding="space-0">
                 <Skeleton width="100%" height={200} />
             </Box>
-        )
+        );
     }
 
-    const arbeidstakere = data.filter((ya) => ya.kategorisering.inntektskategori === 'ARBEIDSTAKER')
+    const arbeidstakere = data.filter((ya) => ya.kategorisering.inntektskategori === 'ARBEIDSTAKER');
 
     if (arbeidstakere.length === 0) {
         return (
             <Box padding="space-16">
                 <p>Ingen arbeidstakere funnet. Refusjon kan kun settes for arbeidstakere.</p>
             </Box>
-        )
+        );
     }
 
     return (
@@ -235,5 +236,5 @@ export function Refusjon(): ReactElement {
                 ))}
             </Table.Body>
         </Table>
-    )
+    );
 }

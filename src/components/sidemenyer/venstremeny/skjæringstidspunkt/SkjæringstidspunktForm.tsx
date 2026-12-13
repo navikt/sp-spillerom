@@ -1,31 +1,32 @@
-import { ReactElement } from 'react'
-import { FormProvider, useForm } from 'react-hook-form'
-import { Button, HStack } from '@navikt/ds-react'
-import { XMarkIcon } from '@navikt/aksel-icons'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { ReactElement } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
 
-import { skjæringstidspunktSchema, SkjæringstidspunktSchema } from '@schemas/skjæringstidspunkt'
-import { useOppdaterSkjæringstidspunkt } from '@hooks/mutations/useOppdaterSkjæringstidspunkt'
-import { DateField } from '@components/saksbilde/sykepengegrunnlag/form/DateField'
+import { XMarkIcon } from '@navikt/aksel-icons';
+import { Button, HStack } from '@navikt/ds-react';
+
+import { DateField } from '@components/saksbilde/sykepengegrunnlag/form/DateField';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useOppdaterSkjæringstidspunkt } from '@hooks/mutations/useOppdaterSkjæringstidspunkt';
+import { skjæringstidspunktSchema, SkjæringstidspunktSchema } from '@schemas/skjæringstidspunkt';
 
 interface SkjæringstidspunktFormProps {
-    dato: string
-    behandlingId: string
-    lukkForm: () => void
+    dato: string;
+    behandlingId: string;
+    lukkForm: () => void;
 }
 
 export function SkjæringstidspunktForm({ dato, behandlingId, lukkForm }: SkjæringstidspunktFormProps): ReactElement {
-    const mutation = useOppdaterSkjæringstidspunkt()
+    const mutation = useOppdaterSkjæringstidspunkt();
     const form = useForm<SkjæringstidspunktSchema>({
         resolver: zodResolver(skjæringstidspunktSchema),
         defaultValues: {
             skjæringstidspunkt: dato,
             saksbehandlingsperiodeId: behandlingId,
         },
-    })
+    });
 
     async function onSubmit(values: SkjæringstidspunktSchema) {
-        await mutation.mutateAsync(values, { onSuccess: () => lukkForm() })
+        await mutation.mutateAsync(values, { onSuccess: () => lukkForm() });
     }
 
     return (
@@ -47,5 +48,5 @@ export function SkjæringstidspunktForm({ dato, behandlingId, lukkForm }: Skjær
                 </HStack>
             </HStack>
         </FormProvider>
-    )
+    );
 }

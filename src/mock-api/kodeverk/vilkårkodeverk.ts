@@ -1,4 +1,4 @@
-import { type Kodeverk } from '@schemas/kodeverkV2'
+import { type Kodeverk } from '@schemas/kodeverkV2';
 
 export const lokalUtviklingKodeverk: Kodeverk = [
     {
@@ -1579,4 +1579,4 @@ export const lokalUtviklingKodeverk: Kodeverk = [
         sistEndretAv: 'Redacted Redactesen',
         sistEndretDato: '2025-11-18T13:26:23.405Z',
     },
-]
+];

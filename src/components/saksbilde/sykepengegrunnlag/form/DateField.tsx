@@ -1,17 +1,18 @@
-import React, { ReactElement } from 'react'
-import { useController } from 'react-hook-form'
-import { DatePicker, useDatepicker } from '@navikt/ds-react'
+import React, { ReactElement } from 'react';
+import { useController } from 'react-hook-form';
 
-import { gyldigDatoFormat } from '@utils/date-format'
+import { DatePicker, useDatepicker } from '@navikt/ds-react';
+
+import { gyldigDatoFormat } from '@utils/date-format';
 
 interface DateFieldProps {
-    name: string
-    label: string
-    hideLabel?: boolean
-    showErrorMessage?: boolean
-    fromDate?: Date
-    toDate?: Date
-    defaultSelected?: Date
+    name: string;
+    label: string;
+    hideLabel?: boolean;
+    showErrorMessage?: boolean;
+    fromDate?: Date;
+    toDate?: Date;
+    defaultSelected?: Date;
 }
 
 export function DateField({
@@ -23,18 +24,18 @@ export function DateField({
     toDate,
     defaultSelected,
 }: DateFieldProps): ReactElement {
-    const { field, fieldState } = useController({ name })
+    const { field, fieldState } = useController({ name });
 
     const { datepickerProps, inputProps } = useDatepicker({
         defaultSelected: field.value && field.value !== '' ? field.value : defaultSelected,
         onDateChange: (date) => {
             if (!date) {
-                field.onChange(null)
+                field.onChange(null);
             } else {
-                field.onChange(gyldigDatoFormat(date))
+                field.onChange(gyldigDatoFormat(date));
             }
         },
-    })
+    });
 
     return (
         <DatePicker {...datepickerProps} fromDate={fromDate} toDate={toDate}>
@@ -48,5 +49,5 @@ export function DateField({
                 error={showErrorMessage ? fieldState.error?.message : fieldState.error?.message != undefined}
             />
         </DatePicker>
-    )
+    );
 }

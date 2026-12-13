@@ -1,18 +1,19 @@
-import { BodyShort, CopyButton, HStack, Tooltip } from '@navikt/ds-react'
-import { ReactElement, useRef } from 'react'
+import { ReactElement, useRef } from 'react';
 
-import { useRegisterShortcutHandler } from '@components/tastatursnarveier/useRegisterShortcutHandler'
-import { keyCodeLabel, modifierLabels } from '@components/tastatursnarveier/shortcutMetadata'
+import { BodyShort, CopyButton, HStack, Tooltip } from '@navikt/ds-react';
+
+import { keyCodeLabel, modifierLabels } from '@components/tastatursnarveier/shortcutMetadata';
+import { useRegisterShortcutHandler } from '@components/tastatursnarveier/useRegisterShortcutHandler';
 
 interface FødselsnummerProps {
-    fødselsnummer: string
+    fødselsnummer: string;
 }
 
 export function Fødselsnummer({ fødselsnummer }: FødselsnummerProps): ReactElement {
-    const ref = useRef<HTMLButtonElement>(null)
-    const shortcut = useRegisterShortcutHandler('copy_fødselsnummer', () => ref.current?.click())
-    const keyLabel = keyCodeLabel(shortcut.key)
-    const keys = shortcut.modifier ? [modifierLabels[shortcut.modifier], keyLabel] : [keyLabel]
+    const ref = useRef<HTMLButtonElement>(null);
+    const shortcut = useRegisterShortcutHandler('copy_fødselsnummer', () => ref.current?.click());
+    const keyLabel = keyCodeLabel(shortcut.key);
+    const keys = shortcut.modifier ? [modifierLabels[shortcut.modifier], keyLabel] : [keyLabel];
 
     return (
         <HStack gap="space-4" align="center">
@@ -21,5 +22,5 @@ export function Fødselsnummer({ fødselsnummer }: FødselsnummerProps): ReactEl
                 <CopyButton copyText={fødselsnummer} size="xsmall" ref={ref} />
             </Tooltip>
         </HStack>
-    )
+    );
 }

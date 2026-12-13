@@ -1,7 +1,11 @@
-'use client'
+'use client';
 
-import React, { ReactElement, useState } from 'react'
-import { Alert, BodyShort, Box, Button, Dialog, ErrorSummary, HStack, Table, VStack } from '@navikt/ds-react'
+import { motion } from 'motion/react';
+import React, { ReactElement, useState } from 'react';
+
+import { PencilIcon, PlusIcon, TrashIcon } from '@navikt/aksel-icons';
+import { Alert, BodyShort, Box, Button, Dialog, ErrorSummary, HStack, Table, VStack } from '@navikt/ds-react';
+import { ErrorSummaryItem } from '@navikt/ds-react/ErrorSummary';
 import {
     TableBody,
     TableDataCell,
@@ -9,59 +13,56 @@ import {
     TableHeader,
     TableHeaderCell,
     TableRow,
-} from '@navikt/ds-react/Table'
-import { PencilIcon, PlusIcon, TrashIcon } from '@navikt/aksel-icons'
-import { motion } from 'motion/react'
-import { ErrorSummaryItem } from '@navikt/ds-react/ErrorSummary'
+} from '@navikt/ds-react/Table';
 
-import { useOppdaterYrkesaktivitetKategorisering } from '@hooks/mutations/useOppdaterYrkesaktivitet'
-import { useYrkesaktivitet } from '@hooks/queries/useYrkesaktivitet'
-import { useSlettYrkesaktivitet } from '@hooks/mutations/useSlettYrkesaktivitet'
-import YrkesaktivitetForm from '@components/saksbilde/yrkesaktivitet/YrkesaktivitetForm'
-import { yrkesaktivitetKodeverk } from '@components/saksbilde/yrkesaktivitet/YrkesaktivitetKodeverk'
-import { AnimatePresenceWrapper } from '@components/AnimatePresenceWrapper'
-import { getTestSafeTransition } from '@utils/tsUtils'
-import { useKanSaksbehandles } from '@hooks/queries/useKanSaksbehandles'
-import { useBekreftelsesModal } from '@hooks/useBekreftelsesModal'
-import { BekreftelsesModal } from '@components/BekreftelsesModal'
-import { YrkesaktivitetSkeleton } from '@components/saksbilde/yrkesaktivitet/YrkesaktivitetSkeleton'
-import { FetchError } from '@components/saksbilde/FetchError'
-import { useSykepengegrunnlag } from '@hooks/queries/useSykepengegrunnlag'
-import { YrkesaktivitetKategorisering } from '@schemas/yrkesaktivitetKategorisering'
-import { Yrkesaktivitet as _Yrkesaktivitet } from '@schemas/yrkesaktivitet'
+import { AnimatePresenceWrapper } from '@components/AnimatePresenceWrapper';
+import { BekreftelsesModal } from '@components/BekreftelsesModal';
+import { FetchError } from '@components/saksbilde/FetchError';
+import YrkesaktivitetForm from '@components/saksbilde/yrkesaktivitet/YrkesaktivitetForm';
+import { yrkesaktivitetKodeverk } from '@components/saksbilde/yrkesaktivitet/YrkesaktivitetKodeverk';
+import { YrkesaktivitetSkeleton } from '@components/saksbilde/yrkesaktivitet/YrkesaktivitetSkeleton';
+import { useOppdaterYrkesaktivitetKategorisering } from '@hooks/mutations/useOppdaterYrkesaktivitet';
+import { useSlettYrkesaktivitet } from '@hooks/mutations/useSlettYrkesaktivitet';
+import { useKanSaksbehandles } from '@hooks/queries/useKanSaksbehandles';
+import { useSykepengegrunnlag } from '@hooks/queries/useSykepengegrunnlag';
+import { useYrkesaktivitet } from '@hooks/queries/useYrkesaktivitet';
+import { useBekreftelsesModal } from '@hooks/useBekreftelsesModal';
+import { Yrkesaktivitet as _Yrkesaktivitet } from '@schemas/yrkesaktivitet';
+import { YrkesaktivitetKategorisering } from '@schemas/yrkesaktivitetKategorisering';
+import { getTestSafeTransition } from '@utils/tsUtils';
 
 export function Yrkesaktivitet(): ReactElement {
-    const [visOpprettForm, setVisOpprettForm] = useState(false)
-    const [slettModalOpen, setSlettModalOpen] = useState(false)
-    const [yrkesaktivitetTilSlett, setInntektsforholdTilSlett] = useState<string | null>(null)
-    const [redigererId, setRedigererId] = useState<string | null>(null)
-    const { data: yrkesaktiviteter, isLoading, isError, refetch } = useYrkesaktivitet()
-    const { data: sykepengegrunnlag } = useSykepengegrunnlag()
-    const slettMutation = useSlettYrkesaktivitet()
-    const oppdaterMutation = useOppdaterYrkesaktivitetKategorisering()
-    const kanSaksbehandles = useKanSaksbehandles()
+    const [visOpprettForm, setVisOpprettForm] = useState(false);
+    const [slettModalOpen, setSlettModalOpen] = useState(false);
+    const [yrkesaktivitetTilSlett, setInntektsforholdTilSlett] = useState<string | null>(null);
+    const [redigererId, setRedigererId] = useState<string | null>(null);
+    const { data: yrkesaktiviteter, isLoading, isError, refetch } = useYrkesaktivitet();
+    const { data: sykepengegrunnlag } = useSykepengegrunnlag();
+    const slettMutation = useSlettYrkesaktivitet();
+    const oppdaterMutation = useOppdaterYrkesaktivitetKategorisering();
+    const kanSaksbehandles = useKanSaksbehandles();
     const {
         isOpen: bekreftelsesModalOpen,
         setIsOpen,
         modalProps,
         visBekreftelsesmodal,
         handleBekreft,
-    } = useBekreftelsesModal()
+    } = useBekreftelsesModal();
 
-    if (isLoading) return <YrkesaktivitetSkeleton />
-    if (isError) return <FetchError refetch={refetch} message="Kunne ikke laste yrkesaktivitet." />
+    if (isLoading) return <YrkesaktivitetSkeleton />;
+    if (isError) return <FetchError refetch={refetch} message="Kunne ikke laste yrkesaktivitet." />;
 
     // Sjekk om det finnes yrkesaktivitet som ikke kan kombineres med andre
     const yrkesaktivitetSomIkkeKanKombineres =
         yrkesaktiviteter?.filter((forhold) => {
-            const kategori = forhold.kategorisering.inntektskategori
-            const alternativ = yrkesaktivitetKodeverk.alternativer.find((alt) => alt.kode === kategori)
-            return alternativ?.kanIkkeKombineresMedAndre === true
-        }) || []
+            const kategori = forhold.kategorisering.inntektskategori;
+            const alternativ = yrkesaktivitetKodeverk.alternativer.find((alt) => alt.kode === kategori);
+            return alternativ?.kanIkkeKombineresMedAndre === true;
+        }) || [];
 
     // Vis advarsel hvis det finnes yrkesaktivitet som ikke kan kombineres og det er flere enn ett yrkesaktivitet totalt
     const showKombinasjonsAdvarsel =
-        yrkesaktivitetSomIkkeKanKombineres.length > 0 && (yrkesaktiviteter?.length || 0) > 1
+        yrkesaktivitetSomIkkeKanKombineres.length > 0 && (yrkesaktiviteter?.length || 0) > 1;
 
     const handleSlett = (yrkesaktivitetId: string) => {
         if (sykepengegrunnlag) {
@@ -70,32 +71,32 @@ export function Yrkesaktivitet(): ReactElement {
                 melding:
                     'Dette vil føre til at sykepengegrunnlaget slettes og må registreres på nytt. Er du sikker på at du vil fortsette?',
                 onBekreft: () => {
-                    setInntektsforholdTilSlett(yrkesaktivitetId)
-                    setSlettModalOpen(true)
+                    setInntektsforholdTilSlett(yrkesaktivitetId);
+                    setSlettModalOpen(true);
                 },
-            })
-            return
+            });
+            return;
         }
 
-        setInntektsforholdTilSlett(yrkesaktivitetId)
-        setSlettModalOpen(true)
-    }
+        setInntektsforholdTilSlett(yrkesaktivitetId);
+        setSlettModalOpen(true);
+    };
 
     const confirmSlett = () => {
         if (yrkesaktivitetTilSlett) {
-            slettMutation.mutate({ yrkesaktivitetId: yrkesaktivitetTilSlett })
-            setSlettModalOpen(false)
-            setInntektsforholdTilSlett(null)
+            slettMutation.mutate({ yrkesaktivitetId: yrkesaktivitetTilSlett });
+            setSlettModalOpen(false);
+            setInntektsforholdTilSlett(null);
         }
-    }
+    };
 
     const handleRediger = (id: string) => {
-        setRedigererId(id)
-    }
+        setRedigererId(id);
+    };
 
     const handleAvbrytRedigering = () => {
-        setRedigererId(null)
-    }
+        setRedigererId(null);
+    };
 
     const handleLagreRedigering = (yrkesaktivitetId: string, kategorisering: YrkesaktivitetKategorisering) => {
         if (sykepengegrunnlag) {
@@ -107,18 +108,18 @@ export function Yrkesaktivitet(): ReactElement {
                     oppdaterMutation.mutate(
                         { yrkesaktivitetId, kategorisering },
                         { onSuccess: () => setRedigererId(null) },
-                    )
+                    );
                 },
-            })
-            return
+            });
+            return;
         }
 
-        oppdaterMutation.mutate({ yrkesaktivitetId, kategorisering }, { onSuccess: () => setRedigererId(null) })
-    }
+        oppdaterMutation.mutate({ yrkesaktivitetId, kategorisering }, { onSuccess: () => setRedigererId(null) });
+    };
 
     const handleLeggTilYrkesaktivitet = () => {
-        setVisOpprettForm(true)
-    }
+        setVisOpprettForm(true);
+    };
 
     return (
         <>
@@ -128,11 +129,11 @@ export function Yrkesaktivitet(): ReactElement {
                         <BodyShort>
                             {yrkesaktivitetSomIkkeKanKombineres
                                 .map((forhold) => {
-                                    const kategori = forhold.kategorisering.inntektskategori
+                                    const kategori = forhold.kategorisering.inntektskategori;
                                     const alternativ = yrkesaktivitetKodeverk.alternativer.find(
                                         (alt) => alt.kode === kategori,
-                                    )
-                                    return alternativ?.navn
+                                    );
+                                    return alternativ?.navn;
                                 })
                                 .join(', ')}{' '}
                             kan ikke kombineres med andre yrkesaktiviteter. Vurder å fjerne andre yrkesaktiviteter eller
@@ -322,18 +323,18 @@ export function Yrkesaktivitet(): ReactElement {
                 onBekreft={handleBekreft}
             />
         </>
-    )
+    );
 }
 
 function getKategoriDisplayText(kategorisering: YrkesaktivitetKategorisering): string {
-    const inntektskategori = kategorisering.inntektskategori
+    const inntektskategori = kategorisering.inntektskategori;
 
     if (!inntektskategori) {
-        return 'Ukjent'
+        return 'Ukjent';
     }
 
-    const alternativ = yrkesaktivitetKodeverk.alternativer.find((alt) => alt.kode === inntektskategori)
-    return alternativ?.navn || inntektskategori
+    const alternativ = yrkesaktivitetKodeverk.alternativer.find((alt) => alt.kode === inntektskategori);
+    return alternativ?.navn || inntektskategori;
 }
 
 function getOrgnavnDisplayText(yrkesaktivitet: _Yrkesaktivitet): string | null {
@@ -341,7 +342,7 @@ function getOrgnavnDisplayText(yrkesaktivitet: _Yrkesaktivitet): string | null {
         yrkesaktivitet.kategorisering.inntektskategori === 'INAKTIV' ||
         yrkesaktivitet.kategorisering.inntektskategori === 'SELVSTENDIG_NÆRINGSDRIVENDE'
     ) {
-        return null
+        return null;
     }
-    return yrkesaktivitet.orgnavn ?? 'Ukjent virksomhet'
+    return yrkesaktivitet.orgnavn ?? 'Ukjent virksomhet';
 }

@@ -1,19 +1,20 @@
-'use client'
+'use client';
 
-import { PropsWithChildren, ReactElement } from 'react'
-import { BodyShort, Button, HStack, Skeleton } from '@navikt/ds-react'
-import { FigureCombinationIcon } from '@navikt/aksel-icons'
+import { PropsWithChildren, ReactElement } from 'react';
 
-import { NavnOgAlder } from '@components/personheader/NavnOgAlder'
-import { Fødselsnummer } from '@components/personheader/Fødselsnummer'
-import { AktørId } from '@components/personheader/AktørId'
-import { usePersoninfo } from '@hooks/queries/usePersoninfo'
+import { FigureCombinationIcon } from '@navikt/aksel-icons';
+import { BodyShort, Button, HStack, Skeleton } from '@navikt/ds-react';
+
+import { AktørId } from '@components/personheader/AktørId';
+import { Fødselsnummer } from '@components/personheader/Fødselsnummer';
+import { NavnOgAlder } from '@components/personheader/NavnOgAlder';
+import { usePersoninfo } from '@hooks/queries/usePersoninfo';
 
 export function PersonHeader(): ReactElement {
-    const { data: personinfo, isLoading, isError, refetch } = usePersoninfo()
+    const { data: personinfo, isLoading, isError, refetch } = usePersoninfo();
 
-    if (isLoading) return <PersonHeaderSkeleton />
-    if (isError || !personinfo) return <PersonHeaderError refetch={refetch} />
+    if (isLoading) return <PersonHeaderSkeleton />;
+    if (isError || !personinfo) return <PersonHeaderError refetch={refetch} />;
 
     return (
         <PersonHeaderContainer>
@@ -24,7 +25,7 @@ export function PersonHeader(): ReactElement {
             <Seperator />
             <AktørId aktørId={personinfo.aktørId} />
         </PersonHeaderContainer>
-    )
+    );
 }
 
 function PersonHeaderContainer({ children }: PropsWithChildren): ReactElement {
@@ -36,11 +37,11 @@ function PersonHeaderContainer({ children }: PropsWithChildren): ReactElement {
         >
             {children}
         </HStack>
-    )
+    );
 }
 
 function Seperator(): ReactElement {
-    return <span className="mx-4">/</span>
+    return <span className="mx-4">/</span>;
 }
 
 function PersonHeaderSkeleton(): ReactElement {
@@ -52,7 +53,7 @@ function PersonHeaderSkeleton(): ReactElement {
             <Seperator />
             <Skeleton width={210} />
         </PersonHeaderContainer>
-    )
+    );
 }
 
 function PersonHeaderError({ refetch }: { refetch: () => void }): ReactElement {
@@ -63,5 +64,5 @@ function PersonHeaderError({ refetch }: { refetch: () => void }): ReactElement {
                 Prøv igjen
             </Button>
         </PersonHeaderContainer>
-    )
+    );
 }
