@@ -14,7 +14,6 @@ export function Sidemeny({ side, className, children }: MenyProps): ReactElement
         <aside
             aria-label={`${sideLabel} sidemeny`}
             className={cn(
-                // prettier-ignore
                 'w-76 min-w-76 border-ax-border-neutral-subtle p-4',
                 className,
                 side === 'left' ? 'border-r' : 'border-l',
