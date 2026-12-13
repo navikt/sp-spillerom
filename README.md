@@ -18,6 +18,8 @@ Appen kjører bare som demo i dev-gcp, på https://spillerom.ekstern.dev.nav.no.
 
 `pnpm run dev`
 
+Installer pre-commit-hooken med `pnpm run install-precommit-hooks`. Den retter og formaterer filene du committer, og kjører typesjekken.
+
 ### Tilgang til Github Package Registry
 
 Siden vi bruker avhengigheter som ligger i GPR, så må man sette opp tilgang til GPR med en PAT (personal access token) som har `read:packages`. Du kan [opprette PAT her](https://github.com/settings/tokens). Dersom du har en PAT som du bruker for tilgang til maven-packages i github kan du gjenbruke denne.
