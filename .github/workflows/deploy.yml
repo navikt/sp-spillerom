@@ -23,6 +23,8 @@ jobs:
         uses: ./.github/actions/setup-npm-deps
         with:
           AUTH_TOKEN: ${{ secrets.READER_TOKEN }}
+      - run: pnpm run lint
+      - run: pnpm run format:check
       - run: pnpm run tsc
       - run: pnpm run test
 
